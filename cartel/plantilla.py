@@ -4,8 +4,10 @@ Estilo: FUI/HUD (interfaz técnica de ciencia ficción) en versión clara: fondo
 monoespaciada, paneles de línea fina con esquinas de visor y nodos, rejilla técnica tenue,
 imágenes tramadas (dithering) y una clave de color única para todas las figuras.
 """
+import json
 import re
 from . import contenido as T
+from . import expedientes as X
 from .diagramas import icono, diagrama_bucle, COL
 
 FUENTE = "'PosterMono', 'Anonymous Pro', 'Liberation Mono', monospace"
@@ -16,9 +18,11 @@ def marcas(txt):
     return re.sub(r"\[NR:([^\]]+)\]", r'<span class="pill nr">\1</span>', txt)
 
 
-def seccion(num, titulo, cuerpo, clase=""):
-    """Panel numerado. Sin abreviaturas de sección: el número y el título bastan."""
-    return (f'<section class="panel {clase}"><h2><span class="num">{num:02d}</span>'
+def seccion(num, titulo, cuerpo, clase="", exp=None):
+    """Panel numerado. Sin abreviaturas de sección: el número y el título bastan.
+    exp: expediente interactivo que abre el título (solo en pantalla)."""
+    attr = f' data-exp="{exp}"' if exp else ""
+    return (f'<section class="panel {clase}"><h2{attr}><span class="num">{num:02d}</span>'
             f'<span class="tt">{titulo}</span></h2>'
             f'<div class="cuerpo">{cuerpo}</div></section>')
 
@@ -237,8 +241,19 @@ table.cmp td.prop { background: var(--fondo); }
 """.replace("FUENTE", FUENTE)
 
 
+EXP_MINI = {"propuesta": "modelo3d", "dishbrain": "dishbrain", "brainoware": "brainoware", "neuroplatform": "neuroplatform"}
+EXP_FOTOS = {"A": "neuronas", "B": "organoide", "C": "organoide-mea"}
+EXP_PILARES = ["tejido", "hdmea", "codificacion", "bucle"]
+EXP_ESPEC = {"Biológico": "organoide", "Codificación": "codificacion", "Espigas": "espigas", "Lectura": "lectura", "Datos": "datos"}
+EXP_FILAS = {"Interfaz": "hdmea", "Paradigma": "bucle", "Latencia": "nr", "Energía": "nr", "Rol humano": "supervision"}
+
+
+def _x(k):
+    return f' data-exp="{k}"' if k else ""
+
+
 def _mini(k, alt):
-    return (f'<div class="mini" data-modelo="{k}"><canvas data-mini="{k}"></canvas>'
+    return (f'<div class="mini" data-modelo="{k}"{_x(EXP_MINI.get(k))}><canvas data-mini="{k}"></canvas>'
             f'<img src="assets/img/modelo_{k}_mini.png" alt="{alt}"></div>')
 
 
@@ -249,66 +264,69 @@ def cartel_html():
 
     # 01 Resumen y pregunta
     resumen = (f"<p>{T_.RESUMEN}</p>"
-               f'<div class="pregunta"><b class="et">Pregunta falsable</b>{T_.PREGUNTA_CAJA}</div>'
+               f'<div class="pregunta" data-exp="pregunta"><b class="et">Pregunta falsable</b>{T_.PREGUNTA_CAJA}</div>'
                f"<p>{T_.CASO}</p>"
                f'<p class="noafirma">{T_.NO_SE_AFIRMA}</p>')
 
     # 02 Qué se sabe y qué no
-    fotos = "".join(f'<figure><div class="img" style="background-image:url({src})" role="img" aria-label="{alt}"></div><b>{l}</b>'
+    fotos = "".join(f'<figure{_x(EXP_FOTOS.get(l))}><div class="img" style="background-image:url({src})" role="img" aria-label="{alt}"></div><b>{l}</b>'
                     f'<figcaption>{alt}</figcaption></figure>' for l, src, alt in T_.FOTOS)
-    marco = ('<div class="conceptos">' + "".join(f"<div><b>{a}</b>{d}</div>" for a, d in T_.CONCEPTOS) + "</div>"
-             f'<p class="destacado">{T_.CADENA}</p>'
+    marco = ('<div class="conceptos" data-exp="conceptos">' + "".join(f"<div><b>{a}</b>{d}</div>" for a, d in T_.CONCEPTOS) + "</div>"
+             f'<p class="destacado" data-exp="conceptos">{T_.CADENA}</p>'
              f'<div class="fotos">{fotos}</div><p class="pie">{T_.FOTOS_PIE}</p>')
 
     # 03 Método del bucle
     metodo = ('<div class="pilares">' + "".join(
-        f'<div class="pilar" style="--c:{COL[c]}"><div class="ic">{icono(ic, COL[c])}</div><h3>{t}</h3><div>{d}</div></div>'
-        for c, ic, t, d in T_.PILARES) + "</div>"
-        + diagrama_bucle()
+        f'<div class="pilar" style="--c:{COL[c]}"{_x(EXP_PILARES[i])}><div class="ic">{icono(ic, COL[c])}</div><h3>{t}</h3><div>{d}</div></div>'
+        for i, (c, ic, t, d) in enumerate(T_.PILARES)) + "</div>"
+        + '<div data-exp="bucle">' + diagrama_bucle() + "</div>"
         + '<p class="pie"><b>Figura 2.</b> El bucle en seis pasos: estímulo predecible si acierta, aleatorio si falla '
           '(Kagan et al., 2022). La lectura no se reentrena; las supervisiones humanas actúan fuera del bucle.</p>')
 
     # 04 Diseño experimental
-    diseno = ("<dl class='hipo'>" + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in T_.HIPOTESIS) + "</dl>"
+    diseno = ("<dl class='hipo' data-exp='hipotesis'>" + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in T_.HIPOTESIS) + "</dl>"
               f'<p class="destacado">{T_.HIPOTESIS_NOTA}</p>'
-              "<dl class='brazos'>" + "".join(
+              "<dl class='brazos' data-exp='brazos'>" + "".join(
                   f'<dt class="{"clave-e" if k == "E" else ""}">{k}</dt><dd>{d}</dd>' for k, d in T_.BRAZOS) + "</dl>"
-              f'<p class="noafirma">{T_.RECUPERACION}</p>'
+              f'<p class="noafirma" data-exp="recuperacion">{T_.RECUPERACION}</p>'
               "<dl class='espec'>" + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in T_.ANALISIS) + "</dl>"
-              f'<p class="alerta">{T_.POTENCIA}</p>'
-              '<div class="sup">' + "".join(f"<div><b>{a}</b>{d}</div>" for a, d in T_.SUPERVISION) + "</div>"
+              f'<p class="alerta" data-exp="hipotesis">{T_.POTENCIA}</p>'
+              '<div class="sup" data-exp="supervision">' + "".join(f"<div><b>{a}</b>{d}</div>" for a, d in T_.SUPERVISION) + "</div>"
               f'<p class="pie">{T_.SUPERVISION_NOTA}</p>')
 
     # 05 Componentes y modelo
     pest = "".join(f'<button data-modelo="{k}" class="{"activo" if k == "propuesta" else ""}">{v}</button>' for k, v in T_.MODELOS)
-    comp = ("<dl class='espec'>" + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in T_.ESPEC) + "</dl>"
+    comp = ("<dl class='espec'>" + "".join(f"<dt>{a}</dt><dd{_x(EXP_ESPEC.get(a))}>{b}</dd>" for a, b in T_.ESPEC) + "</dl>"
             f'<div class="pestanas">{pest}<label class="ctl">Explosión <input id="explosion" type="range" min="0" max="100" value="100"></label></div>'
             '<div class="visor" id="visor"><span class="titulo-modelo" id="titulo-modelo"></span>'
             '<button class="ampliar" id="ampliar">⛶ Ver en grande</button>'
+            '<button class="exp-abrir" data-abre="modelo3d">▸ Abrir expediente</button>'
             '<canvas id="lienzo" aria-label="Modelo conceptual en 3D"></canvas>'
             '<img class="impresion" src="assets/img/modelo_propuesta.png" alt="Modelo conceptual en 3D de la propuesta"></div>'
-            '<div class="leyenda">' + "".join(f'<span style="--c:{COL[c]}">{t}</span>' for c, t in T_.MODELO_CAPAS) + "</div>"
+            '<div class="leyenda" data-exp="modelo3d">' + "".join(f'<span style="--c:{COL[c]}">{t}</span>' for c, t in T_.MODELO_CAPAS) + "</div>"
             f'<p class="pie">{T_.MODELO_PIE}</p>')
 
     # 06 Evidencia publicada vs. diseño
     cab = "".join(f'<th>{_mini(k, "Esquema 3D de " + n)}<span class="nom">{n}<small>{c}</small></span></th>' for k, n, c in T_.TABLA_COLS)
-    filas = "".join(f"<tr><th>{a}</th><td>{marcas(b)}</td><td>{marcas(c)}</td><td class='prop'>{marcas(d)}</td></tr>"
+    filas = "".join(f"<tr><th{_x(EXP_FILAS.get(a))}>{a}</th><td>{marcas(b)}</td><td>{marcas(c)}</td><td class='prop'>{marcas(d)}</td></tr>"
                     for a, b, c, d in T_.TABLA)
     tabla = ('<table class="cmp"><colgroup><col style="width:19%"><col style="width:26%"><col style="width:26%"><col style="width:29%"></colgroup>'
              '<thead><tr class="banda"><th></th><th colspan="2">EVIDENCIA PUBLICADA</th><th class="hy">SIN DATOS: DISEÑO</th></tr>'
              f'<tr><th></th>{cab}</tr></thead><tbody>{filas}</tbody></table>'
-             f'<div class="infra">{_mini("neuroplatform", "Esquema 3D de Neuroplatform")}<p>{T_.INFRA}</p></div>'
+             f'<div class="infra">{_mini("neuroplatform", "Esquema 3D de Neuroplatform")}<p data-exp="neuroplatform">{T_.INFRA}</p></div>'
              '<p class="pie"><b>Figura 4.</b> Las dos primeras columnas son trabajos publicados; la tercera son decisiones '
              'de este cartel, sin resultados. La comparación no implica paridad.</p>')
 
     # 07 Límites y conclusión
-    cierre = (f'<ul class="limites">{"".join(f"<li>{x}</li>" for x in T_.LIMITES)}</ul>'
-              f'<p class="final">{T_.CONCLUSION}</p>'
-              '<div class="futuras">Siguiente paso, en este orden<div>' + "".join(f"<span>{x}</span>" for x in T_.LINEAS_FUTURAS) + "</div></div>"
+    cierre = (f'<ul class="limites" data-exp="limites">{"".join(f"<li>{x}</li>" for x in T_.LIMITES)}</ul>'
+              f'<p class="final" data-exp="futuro">{T_.CONCLUSION}</p>'
+              '<div class="futuras" data-exp="futuro">Siguiente paso, en este orden<div>' + "".join(f"<span>{x}</span>" for x in T_.LINEAS_FUTURAS) + "</div></div>"
               '<div class="biblio"><div class="qr"><img src="assets/qr-referencias.svg" alt="Código QR al protocolo y la bibliografía"></div>'
               f'<div class="leer"><b>▸ PROTOCOLO COMPLETO</b>Codificación, calibración, criterios ciegos, potencia y margen '
               f'de no inferioridad, más {len(T_.REFERENCIAS)} referencias en formato Harvard con DOI.'
               f'<small>{T_.URL_REFERENCIAS.replace("https://", "")}</small></div></div>')
+
+    exp_json = json.dumps(X.EXPEDIENTES, ensure_ascii=False).replace("</", "<\\/")
 
     return f"""<!DOCTYPE html>
 <html lang="es">
@@ -317,11 +335,12 @@ def cartel_html():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{T_.TITULO} {T_.SUBTITULO}</title>
 <style>{CSS}</style>
+<link rel="stylesheet" href="assets/expedientes.css">
 </head>
 <body>
 <div class="barra">
   <button id="b-ajustar">Ajustar a pantalla</button><button id="b-ancho">Ajustar a lo ancho</button>
-  <button id="b-completa">Pantalla completa</button><a href="referencias.html">Protocolo y referencias</a><a href="cartel-90x120.pdf">PDF</a>
+  <button id="b-completa">Pantalla completa</button><button id="b-marcas" title="Mostrar u ocultar las marcas + de los expedientes">Marcas +</button><a href="referencias.html">Protocolo y referencias</a><a href="cartel-90x120.pdf">PDF</a>
 </div>
 <div id="escenario">
 <div class="cartel" id="cartel">
@@ -339,23 +358,25 @@ def cartel_html():
 </header>
 <main>
   <div class="col">
-    {seccion(1, "Resumen y pregunta", resumen)}
-    {seccion(2, "Qué se sabe y qué no", marco, "crece")}
-    {seccion(3, "Método del bucle", metodo, "crece")}
+    {seccion(1, "Resumen y pregunta", resumen, exp="pregunta")}
+    {seccion(2, "Qué se sabe y qué no", marco, "crece", exp="conceptos")}
+    {seccion(3, "Método del bucle", metodo, "crece", exp="metodo")}
   </div>
   <div class="col">
-    {seccion(4, "Diseño experimental", diseno)}
-    {seccion(5, "Componentes y modelo", comp, "crece")}
+    {seccion(4, "Diseño experimental", diseno, exp="hipotesis")}
+    {seccion(5, "Componentes y modelo", comp, "crece", exp="modelo3d")}
   </div>
   <div class="col">
-    {seccion(6, "Evidencia publicada vs. diseño", tabla, "crece")}
-    {seccion(7, "Límites y conclusión", cierre)}
+    {seccion(6, "Evidencia publicada vs. diseño", tabla, "crece", exp="dishbrain")}
+    {seccion(7, "Límites y conclusión", cierre, exp="limites")}
   </div>
 </main>
 <div class="nav"><span>{T_.AUTORES.upper()} // MITI-UTM // 2026</span><span>{T_.URL_SITIO.replace("https://", "")}</span></div>
 </div>
 </div>
 <script src="assets/modelos3d.js"></script>
+<script id="exp-datos" type="application/json">{exp_json}</script>
+<script src="assets/expedientes.js"></script>
 <script>
 (function () {{
   const PX = 3.7795275591, W = 900 * PX, H = 1200 * PX;
@@ -370,6 +391,7 @@ def cartel_html():
   addEventListener('resize', escalar); escalar();
   document.getElementById('b-ajustar').onclick = () => {{ modo = 'ajustar'; escalar(); }};
   document.getElementById('b-ancho').onclick = () => {{ modo = 'ancho'; escalar(); }};
+  document.getElementById('b-marcas').onclick = () => document.body.classList.toggle('sin-marcas');
   document.getElementById('b-completa').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 
   const visor = new Modelos3D.Viewer(document.getElementById('lienzo'), 'propuesta', {{ mono: true, aqua: true }});

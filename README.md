@@ -15,6 +15,21 @@ Abre el enlace del cartel, pulsa **Pantalla completa** y deja que los modelos gi
 Arrastra cualquier modelo para moverlo; las pestañas cambian entre la propuesta, DishBrain,
 Brainoware y Neuroplatform, y **Ver en grande** abre el modelo a pantalla completa.
 
+## Expedientes interactivos (para presentar)
+Cada zona del cartel con una marca **+** abre una carpeta lateral con más detalle: quién lo hizo, por qué importa,
+fotos reales, videos y animaciones (organoide 3D, deriva y recuperación, espigas, bucle cerrado, Pong, reservorio,
+curvas de Kaplan–Meier). Las carpetas de las columnas 1 y 2 salen por la derecha; las de la columna 3, por la izquierda.
+
+- **Abrir:** clic en cualquier zona con **+** (fotos, pilares del método, hipótesis, brazos, filas de la tabla, modelos 3D…).
+- **Recorrer:** flechas ← → pasan al expediente anterior o siguiente; **Esc** cierra.
+- **Fotos:** clic para ampliarlas; «Color original» quita el duotono aqua.
+- **Marcas +** (barra superior) oculta o muestra las marcas.
+- Los videos se cargan de YouTube y las fotos externas de Wikimedia Commons: **necesitan internet**.
+- Las animaciones marcadas «Ilustración · no son datos» no son resultados.
+
+Contenido en `cartel/expedientes.py`; diseño en `assets/expedientes.css`; animaciones en `assets/expedientes.js`.
+Solo existen en pantalla: el PDF de impresión no cambia.
+
 ## Cómo regenerarlo
 ```bash
 pip install -r requirements.txt

@@ -259,4 +259,5 @@ CREDITOS_FIGURAS = [
     ("Organoide al microscopio electrónico (Fig. 1B)", "Jordan et al. (2024), Figura 1C; imagen tramada", "CC BY 4.0"),
     ("Organoide sobre MEA (Fig. 1C)", "Jordan et al. (2024), Figura 1D; imagen tramada", "CC BY 4.0"),
     ("Modelos 3D y diagramas", "Elaboración propia a partir de las referencias", "—"),
+    ("Expedientes interactivos (solo en pantalla)", "Fotos de Wikimedia Commons y videos de YouTube de sus canales originales; el crédito y la licencia van en cada ficha. Animaciones: elaboración propia", "Varias"),
 ]
