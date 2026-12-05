@@ -77,11 +77,12 @@ main { display: grid; grid-template-columns: 285mm 292mm 262mm; column-gap: 15mm
          background-size: 9mm 1mm, 1mm 9mm, 9mm 1mm, 1mm 9mm, 9mm 1mm, 1mm 9mm, 9mm 1mm, 1mm 9mm;
          background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom; }
 .panel::before { content: ""; position: absolute; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: var(--tinta); top: -1.4mm; right: 22%; }
-.panel.crece { flex: 1; }
+.panel { flex: 1 1 auto; }           /* todos reparten el espacio sobrante */
+.panel.crece { flex-grow: 3; }      /* los paneles con imagen o diagrama se llevan más */
 .panel h2 { display: flex; align-items: stretch; border-bottom: 0.5mm solid var(--tinta); }
 .panel h2 .num { background: var(--tinta); color: #fff; font-size: 34pt; font-weight: 700; padding: 1.5mm 4mm; display: flex; align-items: center; }
 .panel h2 .tt { font-size: 31pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2.6mm 4mm 2.2mm; line-height: 1.1; align-self: center; }
-.panel .cuerpo { padding: 4mm 5mm 4.5mm; flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.panel .cuerpo { padding: 4mm 5mm 4.5mm; flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
 .cuerpo > * + * { margin-top: 3mm; }
 .lista { list-style: none; }
 .lista li { position: relative; padding-left: 7mm; }
@@ -95,7 +96,7 @@ main { display: grid; grid-template-columns: 285mm 292mm 262mm; column-gap: 15mm
 .conceptos { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; }
 .conceptos div { border: 0.4mm solid var(--linea); border-left: 1.6mm solid var(--tinta); padding: 2.2mm 3mm; font-size: 20pt; line-height: 1.22; }
 .conceptos b { display: block; text-transform: uppercase; letter-spacing: .05em; font-size: 17.5pt; color: var(--acento); }
-.fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; height: 152mm; }
+.fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; flex: 1 1 152mm; min-height: 130mm; }
 .fotos figure { position: relative; border: 0.4mm solid var(--tinta); display: flex; flex-direction: column; min-height: 0; }
 .fotos .img { flex: 1; min-height: 0; background-size: cover; background-position: center; image-rendering: pixelated; }
 .fotos b { position: absolute; left: 0; top: 0; background: var(--tinta); color: #fff; font-size: 16pt; padding: 0 2mm; }
@@ -149,7 +150,7 @@ table.dec th { width: 34%; color: var(--orange); text-transform: uppercase; font
          gap: 0 2.6mm; font-size: 17.5pt; line-height: 1.22; }
 .pilar .ic { width: 12mm; height: 12mm; border: 0.45mm solid var(--c); padding: 1.8mm; grid-row: span 2; }
 .pilar h3 { font-size: 19.5pt; line-height: 1.12; margin-bottom: 0.6mm; }
-svg.bucle { width: 100%; height: auto; display: block; }
+svg.bucle { width: 100%; height: auto; display: block; margin: 0 auto; }
 svg.bucle text { font-family: FUENTE; }
 .b-n { font-size: 9.2px; font-weight: 700; fill: #042f2e; }
 .b-num { font-size: 10px; font-weight: 700; fill: #fff; }
@@ -162,7 +163,7 @@ svg.bucle text { font-family: FUENTE; }
 .terminos b { display: block; color: var(--acento); text-transform: uppercase; font-size: 13.5pt; letter-spacing: .04em; }
 
 /* ---------- visor 3D ---------- */
-.visor { position: relative; flex: 1; min-height: 0; border: 0.4mm solid var(--tinta);
+.visor { position: relative; flex: 1; min-height: 255mm; border: 0.4mm solid var(--tinta);
          background: radial-gradient(circle at 50% 45%, #ffffff 0%, #effcf9 75%),
                      repeating-linear-gradient(0deg, rgba(4,47,46,.06) 0 0.3mm, transparent 0.3mm 10mm),
                      repeating-linear-gradient(90deg, rgba(4,47,46,.06) 0 0.3mm, transparent 0.3mm 10mm); }
@@ -182,9 +183,9 @@ svg.bucle text { font-family: FUENTE; }
 
 /* ---------- tabla evidencia vs. propuesta ---------- */
 table.cmp { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 22pt; line-height: 1.24; }
-table.cmp th, table.cmp td { overflow-wrap: anywhere; padding: 5.6mm 1.8mm; vertical-align: top; text-align: left; border-top: 0.35mm solid var(--linea); }
+table.cmp th, table.cmp td { overflow-wrap: anywhere; padding: 8.6mm 1.8mm; vertical-align: top; text-align: left; border-top: 0.35mm solid var(--linea); }
 table.cmp thead th { border-top: 0; vertical-align: bottom; padding: 0 1mm 1.6mm; }
-table.cmp thead .mini { position: relative; height: 246mm; border: 0.4mm solid var(--linea); cursor: pointer;
+table.cmp thead .mini { position: relative; height: 110mm; border: 0.4mm solid var(--linea); cursor: pointer;
                         background: radial-gradient(circle at 50% 45%, #fff, #effcf9); }
 table.cmp thead .mini canvas, table.cmp thead .mini img { position: absolute; inset: 0; width: 100%; height: 100%; }
 table.cmp thead .mini img { display: none; object-fit: contain; }
@@ -196,8 +197,8 @@ table.cmp thead tr.banda th:first-child { border-bottom: 0; }
 table.cmp tbody th { color: var(--acento); font-weight: 700; text-transform: uppercase; font-size: 17.5pt; letter-spacing: .03em; }
 table.cmp td.prop { background: var(--fondo); }
 .pill { display: inline-block; font-size: 13pt; font-weight: 700; padding: 0.2mm 2mm; white-space: nowrap; border: 0.35mm solid var(--tenue); color: var(--tenue); }
-.infra { font-size: 19pt; line-height: 1.25; border: 0.4mm dashed var(--linea); padding: 2mm; }
-.infra .mini { position: relative; height: 92mm; cursor: pointer; }
+.infra { display: grid; grid-template-columns: 92mm 1fr; gap: 5mm; align-items: center; font-size: 19pt; line-height: 1.25; border: 0.4mm dashed var(--linea); padding: 2mm; }
+.infra .mini { position: relative; height: 128mm; cursor: pointer; }
 .infra .mini canvas, .infra .mini img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .infra .mini img { display: none; object-fit: contain; }
 
@@ -296,7 +297,7 @@ def cartel_html():
     tabla = ('<table class="cmp"><colgroup><col style="width:19%"><col style="width:26%"><col style="width:26%"><col style="width:29%"></colgroup>'
              '<thead><tr class="banda"><th></th><th colspan="2">EVIDENCIA PUBLICADA</th><th class="hy">SIN DATOS: DISEÑO</th></tr>'
              f'<tr><th></th>{cab}</tr></thead><tbody>{filas}</tbody></table>'
-             f'<p class="infra">{T_.INFRA}</p>'
+             f'<div class="infra">{_mini("neuroplatform", "Esquema 3D de Neuroplatform")}<p>{T_.INFRA}</p></div>'
              '<p class="pie"><b>Figura 4.</b> Las dos primeras columnas son trabajos publicados; la tercera son decisiones '
              'de este cartel, sin resultados. La comparación no implica paridad.</p>')
 
@@ -339,7 +340,7 @@ def cartel_html():
 <main>
   <div class="col">
     {seccion(1, "Resumen y pregunta", resumen)}
-    {seccion(2, "Qué se sabe y qué no", marco)}
+    {seccion(2, "Qué se sabe y qué no", marco, "crece")}
     {seccion(3, "Método del bucle", metodo, "crece")}
   </div>
   <div class="col">

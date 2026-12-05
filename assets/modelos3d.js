@@ -436,10 +436,25 @@
       new ResizeObserver(() => this.resize()).observe(canvas);
       requestAnimationFrame(n => this.loop(n));
     }
-    set(name) { this.name = name; this.model = MODELS[name]; this.cam = { yaw: this.o.yaw ?? -0.62, pitch: this.o.pitch ?? -0.42, zoom: this.o.zoom ?? 1 }; this.home = { ...this.cam }; if (this.onchange) this.onchange(name); }
+    set(name) {
+      this.name = name; this.model = MODELS[name];
+      this.cam = { yaw: this.o.yaw ?? -0.62, pitch: this.o.pitch ?? -0.42, zoom: this.o.zoom ?? 1 };
+      this.encuadre = null; this.home = { ...this.cam };
+      if (this.onchange) this.onchange(name);
+      this.ajustar();
+    }
+    ajustar() {                      // encuadra el modelo en el lienzo actual, contando toda la rotación
+      const W = this.cv.width, H = this.cv.height;
+      if (!W || !H || !this.model) return;
+      const a = fit(this.name, W, H, { ...this.o, spin: true, margin: this.o.margin ?? 0.92, explode: 1, zoom: 1 });
+      this.encuadre = a; this._ar = W / H;
+      this.cam.zoom = a.zoom * (this.o.zoom ?? 1); this.home = { ...this.cam };
+    }
     resize() {
       const r = this.cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2.5);
       this.cv.width = Math.max(50, Math.round(r.width * dpr)); this.cv.height = Math.max(50, Math.round(r.height * dpr));
+      const ar = this.cv.width / this.cv.height;
+      if (!this._ar || Math.abs(ar - this._ar) > 0.02) this.ajustar();
     }
     bind() {
       const cv = this.cv; let drag = null; const pts = new Map();
@@ -465,18 +480,66 @@
       this.explode = this.manualExplode ?? (this.explodeAnim ? 0.7 + 0.3 * Math.cos(this.t * 0.45) : 1);
       const { width: W, height: H } = this.cv, ctx = this.ctx;
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
-      render(ctx, W, H, this.model, this.cam, this.t, this.name === "propuesta" ? this.explode : 1, this.o);
+      const e = this.encuadre;
+      render(ctx, W, H, this.model, this.cam, this.t, this.name === "propuesta" ? this.explode : 1,
+             e ? { ...this.o, dx: e.dx, dy: e.dy } : this.o);
       requestAnimationFrame(n => this.loop(n));
     }
+  }
+
+  /* ------------------------------------------------- encuadre automático
+     Dibuja el modelo fuera de pantalla, mide el rectángulo que ocupa de verdad
+     (píxeles no transparentes) y devuelve el zoom y el desplazamiento que lo
+     hacen llenar el marco. Así no queda espacio muerto alrededor. */
+  function _caja(name, W, H, cam, t, explode, o) {
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d");
+    render(ctx, W, H, MODELS[name], cam, t, explode, o);
+    const d = ctx.getImageData(0, 0, W, H).data;
+    let x0 = W, y0 = H, x1 = -1, y1 = -1;
+    for (let y = 0; y < H; y++) {
+      const fila = y * W * 4;
+      for (let x = 0; x < W; x++) {
+        if (d[fila + x * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      }
+    }
+    return x1 < 0 ? null : [x0, y0, x1, y1];
+  }
+
+  function fit(name, ancho, alto, o = {}) {
+    const k = 560 / Math.max(ancho, alto);                 // medir en pequeño: el encuadre no depende del tamaño
+    const W = Math.max(60, Math.round(ancho * k)), H = Math.max(60, Math.round(alto * k));
+    const base = { yaw: o.yaw ?? -0.62, pitch: o.pitch ?? -0.42 };
+    const giros = o.spin ? [0, 1, 2, 3, 4, 5, 6, 7].map(i => base.yaw + i * Math.PI / 4) : [base.yaw];
+    const margen = o.margin ?? 0.97;
+    let zoom = o.zoom ?? 1, dx = o.dx || 0, dy = o.dy || 0;
+    for (let paso = 0; paso < 2; paso++) {                  // dos pasadas: las etiquetas no escalan igual que el dibujo
+      let x0 = W, y0 = H, x1 = -1, y1 = -1;
+      for (const yaw of giros) {
+        const c = _caja(name, W, H, { ...base, yaw, zoom }, o.t ?? 2.3, o.explode ?? 1, { ...o, dx, dy });
+        if (!c) continue;
+        x0 = Math.min(x0, c[0]); y0 = Math.min(y0, c[1]); x1 = Math.max(x1, c[2]); y1 = Math.max(y1, c[3]);
+      }
+      if (x1 < 0) break;
+      const f = Math.min(W * margen / (x1 - x0 + 1), H * margen / (y1 - y0 + 1));
+      const bx = (x0 + x1) / 2, by = (y0 + y1) / 2;
+      dx = dx * f - ((bx - W / 2) * f) / W;
+      dy = dy * f - ((by - H / 2) * f) / H;
+      zoom *= f;
+      if (Math.abs(f - 1) < 0.01) break;
+    }
+    return { zoom, dx, dy };
   }
 
   // Imagen fija (para la versión impresa / PDF)
   function snapshot(name, W, H, o = {}) {
     const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     const ctx = cv.getContext("2d"); if (o.bg) { ctx.fillStyle = o.bg; ctx.fillRect(0, 0, W, H); }
-    render(ctx, W, H, MODELS[name], { yaw: o.yaw ?? -0.62, pitch: o.pitch ?? -0.42, zoom: o.zoom ?? 1 }, o.t ?? 2.3, o.explode ?? 1, o);
+    const a = o.fit === false ? { zoom: o.zoom ?? 1, dx: o.dx || 0, dy: o.dy || 0 } : fit(name, W, H, o);
+    render(ctx, W, H, MODELS[name], { yaw: o.yaw ?? -0.62, pitch: o.pitch ?? -0.42, zoom: a.zoom }, o.t ?? 2.3,
+           o.explode ?? 1, { ...o, dx: a.dx, dy: a.dy });
     return cv.toDataURL("image/png");
   }
 
-  window.Modelos3D = { Viewer, MODELS, snapshot, render };
+  window.Modelos3D = { Viewer, MODELS, snapshot, render, fit };
 })();

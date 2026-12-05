@@ -26,8 +26,9 @@ def imagenes_modelos(raiz: pathlib.Path, modelos):
         pg.goto(pagina.as_uri())
         pg.evaluate("Promise.all([document.fonts.load(\"700 20px PosterMono\"), document.fonts.load(\"20px PosterMono\")])")
         for i, m in enumerate(modelos):
-            grande = pg.evaluate(f"Modelos3D.snapshot('{m}', 2600, 2900, {{zoom: 1.02, mono: true, aqua: true}})")
-            mini = pg.evaluate(f"Modelos3D.snapshot('{m}', 900, 760, {{labels:false, aqua: true, zoom: 1.3, yaw:{-0.4 + i * 0.5}}})")
+            # el tamaño de cada imagen sigue la proporción de su marco en el cartel, y el modelo se encuadra solo
+            grande = pg.evaluate(f"Modelos3D.snapshot('{m}', 2600, 3250, {{mono: true, aqua: true, margin: 0.93}})")
+            mini = pg.evaluate(f"Modelos3D.snapshot('{m}', 900, 1550, {{labels:false, aqua: true, margin: 0.96, yaw:{-0.4 + i * 0.5}}})")
             for nombre, datos in [(f"modelo_{m}.png", grande), (f"modelo_{m}_mini.png", mini)]:
                 (raiz / "assets" / "img" / nombre).write_bytes(base64.b64decode(datos.split(",", 1)[1]))
         nav.close()
