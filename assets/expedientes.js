@@ -732,8 +732,8 @@
       el.addEventListener("click", e => { if (e.target.closest("button:not(.exp-abrir), input, a")) return; e.stopPropagation(); abrir(el.dataset.exp, el); });
       el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(el.dataset.exp, el); } });
     });
-    document.querySelectorAll("[data-abre]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); abrir(b.dataset.abre, b.closest("[data-exp]") || b); }));
+    document.querySelectorAll("[data-abre]:not([data-listo])").forEach(b => { b.dataset.listo = "1"; b.addEventListener("click", e => { e.stopPropagation(); abrir(b.dataset.abre, b.closest("[data-exp]") || b); }); });
   }
   marcar();
-  window.Expedientes = { abrir, cerrar, ids: orden };
+  window.Expedientes = { abrir, cerrar, ids: orden, marcar };   // marcar(): el modo edición la repite tras cambiar un texto
 })();

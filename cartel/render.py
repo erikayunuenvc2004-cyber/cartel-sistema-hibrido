@@ -8,7 +8,14 @@ from playwright.sync_api import sync_playwright
 
 def _navegador(p):
     chrome = shutil.which("google-chrome") or shutil.which("chromium")
-    return p.chromium.launch(executable_path=chrome, args=["--no-sandbox"]) if chrome else p.chromium.launch()
+    if chrome:
+        return p.chromium.launch(executable_path=chrome, args=["--no-sandbox"])
+    for canal in ("chrome", "msedge"):          # Windows: el Chrome o el Edge instalados
+        try:
+            return p.chromium.launch(channel=canal)
+        except Exception:
+            pass
+    return p.chromium.launch()
 
 
 def imagenes_modelos(raiz: pathlib.Path, modelos):

@@ -98,7 +98,7 @@ I_WM_FLUJO = img("https://upload.wikimedia.org/wikipedia/commons/d/db/Cerebral_o
 # Orden = orden de lectura del cartel (las flechas ← → recorren en este orden).
 EXPEDIENTES = [
     # ======================================================== columna 1
-    {"id": "pregunta", "codigo": "01 · INTRODUCCIÓN", "titulo": "Pregunta de investigación",
+    {"id": "pregunta", "codigo": "MÉTODO · PREGUNTA", "titulo": "Pregunta de investigación",
      "sub": "Deriva de datos y recuperación sin reentrenamiento",
      "bloques": [
          texto("Deriva", "Cambio en la distribución de los datos de entrada tras el entrenamiento; la exactitud de un "
@@ -121,7 +121,7 @@ EXPEDIENTES = [
                "la respuesta es «no» para estas condiciones."),
      ]},
 
-    {"id": "conceptos", "codigo": "02 · MARCO TEÓRICO", "titulo": "Actividad, plasticidad, adaptación y aprendizaje",
+    {"id": "conceptos", "codigo": "REVISIÓN DE LA LITERATURA", "titulo": "Actividad, plasticidad, adaptación y aprendizaje",
      "sub": "Definiciones operativas",
      "bloques": [
          anim("raster", "Ráster de espigas", ""),
@@ -148,7 +148,7 @@ EXPEDIENTES = [
          video("8B7Tl6mMeGQ", "Visualizing Neuronal Activity via Calcium Signaling", "LabXchange · Harvard", "4:23"),
      ]},
 
-    {"id": "neuronas", "codigo": "02 · FIGURA 1A", "titulo": "Neuronas sobre electrodos",
+    {"id": "neuronas", "codigo": "FIGURA 1A", "titulo": "Neuronas sobre electrodos",
      "sub": "DishBrain · Cortical Labs, Monash y UCL · Kagan et al., 2022",
      "bloques": [
          fotos("Microscopía electrónica", [I_KAGAN_SEM, I_KAGAN_SEM2]),
@@ -168,7 +168,7 @@ EXPEDIENTES = [
                "Latencia y energía: no reportadas."),
      ]},
 
-    {"id": "organoide", "codigo": "02 · FIGURA 1B", "titulo": "Organoide cerebral",
+    {"id": "organoide", "codigo": "FIGURA 1B", "titulo": "Organoide cerebral",
      "sub": "Tejido neuronal humano 3D · ≈ 0,5 mm",
      "bloques": [
          anim("organoide3d", "Modelo 3D", "", ilustracion=True),
@@ -193,7 +193,7 @@ EXPEDIENTES = [
          fotos("", [I_WM_3D]),
      ]},
 
-    {"id": "organoide-mea", "codigo": "02 · FIGURA 1C", "titulo": "Organoide sobre MEA",
+    {"id": "organoide-mea", "codigo": "FIGURA 1C", "titulo": "Organoide sobre MEA",
      "sub": "Neuroplatform · FinalSpark · Jordan et al., 2024",
      "bloques": [
          anim("organoide-mea", "Organoide sobre la matriz de electrodos", "", ilustracion=True),
@@ -206,7 +206,7 @@ EXPEDIENTES = [
          video("mGV5cyWke2I", "MaxOne Organoid Placement Tool", "MaxWell Biosystems", "0:30"),
      ]},
 
-    {"id": "metodo", "codigo": "03 · METODOLOGÍA", "titulo": "Metodología",
+    {"id": "metodo", "codigo": "MÉTODO", "titulo": "Metodología",
      "sub": "Cuatro componentes",
      "bloques": [
          fotos("Antecedente: DishBrain", [I_KAGAN_F1]),
@@ -221,7 +221,7 @@ EXPEDIENTES = [
          anim("bucle", "Bucle cerrado", "", ilustracion=False),
      ]},
 
-    {"id": "tejido", "codigo": "03 · COMPONENTE 1", "titulo": "Tejido vivo",
+    {"id": "tejido", "codigo": "TABLA 2 · MATERIAL", "titulo": "Tejido vivo",
      "sub": "Mantenimiento del cultivo",
      "bloques": [
          texto("Condiciones", "37 °C, CO₂ y pH estables, aporte de oxígeno y nutrientes y retiro de desechos mediante "
@@ -232,7 +232,7 @@ EXPEDIENTES = [
                "pausar; no ve el brazo ni el desempeño."),
      ]},
 
-    {"id": "hdmea", "codigo": "03 · COMPONENTE 2", "titulo": "Interfaz HD-MEA",
+    {"id": "hdmea", "codigo": "TABLA 2 · INTERFAZ", "titulo": "Interfaz HD-MEA",
      "sub": "Matriz de microelectrodos CMOS de alta densidad",
      "bloques": [
          anim("mea", "Mapa de actividad", "", ilustracion=True),
@@ -248,7 +248,7 @@ EXPEDIENTES = [
          video("GR7XzMkBuQM", "What Is Microelectrode Array (MEA) Technology?", "Axion BioSystems", "3:41"),
      ]},
 
-    {"id": "codificacion", "codigo": "03 · COMPONENTE 3", "titulo": "Codificación por tasa",
+    {"id": "codificacion", "codigo": "TABLA 2 · CODIFICACIÓN", "titulo": "Codificación por tasa",
      "sub": "4–40 Hz · 75 mV (Kagan et al., 2022)",
      "bloques": [
          anim("tasa", "Valor → frecuencia de pulsos", "", ilustracion=True),
@@ -258,7 +258,7 @@ EXPEDIENTES = [
                "<b>congelada</b> → clase."),
      ]},
 
-    {"id": "bucle", "codigo": "03 · FIGURA 2", "titulo": "Bucle cerrado",
+    {"id": "bucle", "codigo": "FIGURA 2", "titulo": "Bucle cerrado",
      "sub": "Predecible si acierta, aleatorio si falla",
      "bloques": [
          anim("bucle", "Secuencia", "", ilustracion=False),
@@ -272,7 +272,7 @@ EXPEDIENTES = [
      ]},
 
     # ======================================================== columna 2
-    {"id": "hipotesis", "codigo": "04 · HIPÓTESIS", "titulo": "Hipótesis y análisis",
+    {"id": "hipotesis", "codigo": "MÉTODO · HIPÓTESIS", "titulo": "Hipótesis y análisis",
      "sub": "Tiempo hasta la recuperación · Kaplan–Meier",
      "bloques": [
          anim("kaplan", "Curvas de Kaplan–Meier", ""),
@@ -292,7 +292,7 @@ EXPEDIENTES = [
                "refuta."),
      ]},
 
-    {"id": "brazos", "codigo": "04 · BRAZOS", "titulo": "Brazos experimentales",
+    {"id": "brazos", "codigo": "TABLA 1", "titulo": "Brazos experimentales",
      "sub": "Cada control descarta una explicación alternativa",
      "bloques": [
          anim("brazos", "Estímulo y retroalimentación por brazo", "", ilustracion=True),
@@ -307,7 +307,7 @@ EXPEDIENTES = [
          aviso("Asignación aleatoria de brazos dentro de cada lote; ningún brazo tiene resultados."),
      ]},
 
-    {"id": "recuperacion", "codigo": "04 · RECUPERACIÓN", "titulo": "Criterio de recuperación",
+    {"id": "recuperacion", "codigo": "MÉTODO · RECUPERACIÓN", "titulo": "Criterio de recuperación",
      "sub": "Fijado antes de medir",
      "bloques": [
          anim("deriva", "Umbral y ventana deslizante", ""),
@@ -320,7 +320,7 @@ EXPEDIENTES = [
          ]),
      ]},
 
-    {"id": "supervision", "codigo": "04 · SUPERVISIÓN", "titulo": "Supervisión humana",
+    {"id": "supervision", "codigo": "MÉTODO · SUPERVISIÓN", "titulo": "Supervisión humana",
      "sub": "Cuidado del cultivo separado de la decisión científica",
      "bloques": [
          ficha("Roles", [
@@ -333,7 +333,7 @@ EXPEDIENTES = [
                "cegado no dependen del brazo que va ganando."),
      ]},
 
-    {"id": "modelo3d", "codigo": "05 · FIGURA 3", "titulo": "Modelo 3D de la propuesta",
+    {"id": "modelo3d", "codigo": "FIGURA 3", "titulo": "Modelo 3D de la propuesta",
      "sub": "Modelo conceptual, no a escala",
      "bloques": [
          modelo("propuesta", "Capas", ""),
@@ -347,7 +347,7 @@ EXPEDIENTES = [
          anim("organoide-mea", "Capas 2 y 3", "", ilustracion=True),
      ]},
 
-    {"id": "espigas", "codigo": "05 · ESPIGAS", "titulo": "Detección de espigas",
+    {"id": "espigas", "codigo": "TABLA 2 · ESPIGAS", "titulo": "Detección de espigas",
      "sub": "Umbral T = 6 × mediana(σ) (Jordan et al., 2024)",
      "bloques": [
          anim("espigas", "Detección por umbral", "", ilustracion=True),
@@ -356,7 +356,7 @@ EXPEDIENTES = [
          video("geCaERWqIMY", "High-resolution Axonal Action Potential Propagation Tracking", "MaxWell Biosystems", "0:16"),
      ]},
 
-    {"id": "lectura", "codigo": "05 · LECTURA", "titulo": "Lectura congelada",
+    {"id": "lectura", "codigo": "TABLA 2 · LECTURA", "titulo": "Lectura congelada",
      "sub": "Regresión logística entrenada antes de la deriva",
      "bloques": [
          anim("lectura", "Tasas → clase", "", ilustracion=True),
@@ -369,7 +369,7 @@ EXPEDIENTES = [
                "<b>en el tejido</b>."),
      ]},
 
-    {"id": "datos", "codigo": "05 · DATOS", "titulo": "Datos sintéticos con deriva",
+    {"id": "datos", "codigo": "TABLA 2 · DATOS", "titulo": "Datos sintéticos con deriva",
      "sub": "8 canales · 2 clases · ventanas de 1 s",
      "bloques": [
          anim("datos", "Series por canal", ""),
@@ -378,7 +378,7 @@ EXPEDIENTES = [
      ]},
 
     # ======================================================== columna 3
-    {"id": "dishbrain", "codigo": "06 · DISHBRAIN", "titulo": "DishBrain",
+    {"id": "dishbrain", "codigo": "TABLA 3 · DISHBRAIN", "titulo": "DishBrain",
      "sub": "Kagan et al., 2022 · Neuron",
      "bloques": [
          anim("pong", "Paradigma", "", ilustracion=True),
@@ -394,7 +394,7 @@ EXPEDIENTES = [
          fotos("Figuras del artículo", [I_KAGAN_F1, I_KAGAN_SEM]),
      ]},
 
-    {"id": "brainoware", "codigo": "06 · BRAINOWARE", "titulo": "Brainoware",
+    {"id": "brainoware", "codigo": "TABLA 3 · BRAINOWARE", "titulo": "Brainoware",
      "sub": "Cai et al., 2023 · Nature Electronics · Indiana University y Cincinnati Children's",
      "bloques": [
          anim("reservorio", "Cómputo de reservorio", "", ilustracion=True),
@@ -410,7 +410,7 @@ EXPEDIENTES = [
          video("txtDpCLHUkU", "Here's How Biocomputing Works And Matters For AI", "Bloomberg Originals", "24:02"),
      ]},
 
-    {"id": "neuroplatform", "codigo": "06 · INFRAESTRUCTURA", "titulo": "Neuroplatform (FinalSpark)",
+    {"id": "neuroplatform", "codigo": "REFERENCIAS · NEUROPLATFORM", "titulo": "Neuroplatform (FinalSpark)",
      "sub": "Infraestructura · Jordan et al., 2024",
      "bloques": [
          video("5wILRLhAq1g", "FinalSpark Neuroplatform used to control remotely the flight of a virtual butterfly",
@@ -428,7 +428,7 @@ EXPEDIENTES = [
          aviso("Demuestra operación sostenida de organoides en chip, no ventaja de cómputo."),
      ]},
 
-    {"id": "nr", "codigo": "06 · NO REPORTADO", "titulo": "Latencia y energía",
+    {"id": "nr", "codigo": "TABLA 3 · NO REPORTADO", "titulo": "Latencia y energía",
      "sub": "Sin ventaja frente al silicio",
      "bloques": [
          texto("Ausente en la literatura", "Ni DishBrain ni Brainoware reportan latencia ni consumo del sistema completo "
@@ -437,7 +437,7 @@ EXPEDIENTES = [
                "<b>fuera del estudio</b> y son la primera línea futura."),
      ]},
 
-    {"id": "limites", "codigo": "07 · LÍMITES", "titulo": "Límites",
+    {"id": "limites", "codigo": "CONCLUSIONES · LÍMITES", "titulo": "Límites",
      "sub": "Declarados antes de medir",
      "bloques": [
          ficha("Límites", [
@@ -460,7 +460,7 @@ EXPEDIENTES = [
                "primero y, con reservas, al segundo."),
      ]},
 
-    {"id": "futuro", "codigo": "07 · TRABAJO FUTURO", "titulo": "Trabajo futuro",
+    {"id": "futuro", "codigo": "CONCLUSIONES · TRABAJO FUTURO", "titulo": "Trabajo futuro",
      "sub": "Energía y latencia · réplica con potencia · tarea no sintética",
      "bloques": [
          video("3KeC8gxopio", "This computer runs on living human brain cells", "Reuters", "2:34"),

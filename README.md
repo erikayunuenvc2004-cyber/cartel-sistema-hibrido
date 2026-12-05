@@ -1,6 +1,6 @@
-# ¿Se re-adapta a la deriva una red neuronal viva?
+# Readaptación de una red neuronal viva ante la deriva de datos
 
-**Diseño de un experimento de viabilidad con lectura congelada.**
+**Diseño experimental de viabilidad con lectura congelada.**
 
 Cartel científico (90 × 120 cm) con modelos 3D en movimiento, generado con **Python**.
 Estudio de viabilidad: no presenta resultados ni demuestra adaptación, eficiencia o
@@ -17,6 +17,17 @@ ventaja frente al silicio.
 
 Contenido de los expedientes en `cartel/expedientes.py`; solo existen en pantalla.
 
+## Modo edición (editar, mover y eliminar elementos)
+Doble clic en `editar-cartel.cmd` (o `python editar.py`): abre el cartel en http://127.0.0.1:8765/?editar.
+- **Clic** selecciona un bloque; **doble clic** edita su texto; **arrastrar** lo seleccionado lo mueve;
+  flechas lo mueven 1 mm (Mayús: 10 mm); **Supr** lo elimina; **Ctrl+Z** deshace.
+- «Eliminados» permite restaurar lo borrado y «↺ Original» quita las ediciones de un bloque.
+- Cada cambio se guarda solo en `assets/ediciones.js`, que el cartel aplica al cargarse (pantalla, PDF y GitHub Pages).
+- **Publicar en GitHub** genera el PDF con los cambios y los sube al sitio.
+
+Sin el servidor local, `?editar` al final de la dirección también activa el modo edición; en ese caso
+«Guardar» descarga `ediciones.js` para copiarlo en `assets/`.
+
 ## Cómo regenerarlo
 ```bash
 pip install -r requirements.txt
@@ -30,14 +41,15 @@ dibujo en movimiento de los modelos usa un archivo pequeño en JavaScript (`asse
 que Python incrusta en la página.
 
 ## Estructura
-01 Introducción · 02 Marco teórico · 03 Metodología · 04 Diseño experimental ·
-05 Arquitectura del sistema · 06 Estado del arte · 07 Conclusiones · Bibliografía (QR al cartel
-interactivo; 16 fuentes en formato Harvard).
+Sigue el cartel de ejemplo del curso: título centrado y autoría; dos columnas de prosa justificada con
+encabezados en línea (Resumen.- · Palabras clave.- · Revisión de la literatura.- · Método.- ·
+Resultados esperados.- · Conclusiones.- · Referencias); figuras numeradas con pie debajo, tablas numeradas
+con título encima y citas numéricas [n] en orden de aparición (16 fuentes; la versión completa, con DOI,
+está en la página de bibliografía).
 
 ## Estilo visual
-FUI/HUD (interfaz técnica de ciencia ficción) en versión clara: fondo blanco, una sola tipografía
-monoespaciada (Anonymous Pro, licencia OFL), paneles de línea fina con esquinas de visor, rejilla técnica,
-imágenes tramadas (dithering Floyd–Steinberg, `cartel/imagenes.py`) y una sola gama de color, verde aqua (las categorías se distinguen por tono y etiqueta).
+Una sola tipografía monoespaciada (Anonymous Pro, licencia OFL) y una sola gama de color, verde aqua;
+imágenes tramadas (dithering Floyd–Steinberg, `cartel/imagenes.py`).
 
 ## Créditos
 Figuras de Kagan et al. (2022) y Jordan et al. (2024) bajo licencia CC BY 4.0, adaptadas (tramado). Modelos 3D y
