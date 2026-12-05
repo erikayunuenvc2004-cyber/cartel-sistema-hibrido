@@ -13,7 +13,7 @@ Salidas (en esta carpeta, listas para GitHub Pages):
 import argparse
 import pathlib
 
-from cartel import contenido, plantilla, qr
+from cartel import contenido, imagenes, plantilla, qr
 
 RAIZ = pathlib.Path(__file__).resolve().parent
 
@@ -24,6 +24,9 @@ def main():
     args = ap.parse_args()
 
     qr.guardar_svg(contenido.URL_REFERENCIAS, RAIZ / "assets" / "qr-referencias.svg")
+    img = RAIZ / "assets" / "img"
+    for nombre in ["kagan2022_fig2G_sem", "jordan2024_fig1C_organoide_sem", "jordan2024_fig1D_organoide_mea"]:
+        imagenes.tramar(img / f"{nombre}.png", img / f"{nombre}_hud.png")
     (RAIZ / "index.html").write_text(plantilla.cartel_html(), encoding="utf-8")
     (RAIZ / "referencias.html").write_text(plantilla.referencias_html(), encoding="utf-8")
     print("✔ index.html, referencias.html y QR →", contenido.URL_REFERENCIAS)

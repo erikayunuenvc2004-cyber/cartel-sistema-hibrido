@@ -39,12 +39,12 @@ ODS = [("9", "Innovation and infrastructure", False),
        ("3", "Health research tools", False)]
 
 FOTOS = [  # imágenes CC BY 4.0 tomadas de los artículos originales
-    ("A", "assets/img/kagan2022_fig2G_sem.png", "Neuronas sobre HD-MEA (microscopía electrónica)"),
-    ("B", "assets/img/jordan2024_fig1C_organoide_sem.png", "Organoide de prosencéfalo (≈ 500 µm)"),
-    ("C", "assets/img/jordan2024_fig1D_organoide_mea.png", "Organoide sobre una MEA"),
+    ("A", "assets/img/kagan2022_fig2G_sem_hud.png", "Neuronas sobre HD-MEA (microscopía electrónica)"),
+    ("B", "assets/img/jordan2024_fig1C_organoide_sem_hud.png", "Organoide de prosencéfalo (≈ 500 µm)"),
+    ("C", "assets/img/jordan2024_fig1D_organoide_mea_hud.png", "Organoide sobre una MEA"),
 ]
 FOTOS_PIE = ("<b>Figura 1.</b> Cómo se ven las redes neuronales vivas sobre electrodos. "
-             "(A) Kagan et al. (2022), Fig. 2G. (B, C) Jordan et al. (2024), Fig. 1C–D. Licencia CC BY 4.0.")
+             "(A) Kagan et al. (2022), Fig. 2G. (B, C) Jordan et al. (2024), Fig. 1C–D. CC BY 4.0; imágenes adaptadas (tramado).")
 
 OBJETIVO = ("Plantear un sistema híbrido de circuito cerrado con neuronas vivas sobre HD-MEA para evaluar si "
             "aporta adaptación útil al procesamiento de datos, con métricas, controles y supervisión humana definidos.")

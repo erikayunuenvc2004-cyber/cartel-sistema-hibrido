@@ -2,33 +2,40 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Referencias · Hacia un sistema híbrido biológico-electrónico:</title>
 <style>
-body { font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; color: #14213d; margin: 0; background: #eef1f7; line-height: 1.5; }
-header { background: linear-gradient(120deg,#0f1c3f,#1d2a64 55%,#3a2378); color: #fff; padding: 28px 20px; }
-header h1 { margin: 0 0 6px; font-size: 1.5rem; } header p { margin: 0; color: #dbe3ff; }
-main { max-width: 860px; margin: 0 auto; padding: 18px; }
-section { background: #fff; border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 1px 6px rgba(20,33,61,.08); }
-h2 { margin: 0 0 10px; font-size: 1.2rem; color: #2d2a7a; }
-ol li { margin-bottom: 10px; padding-left: 4px; }
-a { color: #1f63d6; font-weight: 600; }
-table { width: 100%; border-collapse: collapse; font-size: .92rem; } td { border-top: 1px solid #e1e6ef; padding: 6px 4px; vertical-align: top; }
-.visor { position: relative; height: 70vh; max-height: 560px; border-radius: 10px; background: radial-gradient(circle at 50% 40%,#fff,#e9edf6); }
+@font-face { font-family: 'PosterMono'; src: url('assets/fuentes/AnonymousPro-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'PosterMono'; src: url('assets/fuentes/AnonymousPro-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'PosterMono'; src: url('assets/fuentes/AnonymousPro-Italic.ttf'); font-style: italic; }
+body { font-family: 'PosterMono', 'Anonymous Pro', 'Liberation Mono', monospace; color: #b9e6ff; margin: 0; background: #040a14; line-height: 1.55;
+       background-image: repeating-linear-gradient(0deg, rgba(95,212,255,.05) 0 1px, transparent 1px 32px), repeating-linear-gradient(90deg, rgba(95,212,255,.05) 0 1px, transparent 1px 32px); }
+header { border-bottom: 1px solid #5fd4ff; padding: 22px 18px; background: rgba(6,20,38,.85); }
+header small { color: #5fd4ff; letter-spacing: .2em; font-size: .75rem; }
+header h1 { margin: 6px 0; font-size: 1.35rem; color: #e6f7ff; text-shadow: 0 0 6px rgba(95,212,255,.7); }
+header p { margin: 0; font-size: .9rem; }
+main { max-width: 860px; margin: 0 auto; padding: 16px; }
+section { border: 1px solid rgba(95,212,255,.45); background: rgba(8,24,44,.75); padding: 16px 18px; margin-bottom: 16px; }
+h2 { margin: 0 0 10px; font-size: 1.05rem; color: #5fd4ff; letter-spacing: .12em; text-transform: uppercase; }
+ol li { margin-bottom: 12px; }
+a { color: #5fd4ff; font-weight: 700; }
+i { color: #e6f7ff; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; } td { border-top: 1px solid rgba(95,212,255,.25); padding: 6px 4px; vertical-align: top; }
+.visor { position: relative; height: 70vh; max-height: 560px; border: 1px solid rgba(95,212,255,.45); background: radial-gradient(circle at 50% 45%, rgba(40,110,170,.3), transparent 70%); }
 .visor canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
 .pestanas { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-.pestanas button { font: 700 .9rem Arial, 'Liberation Sans', Helvetica, sans-serif; border: 2px solid #13224a; background: #fff; color: #13224a; border-radius: 99px; padding: 5px 12px; }
-.pestanas button.activo { background: #13224a; color: #fff; }
-.boton { display: inline-block; background: #13224a; color: #fff; padding: 9px 14px; border-radius: 8px; text-decoration: none; margin: 4px 6px 0 0; }
+.pestanas button { font: 700 .85rem 'PosterMono', 'Anonymous Pro', 'Liberation Mono', monospace; border: 1px solid #5fd4ff; background: transparent; color: #5fd4ff; padding: 5px 10px; }
+.pestanas button.activo { background: #5fd4ff; color: #04101e; }
+.boton { display: inline-block; border: 1px solid #5fd4ff; color: #5fd4ff; padding: 9px 14px; text-decoration: none; margin: 4px 6px 0 0; }
 </style></head><body>
-<header><h1>Hacia un sistema híbrido biológico-electrónico: planteamiento de una solución para el procesamiento adaptativo de datos</h1><p>Erika Yunuen Calderón Vázquez · Maestría en Innovación en Tecnologías de la Información (MITI), Universidad Tecnológica de Morelia, Morelia, Michoacán, México<br>Transformación digital · Docente: Dr. José Luis Cendejas Valdez</p></header>
+<header><small>MITI // UTM MORELIA // BIBLIOGRAFÍA</small><h1>Hacia un sistema híbrido biológico-electrónico: planteamiento de una solución para el procesamiento adaptativo de datos</h1><p>Erika Yunuen Calderón Vázquez · Maestría en Innovación en Tecnologías de la Información (MITI), Universidad Tecnológica de Morelia, Morelia, Michoacán, México<br>Transformación digital · Docente: Dr. José Luis Cendejas Valdez</p></header>
 <main>
-<section><h2>Referencias (estilo Harvard)</h2><ol><li>Cai, H., Ao, Z., Tian, C., Wu, Z., Liu, H. et al. (2023) ‘Brain organoid reservoir computing for artificial intelligence’, <i>Nature Electronics</i>, 6, pp. 1032–1039. doi: 10.1038/s41928-023-01069-w. <a href="https://doi.org/10.1038/s41928-023-01069-w">Abrir artículo ↗</a></li><li>Jordan, F.D. et al. (2024) ‘Open and remotely accessible Neuroplatform for research in wetware computing’, <i>Frontiers in Artificial Intelligence</i>, 7, 1376042. doi: 10.3389/frai.2024.1376042. <a href="https://doi.org/10.3389/frai.2024.1376042">Abrir artículo ↗</a></li><li>Kagan, B.J., Kitchen, A.C., Tran, N.T., Habibollahi, F., Khajehnejad, M., Parker, B.J., Bhat, A., Rollo, B., Razi, A. and Friston, K.J. (2022) ‘In vitro neurons learn and exhibit sentience when embodied in a simulated game-world’, <i>Neuron</i>, 110(23), pp. 3952–3969. doi: 10.1016/j.neuron.2022.09.001. <a href="https://doi.org/10.1016/j.neuron.2022.09.001">Abrir artículo ↗</a></li></ol></section>
-<section><h2>Modelos 3D interactivos</h2><p>Arrastra para girar, pellizca o usa la rueda para acercar; doble toque para restablecer.</p>
+<section><h2>▸ Referencias (Harvard)</h2><ol><li>Cai, H., Ao, Z., Tian, C., Wu, Z., Liu, H. et al. (2023) ‘Brain organoid reservoir computing for artificial intelligence’, <i>Nature Electronics</i>, 6, pp. 1032–1039. doi: 10.1038/s41928-023-01069-w. <a href="https://doi.org/10.1038/s41928-023-01069-w">ABRIR ARTÍCULO ↗</a></li><li>Jordan, F.D. et al. (2024) ‘Open and remotely accessible Neuroplatform for research in wetware computing’, <i>Frontiers in Artificial Intelligence</i>, 7, 1376042. doi: 10.3389/frai.2024.1376042. <a href="https://doi.org/10.3389/frai.2024.1376042">ABRIR ARTÍCULO ↗</a></li><li>Kagan, B.J., Kitchen, A.C., Tran, N.T., Habibollahi, F., Khajehnejad, M., Parker, B.J., Bhat, A., Rollo, B., Razi, A. and Friston, K.J. (2022) ‘In vitro neurons learn and exhibit sentience when embodied in a simulated game-world’, <i>Neuron</i>, 110(23), pp. 3952–3969. doi: 10.1016/j.neuron.2022.09.001. <a href="https://doi.org/10.1016/j.neuron.2022.09.001">ABRIR ARTÍCULO ↗</a></li></ol></section>
+<section><h2>▸ Modelos 3D interactivos</h2><p>Arrastra para girar, pellizca o usa la rueda para acercar; doble toque para restablecer.</p>
 <div class="pestanas"><button data-modelo="propuesta" class="activo">Propuesta</button><button data-modelo="dishbrain" class="">DishBrain</button><button data-modelo="brainoware" class="">Brainoware</button><button data-modelo="neuroplatform" class="">Neuroplatform</button></div><div class="visor"><canvas id="lienzo"></canvas></div></section>
-<section><h2>Créditos de las figuras</h2><table><tr><td>Neuronas sobre HD-MEA (Fig. 1A del cartel)</td><td>Kagan et al. (2022), Figura 2G</td><td>CC BY 4.0</td></tr><tr><td>Organoide al microscopio electrónico (Fig. 1B)</td><td>Jordan et al. (2024), Figura 1C</td><td>CC BY 4.0</td></tr><tr><td>Organoide sobre MEA (Fig. 1C)</td><td>Jordan et al. (2024), Figura 1D</td><td>CC BY 4.0</td></tr><tr><td>Modelos 3D y diagramas</td><td>Elaboración propia a partir de las referencias</td><td>—</td></tr></table></section>
-<section><h2>Cartel completo</h2><a class="boton" href="index.html">Ver cartel interactivo</a><a class="boton" href="cartel-90x120.pdf">Descargar PDF (90 × 120 cm)</a></section>
+<section><h2>▸ Créditos de las figuras</h2><table><tr><td>Neuronas sobre HD-MEA (Fig. 1A del cartel)</td><td>Kagan et al. (2022), Figura 2G</td><td>CC BY 4.0</td></tr><tr><td>Organoide al microscopio electrónico (Fig. 1B)</td><td>Jordan et al. (2024), Figura 1C</td><td>CC BY 4.0</td></tr><tr><td>Organoide sobre MEA (Fig. 1C)</td><td>Jordan et al. (2024), Figura 1D</td><td>CC BY 4.0</td></tr><tr><td>Modelos 3D y diagramas</td><td>Elaboración propia a partir de las referencias</td><td>—</td></tr></table></section>
+<section><h2>▸ Cartel completo</h2><a class="boton" href="index.html">VER CARTEL INTERACTIVO</a><a class="boton" href="cartel-90x120.pdf">DESCARGAR PDF 90 × 120 CM</a></section>
 </main>
 <script src="assets/modelos3d.js"></script>
 <script>
-const v = new Modelos3D.Viewer(document.getElementById('lienzo'), 'propuesta');
+const v = new Modelos3D.Viewer(document.getElementById('lienzo'), 'propuesta', { hud: true });
 const bs = [...document.querySelectorAll('.pestanas button')];
 bs.forEach(b => b.onclick = () => { v.set(b.dataset.modelo); bs.forEach(x => x.classList.toggle('activo', x === b)); });
 </script>

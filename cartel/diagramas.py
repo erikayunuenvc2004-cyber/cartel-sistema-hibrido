@@ -2,8 +2,9 @@
 import math
 import random
 
-COL = {"blue": "#1f63d6", "red": "#d63a3a", "green": "#1f9d5a", "orange": "#ef8a17",
-       "violet": "#8b46c9", "ink": "#14213d", "muted": "#5a6680"}
+COL = {"blue": "#3d8bff", "red": "#ff5a67", "green": "#39e58c", "orange": "#ffad33",
+       "violet": "#b77dff", "ink": "#9fdcff", "muted": "#5f87a8"}
+NODO = "#081a2e"   # relleno de los nodos (fondo de pantalla)
 
 # ------------------------------------------------------------------ íconos (24x24, trazo)
 _ICON = {
@@ -67,7 +68,7 @@ def diagrama_bucle():
              f'<path d="M0,0 L10,5 L0,10 z" fill="{v}"/></marker>' for k, v in COL.items()) + '</defs>']
     # anillo y flechas en los puntos medios
     circ = f"M{cx},{cy - R} a{R},{R} 0 1,1 -0.01,0"
-    s.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#c7cfe0" stroke-width="3"/>')
+    s.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#1f4a6e" stroke-width="3" stroke-dasharray="2 3"/>')
     for i in range(n):
         a = -math.pi / 2 + 2 * math.pi * (i + 0.5) / n
         x, y = cx + R * math.cos(a), cy + R * math.sin(a)
@@ -91,16 +92,16 @@ def diagrama_bucle():
         w, h = 86, 30
         col = COL[c]
         if est == "rombo":
-            s.append(f'<polygon points="{x},{y - 22} {x + 48},{y} {x},{y + 22} {x - 48},{y}" fill="#fff" stroke="{col}" stroke-width="2"/>')
+            s.append(f'<polygon points="{x},{y - 22} {x + 48},{y} {x},{y + 22} {x - 48},{y}" fill="{NODO}" stroke="{col}" stroke-width="2"/>')
         else:
             dash = ' stroke-dasharray="4 3"' if est == "guion" else ""
-            s.append(f'<rect x="{x - w / 2:.1f}" y="{y - h / 2:.1f}" width="{w}" height="{h}" rx="7" fill="#fff" stroke="{col}" stroke-width="2"{dash}/>')
-            s.append(f'<rect x="{x - w / 2:.1f}" y="{y - h / 2:.1f}" width="7" height="{h}" rx="3" fill="{col}"/>')
+            s.append(f'<rect x="{x - w / 2:.1f}" y="{y - h / 2:.1f}" width="{w}" height="{h}" rx="2" fill="{NODO}" stroke="{col}" stroke-width="1.6"{dash}/>')
+            s.append(f'<rect x="{x - w / 2:.1f}" y="{y - h / 2:.1f}" width="5" height="{h}" rx="1" fill="{col}"/>')
         s.append(f'<text x="{x + (0 if est == "rombo" else 3):.1f}" y="{y - 2.5:.1f}" text-anchor="middle" class="b-n">{l1}</text>'
                  f'<text x="{x + (0 if est == "rombo" else 3):.1f}" y="{y + 9:.1f}" text-anchor="middle" class="b-n">{l2}</text>')
     # entrada de datos
     x0, y0 = pos[0]
-    s.append(f'<rect x="2" y="{y0 - 13}" width="58" height="26" rx="13" fill="{COL["ink"]}"/>'
+    s.append(f'<rect x="2" y="{y0 - 13}" width="58" height="26" rx="2" fill="#0f3550" stroke="{COL["ink"]}" stroke-width="1.4"/>'
              f'<text x="31" y="{y0 - 1.5}" text-anchor="middle" class="b-w">Entrada</text>'
              f'<text x="31" y="{y0 + 8.5}" text-anchor="middle" class="b-w">de datos</text>'
              f'<path d="M60,{y0} L{x0 - 45},{y0}" stroke="{COL["ink"]}" stroke-width="2.2" marker-end="url(#fl-ink)"/>')
@@ -108,17 +109,17 @@ def diagrama_bucle():
     xd, yd = pos[5]
     s.append(f'<path d="M{xd},{yd + 22} L{xd},{252}" stroke="{COL["ink"]}" stroke-width="2.2" marker-end="url(#fl-ink)"/>'
              f'<text x="{xd - 6}" y="{yd + 40}" text-anchor="end" class="b-si">Sí</text>')
-    s.append(f'<rect x="{xd - 48}" y="254" width="96" height="30" rx="7" fill="#eef1f7" stroke="{COL["ink"]}" stroke-width="2"/>'
+    s.append(f'<rect x="{xd - 48}" y="254" width="96" height="30" rx="2" fill="#0d2238" stroke="{COL["ink"]}" stroke-width="1.6"/>'
              f'<text x="{xd}" y="266.5" text-anchor="middle" class="b-n">Salida y</text>'
              f'<text x="{xd}" y="278" text-anchor="middle" class="b-n">métricas</text>')
     sx = xd + 48
     s.append(f'<path d="M{sx},269 L{150},269" stroke="{COL["orange"]}" stroke-width="2.4" marker-end="url(#fl-orange)"/>')
-    s.append(f'<rect x="152" y="240" width="146" height="58" rx="9" fill="#fff4e6" stroke="{COL["orange"]}" stroke-width="2.4"/>'
+    s.append(f'<rect x="152" y="240" width="146" height="58" rx="2" fill="#2a1806" stroke="{COL["orange"]}" stroke-width="1.8"/>'
              f'<text x="225" y="256" text-anchor="middle" class="b-o">Supervisión del investigador</text>')
     for k, (t, xx) in enumerate([("Valida", 175), ("Descarta cultivo", 245), ("Redefine protocolo", 225)]):
         yy = 263 if k < 2 else 280
         w = len(t) * 4.6 + 10
-        s.append(f'<rect x="{xx - w / 2:.1f}" y="{yy}" width="{w:.1f}" height="13" rx="6.5" fill="#fff" stroke="{COL["orange"]}" stroke-width="1.2"/>'
+        s.append(f'<rect x="{xx - w / 2:.1f}" y="{yy}" width="{w:.1f}" height="13" rx="1.5" fill="{NODO}" stroke="{COL["orange"]}" stroke-width="1"/>'
                  f'<text x="{xx}" y="{yy + 9.4}" text-anchor="middle" class="b-c">{t}</text>')
     s.append("</svg>")
     return "".join(s)
