@@ -155,6 +155,17 @@
                color: var(--x-tinta); padding: 2px 8px; cursor: pointer; }
 .exp-lienzo:fullscreen { background: #fff; }
 
+/* leyenda numerada del visor 3D (fuera del dibujo para no taparlo) */
+.exp-leyenda { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px 12px; margin-top: 8px; font-size: 12.5px; line-height: 1.3; }
+.exp-leyenda li { display: flex; gap: 8px; align-items: flex-start; padding: 3px 4px; cursor: pointer; border: 1px solid transparent; }
+.exp-leyenda li:hover, .exp-leyenda li.activo { border-color: var(--x-linea); background: var(--x-fondo); }
+.exp-leyenda i { font-style: normal; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700;
+                 display: flex; align-items: center; justify-content: center; font-size: 12px; box-shadow: 0 0 0 1.5px var(--x-tinta); }
+.exp-visor3d:fullscreen { background: #fff; display: flex; flex-direction: column; padding: 14px; }
+.exp-visor3d:fullscreen .exp-lienzo { flex: 1; height: auto; }
+.exp-visor3d:fullscreen .exp-leyenda { font-size: 15px; }
+.exp-leyenda b { text-transform: uppercase; font-size: 11.5px; letter-spacing: .03em; }
+
 /* bucle: el diagrama del cartel ampliado con pasos */
 .exp-bucle { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; align-items: start; }
 .exp-bucle svg { width: 100%; height: auto; display: block; border: 1.5px solid var(--x-tinta); background: #fff; }

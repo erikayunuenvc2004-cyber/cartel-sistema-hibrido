@@ -381,13 +381,27 @@
     }
     draw.sort((a, b) => (a.ly - b.ly) || (b.z - a.z));
     for (const d of draw) d.f();
-    if (opts.labels !== false) drawLabels(ctx, W, H, overlay);
+    if (opts.labels === "numeros") drawBadges(ctx, W, H, overlay, opts);
+    else if (opts.labels !== false) drawLabels(ctx, W, H, overlay, opts);
   }
 
   function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 
-  function drawLabels(ctx, W, H, labels) {
-    const fs = Math.max(9, W * (MONO ? 0.024 : 0.026)), lh = fs * 1.2, badge = fs * 0.78;
+  /* Solo números sobre el modelo (la leyenda va fuera del lienzo): no tapan el dibujo. */
+  function drawBadges(ctx, W, H, labels, o = {}) {
+    const r = Math.min(Math.max(9, W * 0.018), o.labelMax ? o.labelMax * 0.62 : 99);
+    for (const l of labels) {
+      const c = hc(l.c), act = o.highlight === l.n, rr = act ? r * 1.35 : r;
+      ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(l.q[0], l.q[1], rr + Math.max(1.5, r * 0.22), 0, 7); ctx.fill();
+      ctx.fillStyle = act ? (AQUA ? "#042f2e" : c) : c; ctx.beginPath(); ctx.arc(l.q[0], l.q[1], rr, 0, 7); ctx.fill();
+      if (act) { ctx.strokeStyle = AQUA ? "#042f2e" : c; ctx.lineWidth = Math.max(1.5, r * 0.18); ctx.beginPath(); ctx.arc(l.q[0], l.q[1], rr * 1.9, 0, 7); ctx.stroke(); }
+      ctx.fillStyle = act || legible(c) === c ? "#ffffff" : "#042f2e"; ctx.font = `700 ${rr * 1.15}px ${FONT}`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(l.n), l.q[0], l.q[1] + rr * 0.06);
+    }
+  }
+
+  function drawLabels(ctx, W, H, labels, o = {}) {
+    const fs = Math.min(Math.max(9, W * (MONO ? 0.024 : 0.026)), o.labelMax || 1e9), lh = fs * 1.2, badge = fs * 0.78;
     const font = (w, k = 1) => `${w} ${fs * k}px ${FONT}`;
     const items = labels.map(l => {
       const t = l.lines.map((x, i) => MONO && i === 0 ? x.toUpperCase() : x);
@@ -483,8 +497,10 @@
       const { width: W, height: H } = this.cv, ctx = this.ctx;
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
       const e = this.encuadre;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      const o = { labelMax: 15 * dpr, ...this.o, highlight: this.highlight };
       render(ctx, W, H, this.model, this.cam, this.t, this.name === "propuesta" ? this.explode : 1,
-             e ? { ...this.o, dx: e.dx, dy: e.dy } : this.o);
+             e ? { ...o, dx: e.dx, dy: e.dy } : o);
       requestAnimationFrame(n => this.loop(n));
     }
   }
@@ -543,5 +559,11 @@
     return cv.toDataURL("image/png");
   }
 
-  window.Modelos3D = { Viewer, MODELS, snapshot, render, fit };
+  function legend(name) {
+    LAYER = 0; HUD = false; AQUA = true;
+    return MODELS[name].build(2.3, 1).filter(it => it.t === "L").map(it => ({ n: it.n, lines: it.lines, color: hc(it.c) }))
+      .sort((a, b) => a.n - b.n);
+  }
+
+  window.Modelos3D = { Viewer, MODELS, snapshot, render, fit, legend };
 })();

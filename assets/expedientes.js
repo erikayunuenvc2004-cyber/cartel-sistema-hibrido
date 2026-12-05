@@ -11,6 +11,7 @@
   const orden = datos.map(d => d.id);
   const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const rnd = (a = 0, b = 1) => a + Math.random() * (b - a);
+  const claro = c => { const n = parseInt(String(c).slice(1), 16); return (0.2126 * (n >> 16 & 255) + 0.7152 * (n >> 8 & 255) + 0.0722 * (n & 255)) / 255 > 0.6; };
   function semilla(s) { return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
   function gauss(r = Math.random) { let u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 
@@ -152,24 +153,40 @@
       const caja = h("div", "exp-lienzo alto");
       const cv = h("canvas", "arrastre"); caja.appendChild(cv);
       const amp = h("button", "exp-ampliar", "⛶ PANTALLA COMPLETA");
-      amp.onclick = () => document.fullscreenElement ? document.exitFullscreen() : caja.requestFullscreen();
       caja.appendChild(amp);
-      e.appendChild(caja);
+      const ley = h("ol", "exp-leyenda");
+      const marco = h("div", "exp-visor3d"); marco.append(caja, ley); e.appendChild(marco);
       const ctl = h("div", "exp-ctl");
       const nombres = { propuesta: "Propuesta", dishbrain: "DishBrain", brainoware: "Brainoware", neuroplatform: "Neuroplatform" };
       const bs = Object.entries(nombres).map(([k, n]) => { const x = h("button", k === b.modelo ? "activo" : "", n); x.dataset.m = k; return x; });
       bs.forEach(x => ctl.appendChild(x));
+      const modos = [["numeros", "ETIQUETAS: NÚMEROS"], [undefined, "ETIQUETAS: COMPLETAS"], [false, "ETIQUETAS: OCULTAS"]];
+      const be = h("button", "", modos[0][1]); be.title = "Cambiar cómo se muestran las etiquetas"; ctl.appendChild(be);
       const lab = h("label", "", 'Separar capas <input type="range" min="0" max="100" value="100">');
       ctl.appendChild(lab); e.appendChild(ctl);
       if (b.pie) e.appendChild(h("p", "exp-apie", b.pie));
       requestAnimationFrame(() => {
         if (!window.Modelos3D) return;
-        const v = new Modelos3D.Viewer(cv, b.modelo, { mono: true, aqua: true });
+        const v = new Modelos3D.Viewer(cv, b.modelo, { mono: true, aqua: true, labels: "numeros" });
+        let modo = 0;
+        const leyenda = k => {
+          ley.innerHTML = "";
+          (Modelos3D.legend ? Modelos3D.legend(k) : []).forEach(it => {
+            const li = h("li", "", `<i style="--c:${it.color};color:${claro(it.color) ? "#042f2e" : "#fff"}">${it.n}</i><span><b>${it.lines[0]}</b> ${it.lines.slice(1).join(" ")}</span>`);
+            li.onmouseenter = () => { v.highlight = it.n; li.classList.add("activo"); };
+            li.onmouseleave = () => { v.highlight = null; li.classList.remove("activo"); };
+            li.onclick = () => { v.highlight = v.highlight === it.n ? null : it.n; };
+            ley.appendChild(li);
+          });
+          ley.style.display = modos[modo][0] === "numeros" ? "" : "none";
+        };
         const rg = lab.querySelector("input");
-        const muestra = k => { lab.style.visibility = k === "propuesta" ? "visible" : "hidden"; };
+        const muestra = k => { lab.style.visibility = k === "propuesta" ? "visible" : "hidden"; leyenda(k); };
         muestra(b.modelo);
         bs.forEach(x => x.onclick = () => { v.set(x.dataset.m); bs.forEach(y => y.classList.toggle("activo", y === x)); muestra(x.dataset.m); });
+        be.onclick = () => { modo = (modo + 1) % modos.length; v.o.labels = modos[modo][0]; be.textContent = modos[modo][1]; v.ajustar(); leyenda(v.name); };
         rg.oninput = () => { v.manualExplode = rg.value / 100; };
+        amp.onclick = () => document.fullscreenElement ? document.exitFullscreen() : marco.requestFullscreen();
         paradas.push(() => { v.loop = () => {}; });
       });
     }
@@ -186,15 +203,22 @@
     const ro = new ResizeObserver(ajusta); ro.observe(cv); ajusta();
     L.bucle = fn => { let t0 = performance.now(), ult = t0;
       const paso = n => { if (!L.vivo) return; const dt = Math.min(0.05, (n - ult) / 1000); ult = n;
-        const c = L.ctx; c.setTransform(L.dpr, 0, 0, L.dpr, 0, 0); c.clearRect(0, 0, L.W, L.H); fn(c, (n - t0) / 1000, dt); requestAnimationFrame(paso); };
+        requestAnimationFrame(paso); if (L.W < 60 || L.H < 60) return;   // aún sin tamaño: no dibujar
+        const c = L.ctx; c.setTransform(L.dpr, 0, 0, L.dpr, 0, 0); c.clearRect(0, 0, L.W, L.H);
+        try { fn(c, (n - t0) / 1000, dt); } catch (err) { console.warn(err); } };
       requestAnimationFrame(paso); };
     L.parar = () => { L.vivo = false; ro.disconnect(); };
     return L;
   }
   function controles(padre) { const c = h("div", "exp-ctl"); padre.appendChild(c); return c; }
   function boton(c, txt, fn, activo) { const b = h("button", activo ? "activo" : "", txt); b.onclick = fn; c.appendChild(b); return b; }
-  function txt(c, s, x, y, { tam = 12, peso = 400, color = K.tinta, al = "left", base = "alphabetic" } = {}) {
-    c.font = `${peso} ${tam}px ${FUENTE}`; c.fillStyle = color; c.textAlign = al; c.textBaseline = base; c.fillText(s, x, y);
+  function txt(c, s, x, y, { tam = 12, peso = 400, color = K.tinta, al = "left", base = "alphabetic", fondo = false } = {}) {
+    c.font = `${peso} ${tam}px ${FUENTE}`; c.textAlign = al; c.textBaseline = base;
+    if (fondo) {                       // recuadro blanco detrás: el texto nunca queda encima de una línea
+      const w = c.measureText(s).width, x0 = al === "center" ? x - w / 2 : al === "right" ? x - w : x;
+      c.fillStyle = "rgba(255,255,255,.92)"; c.fillRect(x0 - 3, y - tam * 0.95, w + 6, tam * 1.3);
+    }
+    c.fillStyle = color; c.fillText(s, x, y);
   }
   function caja(c, x, y, w, hh, borde = K.tinta, relleno = "#fff", g = 1.5) { c.fillStyle = relleno; c.fillRect(x, y, w, hh); c.strokeStyle = borde; c.lineWidth = g; c.strokeRect(x + .5, y + .5, w, hh); }
   function ejes(c, x0, y0, x1, y1, ex, ey) {
@@ -235,24 +259,22 @@
       if (t0 > 0 && prog >= N && performance.now() - t0 > 9000) t0 = -1;
       // umbral
       c.setLineDash([6, 5]); c.strokeStyle = K.oscuro; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x0, Y(umbral)); c.lineTo(x1, Y(umbral)); c.stroke(); c.setLineDash([]);
-      txt(c, "umbral: 90 % de la mediana previa", x0 + 6, Y(umbral) - 6, { tam: 10, peso: 700, color: K.oscuro });
+      txt(c, "umbral: 90 % de la mediana previa", x0 + 6, Y(umbral) + 14, { tam: 10, peso: 700, color: K.oscuro, fondo: true });
       // deriva
       if (prog > DER) { c.fillStyle = "rgba(20,184,166,.08)"; c.fillRect(X(DER), y0, X(Math.min(prog, N - 1)) - X(DER), y1 - y0);
         c.strokeStyle = K.tinta; c.lineWidth = 2; c.beginPath(); c.moveTo(X(DER), y0); c.lineTo(X(DER), y1); c.stroke();
-        txt(c, "DERIVA", X(DER) + 5, y0 + 12, { tam: 11, peso: 700 }); }
+        txt(c, "DERIVA", X(DER) + 5, y0 + 12, { tam: 11, peso: 700, fondo: true }); }
       else txt(c, "pulsa «Aplicar deriva»", X(DER) + 8, y0 + 14, { tam: 11, color: K.tenue });
       Object.keys(ser).forEach(k => {
         if (!vis[k]) return; const [col, gr, da] = est[k];
         c.strokeStyle = col; c.lineWidth = gr; c.setLineDash(da); c.beginPath();
         for (let i = 0; i < Math.floor(prog); i++) { const p = [X(i), Y(ser[k][i])]; i ? c.lineTo(...p) : c.moveTo(...p); }
         c.stroke(); c.setLineDash([]);
-        const i = Math.max(0, Math.floor(prog) - 1);
-        txt(c, k, X(i) + 5, Y(ser[k][i]) + 4, { tam: 12, peso: 700, color: col });
       });
       if (vis.A && rec && prog > rec + 10) {
         c.fillStyle = K.tinta; c.beginPath(); c.arc(X(rec), Y(ser.A[rec]), 5, 0, 7); c.fill();
-        c.strokeStyle = K.tinta; c.lineWidth = 1; c.beginPath(); c.moveTo(X(rec), Y(ser.A[rec]) - 6); c.lineTo(X(rec), y0 + 34); c.stroke();
-        txt(c, `recuperación: ${rec - DER} ventanas`, X(rec) + 4, y0 + 30, { tam: 11, peso: 700 });
+        c.strokeStyle = K.tinta; c.lineWidth = 1; c.beginPath(); c.moveTo(X(rec), Y(ser.A[rec]) + 6); c.lineTo(X(rec), y1 - 30); c.stroke();
+        txt(c, `A se recupera: ${rec - DER} ventanas`, Math.min(X(rec), x1 - 4), y1 - 16, { tam: 11, peso: 700, al: X(rec) > x1 - 190 ? "right" : "left", fondo: true });
       }
       // leyenda
       let ly = y0 + 6; Object.keys(nom).forEach(k => { const [col, gr, da] = est[k]; c.globalAlpha = vis[k] ? 1 : .3; c.strokeStyle = col; c.lineWidth = gr; c.setLineDash(da);
@@ -287,7 +309,7 @@
       c.strokeStyle = K.tinta; c.beginPath(); c.moveTo(x0, yb); c.lineTo(x1, yb); c.stroke();
       txt(c, "tasa de red", x0 - 10, yb - 6, { tam: 10, color: K.tenue, al: "right" });
       txt(c, "← 5 s", x0, H - 12, { tam: 10, color: K.tenue }); txt(c, "ahora", x1, H - 12, { tam: 10, color: K.tenue, al: "right" });
-      if (rafaga > 0) txt(c, "RÁFAGA DE RED", x1 - 4, yR + 12, { tam: 11, peso: 700, color: K.acento, al: "right" });
+      if (rafaga > 0) txt(c, "RÁFAGA DE RED", x1 - 4, yR + 12, { tam: 11, peso: 700, color: K.acento, al: "right", fondo: true });
     });
     return L.parar;
   };
@@ -354,7 +376,7 @@
           c.strokeStyle = K.oscuro; c.lineWidth = .8; c.strokeRect(p[0] - sz / 2, p[1] - sz / 2, sz, sz);
           if (e.v > 0.5) { c.strokeStyle = `rgba(15,118,110,${e.v * .6})`; c.beginPath(); c.arc(p[0], p[1], sz * (2.6 - e.v), 0, 7); c.stroke(); }
         });
-        const a = pr([1.4, y0, 1.4]); txt(c, "HD-MEA · electrodos", a[0] + 6, a[1] + 4, { tam: 11, peso: 700, color: K.oscuro });
+        const a = pr([1.4, y0, 1.4]); txt(c, "HD-MEA · electrodos", a[0] + 6, a[1] + 16, { tam: 11, peso: 700, color: K.oscuro, fondo: true });
       }
       if (modo !== "actividad") { const g = c.createRadialGradient(cx - s * .25, cy - s * .3, s * .1, cx, cy, s * 1.15);
         g.addColorStop(0, "rgba(204,251,241,.85)"); g.addColorStop(.75, "rgba(94,234,212,.35)"); g.addColorStop(1, "rgba(20,184,166,0)");
@@ -428,7 +450,7 @@
     const ent = [], sal = []; for (let k = 0; k < 8; k++) { ent.push([4 + (k % 4) * 2, 5 + Math.floor(k / 4) * 3]); sal.push([C - 11 + (k % 4) * 2, 9 + Math.floor(k / 4) * 3]); }
     const ondas = []; let prox = 0.5;
     L.bucle((c, t, dt) => {
-      const W = L.W, H = L.H, m = 16, paso = Math.min((W - 2 * m - 140) / C, (H - 2 * m - 20) / F), x0 = m, y0 = m + 14;
+      const W = L.W, H = L.H, m = 16, paso = Math.min((W - 2 * m - 150) / C, (H - 2 * m - 28) / F), x0 = m, y0 = m + 24;
       for (let k = 0; k < v.length; k++) v[k] *= Math.exp(-dt * 3);
       fuentes.forEach(f => { f.x += f.vx * dt * 2; f.y += f.vy * dt * 2; if (f.x < 2 || f.x > C - 2) f.vx *= -1; if (f.y < 2 || f.y > F - 2) f.vy *= -1;
         if (Math.random() < dt * 4) for (let i = 0; i < C; i++) for (let j = 0; j < F; j++) { const d = (i - f.x) ** 2 + (j - f.y) ** 2; if (d < 6) v[j * C + i] = Math.max(v[j * C + i], Math.exp(-d / 2.5)); } });
@@ -531,7 +553,7 @@
           return;
         }
         if (!est) { txt(c, "· · · sin estímulo: mide cuánto cambia el equipo o el cultivo solo", x0 + 6, ym + 14, { tam: 11, color: K.tenue }); return; }
-        for (let p = 0; p < 9; p++) { const x = x0 + 6 + ((p * 0.11 + t * 0.18) % 1) * (x1 - x0 - 6); c.fillStyle = K.aqua; c.fillRect(x, ym + 2, 4, 16); }
+        const fin = ret ? x1 - 134 : x1 - 6; for (let p = 0; p < 9; p++) { const x = x0 + 6 + ((p * 0.11 + t * 0.18) % 1) * (fin - x0 - 6); c.fillStyle = K.aqua; c.fillRect(x, ym + 2, 4, 16); }
         if (ret) { const f = (t % 2.4) < 0.25; c.fillStyle = f ? K.tinta : "rgba(4,47,46,.12)"; c.fillRect(x1 - 120, ym - 4, 110, 26);
           txt(c, "retroalimentación", x1 - 65, ym + 13, { tam: 10.5, peso: 700, color: f ? "#fff" : K.tinta, al: "center" }); }
       });
@@ -544,8 +566,9 @@
     const L = lienzo(padre, { alto: 330 }), sig = [], mk = []; let tt = 0, prox = 0.3;
     const fs = 600, sigma = 1;
     L.bucle((c, t, dt) => {
-      const W = L.W, H = L.H, x0 = 16, x1 = W - 16, VENT = 2, n = Math.floor(dt * fs);
-      for (let k = 0; k < n; k++) { tt += 1 / fs; let v = gauss() * sigma * 0.9;
+      const W = L.W, H = L.H, x0 = 16, x1 = W - 16, VENT = 2;
+      if (t - tt > VENT) { tt = t - VENT; prox = Math.max(prox, tt); }
+      while (tt < t) { tt += 1 / fs; let v = gauss() * sigma * 0.9;
         if (tt > prox) { prox = tt + rnd(0.05, 0.4); sig.push(-rnd(6.5, 12)); sig.push(rnd(2, 4)); mk.push(tt); tt += 2 / fs; continue; }
         sig.push(v); }
       while (sig.length > VENT * fs) sig.shift(); while (mk.length && mk[0] < tt - VENT) mk.shift();
@@ -633,7 +656,7 @@
     const b = { x: .5, y: .5, vx: .38, vy: .27 }; let pal = .5, msg = "", tmsg = -9, estado = 0, aciertos = 0, fallos = 0;
     const elec = Array.from({ length: 8 }, () => 0), mot = [0, 0];
     L.bucle((c, t, dt) => {
-      const W = L.W, H = L.H, gw = Math.min(W * 0.5, (H - 40) * 1.2), gh = gw / 1.2, gx = 16, gy = 30;
+      const W = L.W, H = L.H, gw = Math.min(W * 0.5, (H - 80) * 1.2), gh = gw / 1.2, gx = 16, gy = 30;
       b.x += b.vx * dt; b.y += b.vy * dt; if (b.y < 0.02 || b.y > .98) b.vy *= -1; if (b.x > .98) b.vx *= -1;
       const objetivo = b.y + Math.sin(t * 1.7) * 0.22; pal += Math.sign(objetivo - pal) * Math.min(Math.abs(objetivo - pal), dt * 0.8);
       mot[0] = Math.max(0, objetivo - pal); mot[1] = Math.max(0, pal - objetivo);
