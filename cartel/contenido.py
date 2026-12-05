@@ -12,7 +12,7 @@ URL_REFERENCIAS = URL_SITIO + "referencias.html"
 TITULO = "Hacia un sistema híbrido biológico-electrónico:"
 SUBTITULO = "planteamiento de una solución para el procesamiento adaptativo de datos"
 AUTORES = "Erika Yunuen Calderón Vázquez"
-ADSCRIPCION = ("Maestría en Innovación Tecnológica (Posgrados MITI), Universidad Tecnológica de Morelia, "
+ADSCRIPCION = ("Maestría en Innovación en Tecnologías de la Información (MITI), Universidad Tecnológica de Morelia, "
                "Morelia, Michoacán, México")
 MATERIA = "Transformación digital · Docente: Dr. José Luis Cendejas Valdez"
 

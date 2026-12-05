@@ -42,9 +42,10 @@ h1 .sub { display: block; font-size: 60pt; font-weight: 400; color: #dbe3ff; mar
 .dims span { border: 0.5mm solid rgba(255,255,255,.45); border-radius: 10mm; padding: 1.2mm 5mm; }
 .emblema { position: absolute; top: 24mm; width: 120mm; height: 120mm; }
 .emblema.izq { left: 6mm; } .emblema.der { right: 6mm; }
-.logo { position: absolute; top: 96mm; width: 60mm; height: 60mm; border: 0.6mm dashed rgba(255,255,255,.55); border-radius: 4mm;
-        display: flex; align-items: center; justify-content: center; font-size: 16pt; color: #dbe3ff; text-align: center; line-height: 1.2; }
-.logo.izq { left: 22mm; } .logo.der { right: 22mm; }
+.logo { position: absolute; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 1mm 4mm rgba(0,0,0,.35); }
+.logo img { max-width: 100%; max-height: 100%; display: block; }
+.logo.izq { left: 18mm; top: 104mm; width: 128mm; height: 54mm; border-radius: 4mm; padding: 4mm 6mm; }
+.logo.der { right: 26mm; top: 92mm; width: 76mm; height: 76mm; border-radius: 50%; padding: 0; overflow: hidden; }
 
 /* ---------- rejilla ---------- */
 main { display: grid; grid-template-columns: 262mm 300mm 262mm; column-gap: 15mm; padding: 12mm 15.5mm 0; height: 992mm; }
@@ -240,7 +241,7 @@ def cartel_html():
 <div class="cartel" id="cartel">
 <header>
   {patron_neuronal()}
-  <div class="logo izq">[Logo<br>UTM]</div><div class="logo der">[Logo<br>Posgrados MITI]</div>
+  <div class="logo izq"><img src="assets/img/logo_utm.png" alt="Universidad Tecnológica de Morelia"></div><div class="logo der"><img src="assets/img/logo_miti.png" alt="MITI, generación 2026-2028"></div>
   <h1>{T_.TITULO}<span class="sub">{T_.SUBTITULO}</span></h1>
   <p class="autores">{T_.AUTORES}</p>
   <p class="adscr">{T_.ADSCRIPCION}<br>{T_.MATERIA}</p>
