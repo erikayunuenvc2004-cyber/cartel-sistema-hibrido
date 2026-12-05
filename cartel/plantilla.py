@@ -16,10 +16,10 @@ def marcas(txt):
     return re.sub(r"\[NR:([^\]]+)\]", r'<span class="pill nr">\1</span>', txt)
 
 
-def seccion(num, titulo, cuerpo, clase="", codigo=""):
-    n = f'<span class="num">{num:02d}</span>' if num else '<span class="num">QR</span>'
-    return (f'<section class="panel {clase}"><h2>{n}<span class="tt">{titulo}</span>'
-            f'<span class="deco">{codigo}<i></i><i></i><i></i><i class="off"></i></span></h2>'
+def seccion(num, titulo, cuerpo, clase=""):
+    """Panel numerado. Sin abreviaturas de sección: el número y el título bastan."""
+    return (f'<section class="panel {clase}"><h2><span class="num">{num:02d}</span>'
+            f'<span class="tt">{titulo}</span></h2>'
             f'<div class="cuerpo">{cuerpo}</div></section>')
 
 
@@ -42,8 +42,8 @@ body { overflow-x: hidden; }
 b, strong { font-weight: 700; color: var(--tinta); }
 
 /* ---------- cabecera ---------- */
-header { position: relative; height: 176mm; margin: 12mm 15.5mm 0; border: 0.5mm solid var(--tinta); background: #fff;
-         display: grid; grid-template-columns: 112mm 1fr 96mm; align-items: center; padding: 12mm 6mm 22mm; }
+header { position: relative; height: 168mm; margin: 12mm 15.5mm 0; border: 0.5mm solid var(--tinta); background: #fff;
+         display: grid; grid-template-columns: 112mm 1fr 96mm; align-items: center; padding: 10mm 6mm 40mm; }
 header .barra-sup { position: absolute; left: 0; right: 0; top: 0; height: 11mm; background: var(--tinta); color: #fff;
                     display: flex; justify-content: space-between; align-items: center; padding: 0 6mm; font-size: 15pt; letter-spacing: .2em; }
 .titulo { text-align: center; }
@@ -55,14 +55,17 @@ h1 .sub { display: block; font-size: 40pt; font-weight: 400; color: var(--acento
 .logo img { max-width: 100%; max-height: 100%; display: block; }
 .logo.utm { width: 106mm; height: 44mm; }
 .logo.miti { width: 90mm; height: 90mm; justify-self: end; }
-.clave { position: absolute; left: 0; right: 0; bottom: 0; height: 15mm; border-top: 0.4mm solid var(--linea); display: flex;
+.banda-cal { position: absolute; left: 0; right: 0; bottom: 14mm; height: 20mm; background: var(--tinta); color: #fff;
+         display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 8mm;
+         font-size: 19.5pt; font-weight: 700; letter-spacing: .05em; line-height: 1.15; }
+.clave { position: absolute; left: 0; right: 0; bottom: 0; height: 14mm; border-top: 0.4mm solid var(--linea); display: flex;
          align-items: center; justify-content: center; gap: 7mm; font-size: 17pt; letter-spacing: .04em; }
 .clave b { letter-spacing: .2em; color: var(--tenue); font-weight: 700; }
 .clave span { display: inline-flex; align-items: center; gap: 2.4mm; }
 .clave span::before { content: ""; width: 7mm; height: 7mm; background: var(--c); }
 
 /* ---------- paneles tipo visor (versión clara) ---------- */
-main { display: grid; grid-template-columns: 262mm 300mm 262mm; column-gap: 15mm; padding: 11mm 15.5mm 0; height: 982mm; }
+main { display: grid; grid-template-columns: 285mm 292mm 262mm; column-gap: 15mm; padding: 10mm 15.5mm 0; height: 984mm; }
 .col { display: flex; flex-direction: column; gap: 9mm; min-height: 0; position: relative; }
 .panel { position: relative; background: #fff; border: 0.4mm solid var(--linea); display: flex; flex-direction: column; min-height: 0;
          background-image:
@@ -78,16 +81,12 @@ main { display: grid; grid-template-columns: 262mm 300mm 262mm; column-gap: 15mm
 .panel h2 { display: flex; align-items: stretch; border-bottom: 0.5mm solid var(--tinta); }
 .panel h2 .num { background: var(--tinta); color: #fff; font-size: 34pt; font-weight: 700; padding: 1.5mm 4mm; display: flex; align-items: center; }
 .panel h2 .tt { font-size: 31pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2.6mm 4mm 2.2mm; line-height: 1.1; align-self: center; }
-.panel h2 .deco { margin-left: auto; display: flex; gap: 1.2mm; align-items: center; font-size: 12pt; color: var(--tenue); letter-spacing: .1em; padding-right: 4mm; }
-.panel h2 .deco i { width: 2.4mm; height: 5mm; background: var(--tinta); opacity: .75; }
-.panel h2 .deco i.off { background: transparent; border: 0.35mm solid var(--tinta); }
 .panel .cuerpo { padding: 4mm 5mm 4.5mm; flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .cuerpo > * + * { margin-top: 3mm; }
 .lista { list-style: none; }
 .lista li { position: relative; padding-left: 7mm; }
 .lista li + li { margin-top: 2.4mm; }
 .lista li::before { content: "▸"; position: absolute; left: 0; color: var(--acento); }
-.sigue { position: absolute; right: 0; bottom: -7.5mm; font-size: 14pt; font-weight: 700; color: var(--acento); letter-spacing: .1em; }
 .pie { font-size: 16pt; line-height: 1.28; color: var(--tenue); }
 .pie b { color: var(--tinta); }
 .cita { color: var(--acento); }
@@ -102,6 +101,31 @@ main { display: grid; grid-template-columns: 262mm 300mm 262mm; column-gap: 15mm
 .fotos b { position: absolute; left: 0; top: 0; background: var(--tinta); color: #fff; font-size: 16pt; padding: 0 2mm; }
 .fotos figcaption { font-size: 14pt; line-height: 1.15; padding: 1mm 1.6mm; border-top: 0.4mm solid var(--tinta); }
 .ods { font-size: 17.5pt; line-height: 1.28; border: 0.4mm dashed var(--linea); padding: 2mm 3mm; }
+
+.pregunta { border: 0.6mm solid var(--acento); border-left: 3.4mm solid var(--acento); background: var(--fondo);
+            padding: 3mm 4mm; font-size: 22pt; line-height: 1.26; }
+.pregunta b.et { display: block; font-size: 15pt; letter-spacing: .2em; color: var(--acento); text-transform: uppercase; margin-bottom: 1mm; }
+.noafirma { font-size: 17pt; line-height: 1.26; border: 0.4mm dashed var(--orange); padding: 2mm 3mm; color: var(--tinta); }
+
+.hipo { display: grid; grid-template-columns: 44mm 1fr; gap: 2mm 3.5mm; font-size: 19.5pt; line-height: 1.24; }
+.hipo dt { font-weight: 700; color: #fff; background: var(--acento); padding: 0.8mm 2mm; align-self: start; text-align: center; font-size: 15pt; letter-spacing: .04em; }
+.destacado { border-left: 2.4mm solid var(--orange); background: var(--fondo); padding: 2mm 3mm; font-size: 18pt; line-height: 1.26; }
+.brazos { display: grid; grid-template-columns: 11mm 1fr; gap: 1.6mm 3mm; font-size: 17.5pt; line-height: 1.22; }
+.brazos dt { font-weight: 700; background: var(--tinta); color: #fff; text-align: center; align-self: start; }
+.brazos dt.clave-e { background: var(--orange); }
+.espec { display: grid; grid-template-columns: 62mm 1fr; font-size: 16.5pt; line-height: 1.2; }
+.espec dt, .espec dd { padding: 1.15mm 0; border-top: 0.35mm solid var(--linea); }
+.espec dt { font-weight: 700; color: var(--acento); text-transform: uppercase; font-size: 13pt; letter-spacing: .03em; }
+.sup { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; }
+.sup div { border: 0.4mm solid var(--linea); border-top: 1.6mm solid var(--orange); padding: 1.6mm 2.4mm; font-size: 15.5pt; line-height: 1.18; }
+.sup b { display: block; text-transform: uppercase; letter-spacing: .04em; font-size: 14pt; color: var(--orange); }
+.limites { list-style: none; }
+.limites li { position: relative; padding-left: 8mm; font-size: 17.5pt; line-height: 1.24; }
+.limites li + li { margin-top: 2mm; }
+.limites li::before { content: "!"; position: absolute; left: 0; top: 0; width: 5.6mm; height: 5.6mm; background: var(--orange);
+                      color: #fff; font-weight: 700; font-size: 13pt; display: flex; align-items: center; justify-content: center; }
+.final { border: 0.6mm solid var(--tinta); background: var(--fondo); padding: 3mm 4mm; font-size: 20.5pt; line-height: 1.28; }
+.fracaso { font-size: 17pt; line-height: 1.24; }
 
 .qpc { display: grid; grid-template-columns: 37mm 1fr; gap: 2mm 3.5mm; font-size: 20.5pt; line-height: 1.25; }
 .qpc dt { font-weight: 700; color: #fff; background: var(--acento); padding: 0.5mm 2mm; align-self: start; text-align: center; }
@@ -155,10 +179,10 @@ svg.bucle text { font-family: FUENTE; }
 .visor:fullscreen { background: #fff; }
 
 /* ---------- tabla evidencia vs. propuesta ---------- */
-table.cmp { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 17.5pt; line-height: 1.22; }
-table.cmp th, table.cmp td { padding: 2.2mm 1.5mm; vertical-align: top; text-align: left; border-top: 0.35mm solid var(--linea); }
+table.cmp { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 16pt; line-height: 1.18; }
+table.cmp th, table.cmp td { padding: 1.5mm 1.4mm; vertical-align: top; text-align: left; border-top: 0.35mm solid var(--linea); }
 table.cmp thead th { border-top: 0; vertical-align: bottom; padding: 0 1mm 1.6mm; }
-table.cmp thead .mini { position: relative; height: 104mm; border: 0.4mm solid var(--linea); cursor: pointer;
+table.cmp thead .mini { position: relative; height: 68mm; border: 0.4mm solid var(--linea); cursor: pointer;
                         background: radial-gradient(circle at 50% 45%, #fff, #effcf9); }
 table.cmp thead .mini canvas, table.cmp thead .mini img { position: absolute; inset: 0; width: 100%; height: 100%; }
 table.cmp thead .mini img { display: none; object-fit: contain; }
@@ -167,10 +191,10 @@ table.cmp thead .nom small { display: block; font-weight: 400; font-size: 12.5pt
 table.cmp thead tr.banda th { font-size: 12.5pt; letter-spacing: .18em; color: var(--tenue); text-align: center; padding: 0 0 1.2mm; border-bottom: 0.6mm solid var(--tinta); }
 table.cmp thead tr.banda th.hy { color: var(--orange); border-bottom-color: var(--orange); }
 table.cmp thead tr.banda th:first-child { border-bottom: 0; }
-table.cmp tbody th { color: var(--acento); font-weight: 700; text-transform: uppercase; font-size: 14.5pt; letter-spacing: .03em; }
+table.cmp tbody th { color: var(--acento); font-weight: 700; text-transform: uppercase; font-size: 13.5pt; letter-spacing: .03em; }
 table.cmp td.prop { background: var(--fondo); }
 .pill { display: inline-block; font-size: 13pt; font-weight: 700; padding: 0.2mm 2mm; white-space: nowrap; border: 0.35mm solid var(--tenue); color: var(--tenue); }
-.infra { display: grid; grid-template-columns: 82mm 1fr; gap: 3.5mm; align-items: center; font-size: 17pt; line-height: 1.25; border: 0.4mm dashed var(--linea); padding: 2mm; }
+.infra { font-size: 16pt; line-height: 1.25; border: 0.4mm dashed var(--linea); padding: 2mm; }
 .infra .mini { position: relative; height: 70mm; cursor: pointer; }
 .infra .mini canvas, .infra .mini img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .infra .mini img { display: none; object-fit: contain; }
@@ -185,13 +209,12 @@ table.cmp td.prop { background: var(--fondo); }
 .futuras div { display: flex; flex-wrap: wrap; gap: 1.8mm; margin-top: 1.2mm; text-transform: none; letter-spacing: 0; }
 .futuras span { font-weight: 400; border: 0.4mm solid var(--tinta); color: var(--tinta); padding: 0.4mm 2.6mm; font-size: 16pt; }
 
-.refs .cuerpo { display: grid; grid-template-columns: 62mm 1fr; gap: 5mm; align-items: center; }
-.refs .cuerpo > * + * { margin-top: 0; }
-.refs .qr { border: 0.5mm solid var(--tinta); padding: 1.5mm; }
-.refs .qr img { width: 100%; display: block; }
-.refs .leer { font-size: 18pt; line-height: 1.28; }
-.refs .leer b { display: block; font-size: 22pt; color: var(--acento); letter-spacing: .08em; margin-bottom: 1mm; }
-.refs .leer small { display: block; font-size: 12pt; color: var(--tenue); margin-top: 1.5mm; word-break: break-all; }
+.biblio { display: grid; grid-template-columns: 52mm 1fr; gap: 4mm; align-items: center; border-top: 0.5mm solid var(--tinta); padding-top: 3mm; }
+.refs .qr, .biblio .qr { border: 0.5mm solid var(--tinta); padding: 1.5mm; }
+.biblio .qr img { width: 100%; display: block; }
+.biblio .leer { font-size: 17pt; line-height: 1.26; }
+.biblio .leer b { display: block; font-size: 20pt; color: var(--acento); letter-spacing: .08em; margin-bottom: 0.8mm; }
+.biblio .leer small { display: block; font-size: 12pt; color: var(--tenue); margin-top: 1.2mm; word-break: break-all; }
 .nav { position: absolute; left: 15.5mm; right: 15.5mm; bottom: 4mm; display: flex; justify-content: space-between; font-size: 13pt; color: var(--tenue); letter-spacing: .12em; }
 
 /* ---------- barra para presentar (solo pantalla) ---------- */
@@ -221,50 +244,76 @@ def cartel_html():
     clave = '<div class="clave"><b>CLAVE DE COLOR</b>' + "".join(
         f'<span style="--c:{COL[c]}">{t}</span>' for c, t in T_.CLAVE_COLOR) + "</div>"
 
-    resumen = f"<p>{T_.RESUMEN}</p>"
+    # 01 Resumen y pregunta
+    resumen = (f"<p>{T_.RESUMEN}</p>"
+               f'<div class="pregunta"><b class="et">Pregunta falsable</b>{T_.PREGUNTA_CAJA}</div>'
+               f'<ul class="lista">{"".join(f"<li>{x}</li>" for x in T_.CASO)}</ul>'
+               f'<p class="noafirma">{T_.NO_SE_AFIRMA}</p>')
+
+    # 02 Qué se sabe y qué no
     fotos = "".join(f'<figure><div class="img" style="background-image:url({src})" role="img" aria-label="{alt}"></div><b>{l}</b>'
                     f'<figcaption>{alt}</figcaption></figure>' for l, src, alt in T_.FOTOS)
-    problema = (f'<ul class="lista">{"".join(f"<li>{x}</li>" for x in T_.PROBLEMA)}</ul>'
-                '<div class="conceptos">' + "".join(f"<div><b>{a}</b>{d}</div>" for a, d in T_.CONCEPTOS) + "</div>"
-                f'<p class="pie">{T_.CONCEPTOS_NOTA}</p>'
-                f'<div class="fotos">{fotos}</div><p class="pie">{T_.FOTOS_PIE}</p>'
-                f'<p class="ods">{T_.ODS}</p>')
-    objetivo = ("<dl class='qpc'>" + "".join(f"<dt>{q}</dt><dd>{r}</dd>" for q, r in T_.OBJETIVO_QPC) + "</dl>"
-                f'<div class="hip"><b>Hipótesis H1</b>{T_.HIPOTESIS}</div>'
-                "<dl class='vars'>" + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in T_.HIPOTESIS_VARS) + "</dl>")
-    trabajador = ('<table class="dec"><tbody>' + "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in T_.DECISIONES)
-                  + '</tbody></table><div class="req"><b>Requiere:</b>' + "".join(f"<span>{r}</span>" for r in T_.TRABAJADOR_REQ) + "</div>")
+    marco = ('<div class="conceptos">' + "".join(f"<div><b>{a}</b>{d}</div>" for a, d in T_.CONCEPTOS) + "</div>"
+             f'<p class="destacado">{T_.CADENA}</p>'
+             f'<div class="fotos">{fotos}</div><p class="pie">{T_.FOTOS_PIE}</p>')
 
-    pilares = ('<div class="pilares">' + "".join(
+    # 03 Método del bucle
+    metodo = ('<div class="pilares">' + "".join(
         f'<div class="pilar" style="--c:{COL[c]}"><div class="ic">{icono(ic, COL[c])}</div><h3>{t}</h3><div>{d}</div></div>'
         for c, ic, t, d in T_.PILARES) + "</div>"
-        + diagrama_bucle() + '<p class="pie"><b>Figura 2.</b> El bucle en seis pasos. Retroalimentación como en DishBrain: estímulo predecible si '
-          'acierta, aleatorio si falla. La lectura no se reentrena; la supervisión humana valida, descarta o redefine.</p>'
+        + diagrama_bucle()
+        + '<p class="pie"><b>Figura 2.</b> El bucle en seis pasos. Retroalimentación como en DishBrain: estímulo '
+          'predecible si acierta, aleatorio si falla. La lectura no se reentrena. Las dos supervisiones humanas '
+          '(sección 06) actúan fuera del bucle y con reglas fijadas de antemano.</p>'
         + '<div class="terminos">' + "".join(f"<div><b>{a}</b>{d}</div>" for a, d in T_.TERMINOS) + "</div>")
-    pest = "".join(f'<button data-modelo="{k}" class="{"activo" if k == "propuesta" else ""}">{v}</button>' for k, v in T_.MODELOS)
-    modelo = (f'<div class="pestanas">{pest}<label class="ctl">Explosión <input id="explosion" type="range" min="0" max="100" value="100"></label></div>'
-              '<div class="visor" id="visor"><span class="titulo-modelo" id="titulo-modelo"></span>'
-              '<button class="ampliar" id="ampliar">⛶ Ver en grande</button>'
-              '<canvas id="lienzo" aria-label="Modelo 3D interactivo"></canvas>'
-              '<img class="impresion" src="assets/img/modelo_propuesta.png" alt="Modelo 3D de la propuesta"></div>'
-              '<div class="leyenda">' + "".join(f'<span style="--c:{COL[c]}">{t}</span>' for c, t in T_.MODELO_CAPAS) + "</div>"
-              '<p class="pie"><b>Figura 3.</b> Modelo 3D en perspectiva, vista explosionada (no a escala). En pantalla gira y se '
-              'puede mover; con el QR se abre en el celular.</p>')
 
+    # 04 Diseño experimental
+    diseno = ("<dl class='hipo'>" + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in T_.HIPOTESIS) + "</dl>"
+              f'<p class="destacado">{T_.HIPOTESIS_NOTA}</p>'
+              f'<p class="noafirma">{T_.RECUPERACION}</p>'
+              "<dl class='brazos'>" + "".join(
+                  f'<dt class="{"clave-e" if k == "E" else ""}">{k}</dt><dd>{d}</dd>' for k, d in T_.BRAZOS) + "</dl>"
+              f'<p class="destacado">{T_.BRAZOS_NOTA}</p>'
+              "<dl class='espec'>" + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in T_.ANALISIS) + "</dl>")
+
+    # 05 Componentes: especificación y modelo
+    pest = "".join(f'<button data-modelo="{k}" class="{"activo" if k == "propuesta" else ""}">{v}</button>' for k, v in T_.MODELOS)
+    comp = ("<dl class='espec'>" + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in T_.ESPEC) + "</dl>"
+            f'<div class="pestanas">{pest}<label class="ctl">Explosión <input id="explosion" type="range" min="0" max="100" value="100"></label></div>'
+            '<div class="visor" id="visor"><span class="titulo-modelo" id="titulo-modelo"></span>'
+            '<button class="ampliar" id="ampliar">⛶ Ver en grande</button>'
+            '<canvas id="lienzo" aria-label="Modelo conceptual en 3D"></canvas>'
+            '<img class="impresion" src="assets/img/modelo_propuesta.png" alt="Modelo conceptual en 3D de la propuesta"></div>'
+            '<div class="leyenda">' + "".join(f'<span style="--c:{COL[c]}">{t}</span>' for c, t in T_.MODELO_CAPAS) + "</div>"
+            f'<p class="pie">{T_.MODELO_PIE}</p>')
+
+    # 06 Control de sesgo y supervisión
+    control = ('<div class="sup">' + "".join(f"<div><b>{a}</b>{d}</div>" for a, d in T_.SUPERVISION) + "</div>"
+               '<table class="dec"><tbody>' + "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in T_.CRITERIOS)
+               + '</tbody></table>'
+               '<p class="pie">Los criterios se prerregistran y se aplican <b>antes</b> de conocer el desenlace; sin eso, '
+               'la supervisión humana sería una variable oculta con poder de decisión sobre el resultado.</p>'
+               )
+
+    # 07 Evidencia publicada vs. decisiones de diseño
     cab = "".join(f'<th>{_mini(k, "Esquema 3D de " + n)}<span class="nom">{n}<small>{c}</small></span></th>' for k, n, c in T_.TABLA_COLS)
     filas = "".join(f"<tr><th>{a}</th><td>{marcas(b)}</td><td>{marcas(c)}</td><td class='prop'>{marcas(d)}</td></tr>"
                     for a, b, c, d in T_.TABLA)
     tabla = ('<table class="cmp"><colgroup><col style="width:21%"><col style="width:26%"><col style="width:26%"><col style="width:27%"></colgroup>'
-             '<thead><tr class="banda"><th></th><th colspan="2">EVIDENCIA PUBLICADA</th><th class="hy">PROPUESTA</th></tr>'
+             '<thead><tr class="banda"><th></th><th colspan="2">EVIDENCIA PUBLICADA</th><th class="hy">SIN DATOS: DISEÑO</th></tr>'
              f'<tr><th></th>{cab}</tr></thead><tbody>{filas}</tbody></table>'
-             f'<div class="infra">{_mini("neuroplatform", "Esquema 3D de Neuroplatform")}<p>{T_.INFRA}</p></div>'
-             '<p class="pie"><b>Figura 4.</b> Esquemas 3D de cada sistema (elaboración propia); en pantalla giran y, al tocarlos, se abren en la Figura 3.</p>')
-    diseno = "<dl class='diseno'>" + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in T_.DISENO) + "</dl>"
-    concl = (f'<ul class="lista">{"".join(f"<li>{x}</li>" for x in T_.CONCLUSIONES)}</ul>'
-             '<div class="futuras">Líneas futuras<div>' + "".join(f"<span>{x}</span>" for x in T_.LINEAS_FUTURAS) + "</div></div>")
-    refs = ('<div class="qr"><img src="assets/qr-referencias.svg" alt="Código QR a la bibliografía"></div>'
-            f'<div class="leer"><b>▸ ESCANEA</b>Bibliografía completa ({len(T_.REFERENCIAS)} fuentes, formato Harvard con DOI), '
-            f'créditos de figuras y modelos 3D.<small>{T_.URL_REFERENCIAS.replace("https://", "")}</small></div>')
+             f'<p class="infra">{T_.INFRA}</p>'
+             '<p class="pie"><b>Figura 4.</b> Las dos primeras columnas son trabajos publicados; la tercera son decisiones '
+             'de este cartel, sin resultados. La comparación no implica paridad.</p>')
+
+    # 08 Límites y conclusión
+    cierre = (f'<ul class="limites">{"".join(f"<li>{x}</li>" for x in T_.LIMITES)}</ul>'
+              f'<p class="final">{T_.CONCLUSION}</p>'
+              f'<p class="fracaso">{T_.FRACASO}</p>'
+              '<div class="futuras">Siguiente paso, en este orden<div>' + "".join(f"<span>{x}</span>" for x in T_.LINEAS_FUTURAS) + "</div></div>"
+              '<div class="biblio"><div class="qr"><img src="assets/qr-referencias.svg" alt="Código QR a la bibliografía"></div>'
+              f'<div class="leer"><b>▸ BIBLIOGRAFÍA</b>{len(T_.REFERENCIAS)} fuentes en formato Harvard con DOI, créditos de '
+              f'figuras y modelos 3D.<small>{T_.URL_REFERENCIAS.replace("https://", "")}</small></div></div>')
 
     return f"""<!DOCTYPE html>
 <html lang="es">
@@ -290,29 +339,26 @@ def cartel_html():
     <p class="adscr">{T_.ADSCRIPCION}<br>{T_.MATERIA}</p>
   </div>
   <div class="logo miti"><img src="assets/img/logo_miti.png" alt="MITI, generación 2026-2028"></div>
+  <div class="banda-cal">{T_.BANDA}</div>
   {clave}
 </header>
 <main>
   <div class="col">
-    {seccion(1, "Resumen", resumen, "resumen", "RES")}
-    {seccion(2, "Problema y pregunta", problema, "", "PRB")}
-    {seccion(3, "Objetivo e hipótesis", objetivo, "", "OBJ")}
-    {seccion(4, "Trabajador del conocimiento", trabajador, "crece", "HUM")}
-    <span class="sigue">CONTINÚA EN 05 ▸</span>
+    {seccion(1, "Resumen y pregunta", resumen)}
+    {seccion(2, "Qué se sabe y qué no", marco)}
+    {seccion(3, "Método del bucle", metodo, "crece")}
   </div>
   <div class="col">
-    {seccion(5, "Metodología", pilares, "", "MET")}
-    {seccion(6, "Modelo 3D central", modelo, "crece", "3D")}
-    <span class="sigue">CONTINÚA EN 07 ▸</span>
+    {seccion(4, "Diseño experimental", diseno)}
+    {seccion(5, "Componentes y modelo", comp, "crece")}
   </div>
   <div class="col">
-    {seccion(7, "Evidencia vs. propuesta", tabla, "crece", "CMP")}
-    {seccion(8, "Diseño experimental", diseno, "", "EXP")}
-    {seccion(9, "Conclusiones", concl, "concl", "FIN")}
-    {seccion(0, "Bibliografía", refs, "refs", "")}
+    {seccion(6, "Control de sesgo y supervisión", control)}
+    {seccion(7, "Evidencia publicada vs. diseño", tabla, "crece")}
+    {seccion(8, "Límites y conclusión", cierre)}
   </div>
 </main>
-<div class="nav"><span>ORDEN DE LECTURA ▸ COLUMNAS DE IZQUIERDA A DERECHA, DE ARRIBA ABAJO (01 → 09)</span><span>{T_.AUTORES.upper()} // 2026</span></div>
+<div class="nav"><span>{T_.AUTORES.upper()} // MITI-UTM // 2026</span><span>{T_.URL_SITIO.replace("https://", "")}</span></div>
 </div>
 </div>
 <script src="assets/modelos3d.js"></script>
