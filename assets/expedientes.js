@@ -93,7 +93,7 @@
     if (!actual) return;
     const id = orden[(orden.indexOf(actual) + paso + orden.length) % orden.length];
     const el = document.querySelector(`[data-exp="${id}"]`);
-    if (el) el.scrollIntoView({ block: "center", inline: "center", behavior: "smooth" });
+    if (el) window.Cartel ? window.Cartel.mostrar(el) : el.scrollIntoView({ block: "center", inline: "center", behavior: "smooth" });
     abrir(id, el);
   }
   addEventListener("keydown", e => {
@@ -144,7 +144,7 @@
       e.appendChild(h("div", "exp-vpie", `<b>${b.titulo}</b><small>${b.canal} · ${b.dur} · YouTube${b.nota ? " · " + b.nota : ""}</small>` +
         (navigator.onLine === false ? '<br><span class="sin-red">Sin conexión: el video necesita internet.</span>' : "")));
     } else if (b.tipo === "anim") {
-      et(b.titulo + (b.ilustracion ? '<span class="pill ilu">ILUSTRACIÓN · NO SON DATOS</span>' : ""));
+      et(b.titulo + (b.ilustracion ? '<span class="pill ilu">ILUSTRACIÓN</span>' : ""));
       const f = ANIM[b.nombre];
       if (f) { const stop = f(e, b); if (stop) paradas.push(stop); }
       if (b.pie) e.appendChild(h("p", "exp-apie", b.pie));
@@ -264,7 +264,6 @@
       if (prog > DER) { c.fillStyle = "rgba(20,184,166,.08)"; c.fillRect(X(DER), y0, X(Math.min(prog, N - 1)) - X(DER), y1 - y0);
         c.strokeStyle = K.tinta; c.lineWidth = 2; c.beginPath(); c.moveTo(X(DER), y0); c.lineTo(X(DER), y1); c.stroke();
         txt(c, "DERIVA", X(DER) + 5, y0 + 12, { tam: 11, peso: 700, fondo: true }); }
-      else txt(c, "pulsa «Aplicar deriva»", X(DER) + 8, y0 + 14, { tam: 11, color: K.tenue });
       Object.keys(ser).forEach(k => {
         if (!vis[k]) return; const [col, gr, da] = est[k];
         c.strokeStyle = col; c.lineWidth = gr; c.setLineDash(da); c.beginPath();
@@ -349,7 +348,6 @@
     bs.forEach((b, i) => b.dataset.k = modos[i][0]);
     boton(ctl, "▸ PROVOCAR RÁFAGA", () => { prox = 0; });
     const amp = h("button", "exp-ampliar", "⛶ PANTALLA COMPLETA"); amp.onclick = () => document.fullscreenElement ? document.exitFullscreen() : L.caja.requestFullscreen(); L.caja.appendChild(amp);
-    ctl.appendChild(h("label", "", "arrastra · rueda · doble clic"));
     L.bucle((c, t, dt) => {
       ocio += dt; if (!auto && ocio > 6) auto = true; if (auto) cam.yaw += dt * 0.25;
       // dinámica: disparo espontáneo + propagación + ráfagas
@@ -425,7 +423,7 @@
       ["4 Red neuronal viva", "El organoide responde; su dinámica puede cambiar con la retroalimentación.", [179, 134, 112, 36]],
       ["5 Registro y decodificación", "Espigas por electrodo → tasas → regresión logística congelada → clase.", [9, 134, 112, 36]],
       ["6 ¿Acierto?", "La clase se compara con la etiqueta verdadera.", [92, 80, 116, 54]],
-      ["Retroalimentación", "Acierto: estímulo predecible. Error: estímulo aleatorio. Y vuelve a empezar.", [182, 76, 50, 30]],
+      ["Retroalimentación", "Acierto: estímulo predecible. Error: estímulo aleatorio.", [182, 76, 50, 30]],
       ["Supervisión humana", "Fuera del bucle: valida, descarta cultivos o redefine el protocolo, sin tocar la lectura.", [140, 182, 156, 64]],
     ];
     const ol = h("ol", "exp-pasos"); g.appendChild(ol);

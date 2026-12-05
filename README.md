@@ -6,29 +6,16 @@ Cartel científico (90 × 120 cm) con modelos 3D en movimiento, generado con **P
 Estudio de viabilidad: no presenta resultados ni demuestra adaptación, eficiencia o
 ventaja frente al silicio.
 
-- **Cartel interactivo (para presentar):** https://erikayunuenvc2004-cyber.github.io/cartel-sistema-hibrido/
-- **Referencias (destino del QR):** https://erikayunuenvc2004-cyber.github.io/cartel-sistema-hibrido/referencias.html
+- **Cartel interactivo (destino del QR):** https://erikayunuenvc2004-cyber.github.io/cartel-sistema-hibrido/
+- **Bibliografía y protocolo:** https://erikayunuenvc2004-cyber.github.io/cartel-sistema-hibrido/referencias.html
 - **PDF de impresión:** [`cartel-90x120.pdf`](cartel-90x120.pdf)
 
-## Cómo presentarlo
-Abre el enlace del cartel, pulsa **Pantalla completa** y deja que los modelos giren solos.
-Arrastra cualquier modelo para moverlo; las pestañas cambian entre la propuesta, DishBrain,
-Brainoware y Neuroplatform, y **Ver en grande** abre el modelo a pantalla completa.
+## Uso en pantalla
+- **Zoom:** rueda del ratón, botones + / − o pellizco; arrastrar desplaza; tecla 0 ajusta el cartel completo.
+- **Expedientes:** cada marca **+** abre una carpeta con figuras, videos y animaciones; ← → recorre, Esc cierra.
+- **Modelos 3D:** arrastrar gira; las pestañas cambian de modelo.
 
-## Expedientes interactivos (para presentar)
-Cada zona del cartel con una marca **+** abre una carpeta lateral con más detalle: quién lo hizo, por qué importa,
-fotos reales, videos y animaciones (organoide 3D, deriva y recuperación, espigas, bucle cerrado, Pong, reservorio,
-curvas de Kaplan–Meier). Las carpetas de las columnas 1 y 2 salen por la derecha; las de la columna 3, por la izquierda.
-
-- **Abrir:** clic en cualquier zona con **+** (fotos, pilares del método, hipótesis, brazos, filas de la tabla, modelos 3D…).
-- **Recorrer:** flechas ← → pasan al expediente anterior o siguiente; **Esc** cierra.
-- **Fotos:** clic para ampliarlas; «Color original» quita el duotono aqua.
-- **Marcas +** (barra superior) oculta o muestra las marcas.
-- Los videos se cargan de YouTube y las fotos externas de Wikimedia Commons: **necesitan internet**.
-- Las animaciones marcadas «Ilustración · no son datos» no son resultados.
-
-Contenido en `cartel/expedientes.py`; diseño en `assets/expedientes.css`; animaciones en `assets/expedientes.js`.
-Solo existen en pantalla: el PDF de impresión no cambia.
+Contenido de los expedientes en `cartel/expedientes.py`; solo existen en pantalla.
 
 ## Cómo regenerarlo
 ```bash
@@ -45,7 +32,7 @@ que Python incrusta en la página.
 ## Estructura
 01 Resumen · 02 Problema y pregunta · 03 Objetivo e hipótesis · 04 Trabajador del conocimiento ·
 05 Metodología · 06 Modelo 3D central · 07 Evidencia vs. propuesta · 08 Diseño experimental ·
-09 Conclusiones · Bibliografía (QR, 13 fuentes en formato Harvard).
+09 Conclusiones · Bibliografía (QR al cartel interactivo; 14 fuentes en formato Harvard).
 
 ## Estilo visual
 FUI/HUD (interfaz técnica de ciencia ficción) en versión clara: fondo blanco, una sola tipografía

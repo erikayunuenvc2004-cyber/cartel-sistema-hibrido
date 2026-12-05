@@ -7,7 +7,7 @@ Uso:
 
 Salidas (en esta carpeta, listas para GitHub Pages):
     index.html            cartel interactivo para presentar (modelos 3D en movimiento)
-    referencias.html      página a la que lleva el QR
+    referencias.html      bibliografía y protocolo completo (enlazada desde el cartel)
     cartel-90x120.pdf     versión de impresión
 """
 import argparse
@@ -23,13 +23,13 @@ def main():
     ap.add_argument("--pdf", action="store_true", help="genera también las imágenes de los modelos y el PDF")
     args = ap.parse_args()
 
-    qr.guardar_svg(contenido.URL_REFERENCIAS, RAIZ / "assets" / "qr-referencias.svg")
+    qr.guardar_svg(contenido.URL_SITIO, RAIZ / "assets" / "qr-cartel.svg")
     img = RAIZ / "assets" / "img"
     for nombre in ["kagan2022_fig2G_sem", "jordan2024_fig1C_organoide_sem", "jordan2024_fig1D_organoide_mea"]:
         imagenes.tramar(img / f"{nombre}.png", img / f"{nombre}_hud.png")
     (RAIZ / "index.html").write_text(plantilla.cartel_html(), encoding="utf-8")
     (RAIZ / "referencias.html").write_text(plantilla.referencias_html(), encoding="utf-8")
-    print("✔ index.html, referencias.html y QR →", contenido.URL_REFERENCIAS)
+    print("✔ index.html, referencias.html y QR →", contenido.URL_SITIO)
 
     if args.pdf:
         from cartel import render

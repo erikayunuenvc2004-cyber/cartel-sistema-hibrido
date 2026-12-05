@@ -73,18 +73,16 @@ I_JORDAN_CHIP = img("assets/img/jordan2024_fig1E_mea.png", "Un MEA de la Neuropl
                     "Jordan et al. (2024), Fig. 1E · CC BY 4.0")
 I_WM_CORTE = img(_wm("Human Brain Organoid.jpg"), "Corte de un organoide cerebral humano teñido: núcleos (DAPI) y un "
                  "marcador neuronal (VIPR2).", "Nreis1, Wikimedia Commons · CC BY 4.0", COMMONS + "File:Human_Brain_Organoid.jpg")
-I_WM_DESARROLLO = img(_wm("Organoid during development (48062903426).jpg"), "Organoide cerebral humano en desarrollo. Del "
-                      "tamaño de una semilla de amapola a un chícharo.", "NIH Image Gallery · dominio público",
+I_WM_DESARROLLO = img(_wm("Organoid during development (48062903426).jpg"), "Organoide cerebral humano en desarrollo.", "NIH Image Gallery · dominio público",
                       COMMONS + "File:Organoid_during_development_(48062903426).jpg")
-I_WM_MATRAZ = img(_wm("Human Cerebral Organoids (53728295930).jpg"), "Matraz con organoides cerebrales humanos en medio de "
-                  "cultivo: los puntos blancos son los organoides.", "NIAID, Wikimedia Commons · CC BY 2.0",
+I_WM_MATRAZ = img(_wm("Human Cerebral Organoids (53728295930).jpg"), "Organoides cerebrales humanos en medio de cultivo.", "NIAID, Wikimedia Commons · CC BY 2.0",
                   COMMONS + "File:Human_Cerebral_Organoids_(53728295930).jpg")
 I_WM_MICROFLUIDICA = img(_wm("3D microfluidic devices to support scalability and long-term homeostasis of brain organoids.jpg"),
                          "Dispositivos microfluídicos para mantener organoides: perfusión de oxígeno y nutrientes y retiro "
                          "de desechos.", "Smirnova et al. (2023), Frontiers in Science · CC BY 4.0",
                          COMMONS + "File:3D_microfluidic_devices_to_support_scalability_and_long-term_homeostasis_of_brain_organoids.jpg")
 I_WM_3D = img(_wm("Advances in 3D cell culturing provide the foundation for systems to explore organoid intelligence.jpg"),
-              "Por qué 3D: mayor densidad celular, más sinapsis y organización más parecida al tejido que un cultivo plano.",
+              "Cultivo 3D: mayor densidad celular y sináptica y organización más cercana al tejido.",
               "Smirnova et al. (2023), Frontiers in Science · CC BY 4.0",
               COMMONS + "File:Advances_in_3D_cell_culturing_provide_the_foundation_for_systems_to_explore_organoid_intelligence.jpg")
 I_WM_ETICA = img(_wm("Preliminary framework of ethical considerations in organoid intelligence research.jpg"),
@@ -100,385 +98,342 @@ I_WM_FLUJO = img("https://upload.wikimedia.org/wikipedia/commons/d/db/Cerebral_o
 # Orden = orden de lectura del cartel (las flechas ← → recorren en este orden).
 EXPEDIENTES = [
     # ======================================================== columna 1
-    {"id": "pregunta", "codigo": "01 · PREGUNTA", "titulo": "La pregunta, palabra por palabra",
-     "sub": "Qué es la deriva y qué tendría que pasar para responder «sí»",
+    {"id": "pregunta", "codigo": "01 · PREGUNTA", "titulo": "Pregunta de investigación",
+     "sub": "Deriva de datos y recuperación sin reentrenamiento",
      "bloques": [
-         texto("Deriva, en una frase", "Un clasificador aprende con datos de cierto tipo. Si después los datos cambian "
-               "(otro sensor, otra estación del año, otro paciente), su exactitud cae aunque nadie lo haya tocado. A eso se "
-               "le llama <b>deriva</b>. La solución habitual es <b>reentrenar</b>. Aquí se pregunta si una red viva puede "
-               "<b>recuperarse sola</b>, con la lectura congelada."),
-         anim("deriva", "Cómo se vería una recuperación", "Pulsa «Aplicar deriva»: la exactitud cae. La curva del brazo A "
-              "muestra el caso que respondería «sí»; la D (red congelada), el que no se recupera; la E (red reentrenada), "
-              "la referencia práctica."),
-         ficha("Cada pieza de la pregunta", [
-             ("Organoide", "tejido neuronal humano en 3D, derivado de células madre (hiPSC)."),
-             ("Circuito cerrado", "la red recibe retroalimentación según acierte o falle."),
-             ("Exactitud predefinida", "≥ 90 % de su propia mediana antes de la deriva, sostenida 10 ventanas."),
-             ("Deriva concreta", "un cambio de distribución definido de antemano en datos sintéticos."),
-             ("Sin reentrenar la lectura", "los pesos del clasificador se congelan con fecha y hash."),
-             ("Antes que sus controles", "frente al mismo cultivo sin retroalimentación (B)."),
-             ("No peor que una red reentrenada", "comparador principal (E), con margen fijado antes de medir."),
+         texto("Deriva", "Cambio en la distribución de los datos de entrada tras el entrenamiento; la exactitud de un "
+               "clasificador fijo cae. La respuesta habitual es <b>reentrenar</b>. Aquí se evalúa si una red viva en "
+               "circuito cerrado <b>se recupera con la lectura congelada</b>."),
+         anim("deriva", "Recuperación esperada por brazo", ""),
+         ficha("Términos operativos", [
+             ("Organoide", "tejido neuronal humano 3D derivado de hiPSC."),
+             ("Circuito cerrado", "retroalimentación condicionada al acierto."),
+             ("Exactitud predefinida", "≥ 90 % de la mediana previa a la deriva, sostenida 10 ventanas."),
+             ("Deriva", "cambio de distribución definido a priori en datos sintéticos."),
+             ("Lectura congelada", "pesos del clasificador fijos, con fecha y hash."),
+             ("Control", "mismo cultivo sin retroalimentación (B)."),
+             ("Comparador", "red artificial reentrenada (E), margen fijado a priori."),
          ]),
-         aviso("<b>Por qué es falsable:</b> cada término tiene un umbral y un comparador fijados antes del primer organoide. "
-               "Si el brazo A no alcanza el umbral, la respuesta es «no» para estas condiciones."),
+         aviso("<b>Falsabilidad:</b> umbrales y comparadores fijados antes del primer organoide. Si A no alcanza el umbral, "
+               "la respuesta es «no» para estas condiciones."),
      ]},
 
-    {"id": "conceptos", "codigo": "02 · CONCEPTOS", "titulo": "Cuatro palabras que no son sinónimos",
-     "sub": "Actividad, plasticidad, adaptación y aprendizaje",
+    {"id": "conceptos", "codigo": "02 · CONCEPTOS", "titulo": "Actividad, plasticidad, adaptación y aprendizaje",
+     "sub": "Definiciones operativas",
      "bloques": [
-         anim("raster", "Actividad: así se ven los disparos", "Cada fila es un electrodo; cada raya, una espiga detectada. "
-              "Las columnas densas son ráfagas de red, típicas de cultivos y organoides.", ilustracion=True),
-         ficha("Definiciones operativas del cartel", [
-             ("Actividad", "disparos registrados. Que una red dispare no significa que procese información."),
-             ("Plasticidad", "cambio en conexiones o respuestas. Se mediría con un pulso de prueba al inicio y al final."),
-             ("Adaptación", "mejora tras un cambio. Es lo que se pone a prueba."),
-             ("Aprendizaje", "mejora que persiste sin retroalimentación. <b>Este estudio no lo evalúa.</b>"),
+         anim("raster", "Ráster de espigas", ""),
+         ficha("Definiciones", [
+             ("Actividad", "disparos registrados; no implica procesamiento de información."),
+             ("Plasticidad", "cambio en conexiones o respuestas; pulso de prueba al inicio y al final."),
+             ("Adaptación", "mejora tras un cambio; variable evaluada."),
+             ("Aprendizaje", "mejora persistente sin retroalimentación; <b>no se evalúa</b>."),
          ]),
-         texto("La cadena causal supuesta", "<b>Plasticidad → cambio de la dinámica → recuperación de la exactitud.</b> "
-               "Solo el primer eslabón tiene evidencia y es indirecta: en Brainoware, bloquear la plasticidad frenó la "
-               "mejora (Cai et al., 2023). Los eslabones 2 y 3 son justo lo que el experimento pondría a prueba."),
-         video("8B7Tl6mMeGQ", "Visualizing Neuronal Activity via Calcium Signaling", "LabXchange · Harvard", "4:23",
-               "Otra forma de ver la actividad: por imagen de calcio en lugar de electrodos."),
+         texto("Cadena causal", "<b>Plasticidad → cambio de dinámica → recuperación de la exactitud.</b> Solo el primer "
+               "eslabón tiene evidencia, indirecta: en Brainoware, bloquear la plasticidad frenó la mejora (Cai et al., "
+               "2023). Los eslabones 2 y 3 son el objeto del experimento."),
+         video("8B7Tl6mMeGQ", "Visualizing Neuronal Activity via Calcium Signaling", "LabXchange · Harvard", "4:23"),
      ]},
 
     {"id": "neuronas", "codigo": "02 · FIGURA 1A", "titulo": "Neuronas sobre electrodos",
-     "sub": "DishBrain · Cortical Labs (Melbourne) con Monash y UCL · Kagan et al., 2022",
+     "sub": "DishBrain · Cortical Labs, Monash y UCL · Kagan et al., 2022",
      "bloques": [
-         fotos("La imagen, sin tramar", [I_KAGAN_SEM, I_KAGAN_SEM2]),
-         ficha("Quién y qué", [
-             ("Equipo", "Brett J. Kagan y colegas, Cortical Labs, con Monash University y Karl Friston (UCL)."),
+         fotos("Microscopía electrónica", [I_KAGAN_SEM, I_KAGAN_SEM2]),
+         ficha("Ficha", [
+             ("Equipo", "Brett J. Kagan et al., Cortical Labs, Monash University y Karl Friston (UCL)."),
              ("Publicación", "<i>Neuron</i>, 2022: «In vitro neurons learn and exhibit sentience when embodied in a "
                              "simulated game-world»."),
-             ("Material", "neuronas corticales humanas (de hiPSC) o de ratón, cultivadas en 2D."),
-             ("Interfaz", "chip HD-MEA MaxOne: los mismos electrodos estimulan y registran."),
-             ("Tarea", "jugar Pong simulado: el estímulo dice dónde está la pelota y la actividad mueve la paleta."),
+             ("Material", "neuronas corticales humanas (hiPSC) o de ratón, 2D."),
+             ("Interfaz", "HD-MEA MaxOne; estimulación y registro en los mismos electrodos."),
+             ("Tarea", "Pong simulado: entrada sensorial (pelota) y salida motora (paleta)."),
          ]),
-         texto("Por qué aparece en este cartel", "Es el antecedente más cercano de <b>adaptación en circuito cerrado</b>: "
-               "con retroalimentación, el desempeño mejoró frente a los controles sin ella. El protocolo de este cartel "
-               "toma de aquí el esquema de retroalimentación (predecible si acierta, aleatoria si falla) y los parámetros "
-               "de codificación por tasa."),
+         texto("Relevancia", "Antecedente directo de <b>adaptación en circuito cerrado</b>: mejor desempeño con "
+               "retroalimentación que en los controles. De aquí se toman el esquema de retroalimentación y la "
+               "codificación por tasa."),
          video("GJaXiR_uvVI", "Neurons in a Dish Learn to Play Pong", "IEEE Spectrum", "1:06"),
-         aviso("El título del artículo habla de «sentiencia»; ese término es discutido (Milford, Shaw y Starke, 2023). "
-               "El cartel solo usa el resultado medible: mejora con bucle cerrado. Latencia y energía: no reportadas."),
+         aviso("«Sentiencia» es un término discutido (Milford, Shaw y Starke, 2023); se usa solo el resultado medible. "
+               "Latencia y energía: no reportadas."),
      ]},
 
-    {"id": "organoide", "codigo": "02 · FIGURA 1B", "titulo": "¿Qué es un organoide cerebral?",
-     "sub": "Tejido neuronal humano en 3D, del tamaño de una semilla",
+    {"id": "organoide", "codigo": "02 · FIGURA 1B", "titulo": "Organoide cerebral",
+     "sub": "Tejido neuronal humano 3D · ≈ 0,5 mm",
      "bloques": [
-         anim("organoide3d", "Modelo 3D animado del organoide", "Arrastra para girar, rueda para acercar, doble clic para "
-              "restablecer. Los destellos son disparos; cuando muchos coinciden, es una ráfaga de red.", ilustracion=True),
-         texto("Qué es", "Un <b>organoide</b> es un agregado de células derivadas de <b>células madre pluripotentes "
-               "inducidas (hiPSC)</b> que, al crecer en 3D, se organizan solas en un tejido parecido a una región del "
-               "cerebro en desarrollo. Mide ≈ 0,5 mm, tiene neuronas y glía, y produce actividad eléctrica espontánea. "
-               "<b>No es un cerebro:</b> no tiene vasos sanguíneos, ni entradas sensoriales, ni la arquitectura de un "
-               "órgano completo."),
-         fotos("Fotos reales", [I_JORDAN_SEM, I_WM_DESARROLLO, I_WM_CORTE, I_WM_MATRAZ]),
-         ficha("Cómo se obtiene", [
-             ("1 · Células madre", "células de piel o sangre reprogramadas a hiPSC (con consentimiento documentado)."),
-             ("2 · Inducción neural", "señales químicas las dirigen hacia tejido nervioso."),
-             ("3 · Crecimiento 3D", "se agregan en esferas y maduran semanas en agitación o perfusión."),
+         anim("organoide3d", "Modelo 3D", "", ilustracion=True),
+         texto("Definición", "Agregado de células derivadas de <b>hiPSC</b> que, en cultivo 3D, se autoorganiza en un tejido "
+               "semejante a una región del cerebro en desarrollo. Contiene neuronas y glía y presenta actividad eléctrica "
+               "espontánea. Sin vascularización, entradas sensoriales ni arquitectura de órgano."),
+         fotos("Imágenes", [I_JORDAN_SEM, I_WM_DESARROLLO, I_WM_CORTE, I_WM_MATRAZ]),
+         ficha("Obtención", [
+             ("1 · Reprogramación", "células somáticas a hiPSC, con consentimiento documentado."),
+             ("2 · Inducción neural", "diferenciación dirigida a tejido nervioso."),
+             ("3 · Crecimiento 3D", "agregación y maduración en agitación o perfusión."),
              ("4 · En este estudio", "organoides de prosencéfalo, semanas 10–14 (Jordan et al., 2024)."),
          ]),
-         fotos("El proceso, en un diagrama", [I_WM_FLUJO]),
+         fotos("Protocolo de obtención", [I_WM_FLUJO]),
          video("lwReDWWMU0E", "Making Brain Organoids: A Primer", "University of California Television (UCTV)", "2:29"),
-         video("A6ugi8K2a7c", "Brain organoid development", "Weizmann Institute of Science", "0:18",
-               "Desarrollo de un organoide en el tiempo."),
-         texto("Por qué 3D y no un cultivo plano", "Más densidad celular, más sinapsis y una organización más parecida al "
-               "tejido (Smirnova et al., 2023). A cambio, el centro recibe menos oxígeno: por eso se necesita perfusión."),
+         video("A6ugi8K2a7c", "Brain organoid development", "Weizmann Institute of Science", "0:18"),
+         texto("3D frente a 2D", "Mayor densidad celular y sináptica y organización más cercana al tejido (Smirnova et al., "
+               "2023); el núcleo recibe menos oxígeno, de ahí la perfusión."),
          fotos("", [I_WM_3D]),
      ]},
 
     {"id": "organoide-mea", "codigo": "02 · FIGURA 1C", "titulo": "Organoide sobre MEA",
-     "sub": "Neuroplatform · FinalSpark (Suiza) · Jordan et al., 2024",
+     "sub": "Neuroplatform · FinalSpark · Jordan et al., 2024",
      "bloques": [
-         anim("organoide-mea", "El organoide sentado en los electrodos", "Cada electrodo que se ilumina registró una espiga "
-              "cerca de él. Así se convierte la actividad del tejido en números.", ilustracion=True),
-         fotos("Imágenes del artículo", [I_JORDAN_MEA, I_JORDAN_CHIP]),
-         texto("Qué se ve", "Un organoide apoyado sobre una matriz de microelectrodos (<b>MEA</b>). En la Neuroplatform "
-               "cada MEA tiene cuatro sitios de 8 electrodos, uno por organoide, dentro de un canal por el que circula el "
-               "medio de cultivo."),
-         texto("Diferencia con la propuesta", "La propuesta usa un <b>HD-MEA CMOS tipo MaxOne</b>, con miles de electrodos "
-               "y la misma superficie para estimular y registrar. Los videos de abajo muestran ese tipo de chip con "
-               "organoides."),
+         anim("organoide-mea", "Organoide sobre la matriz de electrodos", "", ilustracion=True),
+         fotos("Figuras del artículo", [I_JORDAN_MEA, I_JORDAN_CHIP]),
+         texto("Neuroplatform", "Cuatro sitios de 8 electrodos por MEA, un organoide por sitio, en un canal de perfusión."),
+         texto("Propuesta", "<b>HD-MEA CMOS tipo MaxOne</b>: miles de electrodos; estimulación y registro en la misma "
+               "superficie."),
          video("6sY5GtUrFzc", "MaxOne Organoid Holder | Stable Brain Organoid Recordings on HD-MEA", "MaxWell Biosystems",
                "0:55"),
          video("mGV5cyWke2I", "MaxOne Organoid Placement Tool", "MaxWell Biosystems", "0:30"),
      ]},
 
-    {"id": "metodo", "codigo": "03 · MÉTODO", "titulo": "La metodología, de un vistazo",
-     "sub": "Cuatro piezas y un bucle",
+    {"id": "metodo", "codigo": "03 · MÉTODO", "titulo": "Método del bucle",
+     "sub": "Cuatro componentes",
      "bloques": [
-         fotos("Así se veía la metodología en el antecedente directo", [I_KAGAN_F1]),
-         ficha("Las cuatro piezas del método", [
-             ("Tejido vivo", "organoides de prosencéfalo de hiPSC con perfusión y control ambiental."),
-             ("Interfaz HD-MEA", "chip CMOS tipo MaxOne: los mismos electrodos estimulan y registran."),
-             ("Codificación", "cada valor se convierte en una tasa de pulsos; las tasas por electrodo, en una clase."),
+         fotos("Antecedente: DishBrain", [I_KAGAN_F1]),
+         ficha("Componentes", [
+             ("Tejido vivo", "organoides de prosencéfalo (hiPSC), perfusión y control ambiental."),
+             ("Interfaz HD-MEA", "CMOS tipo MaxOne; estimulación y registro."),
+             ("Codificación", "valor → tasa de pulsos; tasas por electrodo → clase."),
              ("Circuito cerrado", "lectura congelada y retroalimentación según acierto."),
          ]),
-         texto("Qué cambia respecto a DishBrain", "Organoide 3D en lugar de cultivo plano; datos con deriva en lugar de "
-               "Pong; <b>lectura congelada</b> (nadie reentrena el clasificador) y dos supervisiones humanas separadas."),
-         anim("bucle", "El bucle, paso a paso", "Avanza solo; también puedes pulsar cada paso.", ilustracion=False),
+         texto("Diferencias con DishBrain", "Organoide 3D en lugar de cultivo 2D; datos con deriva en lugar de Pong; "
+               "<b>lectura congelada</b>; dos supervisiones humanas separadas."),
+         anim("bucle", "Bucle cerrado", "", ilustracion=False),
      ]},
 
     {"id": "tejido", "codigo": "03 · PIEZA 1", "titulo": "Tejido vivo",
-     "sub": "Mantener vivo el organoide es la mitad del experimento",
+     "sub": "Mantenimiento del cultivo",
      "bloques": [
-         texto("Qué necesita", "37 °C, CO₂ y pH estables, oxígeno y nutrientes constantes y retiro de desechos. En un "
-               "chip se logra con una <b>biocámara</b> y <b>perfusión</b> (medio que circula). En la Neuroplatform los "
-               "organoides viven hasta unos 100 días sobre el MEA (Jordan et al., 2024)."),
-         fotos("Cómo se ve en la realidad", [I_WM_MATRAZ, I_WM_MICROFLUIDICA]),
-         video("AgiVmMxClDc", "MaxOne Brain Organoid Plating Protocol", "MaxWell Biosystems", "2:15",
-               "Cómo se coloca un organoide sobre el chip."),
-         aviso("<b>En el protocolo:</b> la supervisión de seguridad (no ciega) vigila perfusión, temperatura, pH y CO₂ y "
-               "puede pausar una corrida, pero no ve el brazo asignado ni el desempeño."),
+         texto("Condiciones", "37 °C, CO₂ y pH estables, aporte de oxígeno y nutrientes y retiro de desechos mediante "
+               "<b>biocámara</b> y <b>perfusión</b>. Viabilidad sobre MEA: hasta ≈ 100 días (Jordan et al., 2024)."),
+         fotos("Cultivo y microfluídica", [I_WM_MATRAZ, I_WM_MICROFLUIDICA]),
+         video("AgiVmMxClDc", "MaxOne Brain Organoid Plating Protocol", "MaxWell Biosystems", "2:15"),
+         aviso("<b>Protocolo:</b> la supervisión de seguridad (no ciega) vigila perfusión, temperatura, pH y CO₂ y puede "
+               "pausar; no ve el brazo ni el desempeño."),
      ]},
 
     {"id": "hdmea", "codigo": "03 · PIEZA 2", "titulo": "Interfaz HD-MEA",
-     "sub": "Un chip CMOS que escucha y habla con las neuronas",
+     "sub": "Matriz de microelectrodos CMOS de alta densidad",
      "bloques": [
-         anim("mea", "Mapa de actividad en el chip", "Vista desde arriba de una rejilla de electrodos: cada punto se enciende "
-              "con la actividad cercana. Los pulsos de estímulo salen de los electrodos de entrada (contorno).",
-              ilustracion=True),
-         ficha("Ficha técnica (tipo MaxOne)", [
-             ("Electrodos", "26 400 en ≈ 3,9 × 2,1 mm (ficha de MaxWell Biosystems)."),
-             ("Canales", "hasta 1 024 registrados a la vez; se eligen qué electrodos leer."),
-             ("Doble función", "los mismos electrodos estimulan y registran."),
+         anim("mea", "Mapa de actividad", "", ilustracion=True),
+         ficha("Especificaciones (tipo MaxOne)", [
+             ("Electrodos", "26 400 en ≈ 3,9 × 2,1 mm (MaxWell Biosystems)."),
+             ("Canales", "hasta 1 024 simultáneos, seleccionables."),
+             ("Función", "estimulación y registro."),
              ("En este estudio", "8 electrodos de entrada y 8 de salida, fijados antes de la primera sesión."),
          ]),
-         fotos("Neuronas sobre el chip", [I_KAGAN_SEM2]),
-         video("geCaERWqIMY", "High-resolution Axonal Action Potential Propagation Tracking", "MaxWell Biosystems", "0:16",
-               "Un potencial de acción viajando por un axón, visto con un HD-MEA."),
-         video("GR7XzMkBuQM", "What Is Microelectrode Array (MEA) Technology?", "Axion BioSystems", "3:41",
-               "Explicación general de cómo funciona un MEA."),
+         fotos("Cultivo sobre el chip", [I_KAGAN_SEM2]),
+         video("geCaERWqIMY", "High-resolution Axonal Action Potential Propagation Tracking", "MaxWell Biosystems", "0:16"),
+         video("GR7XzMkBuQM", "What Is Microelectrode Array (MEA) Technology?", "Axion BioSystems", "3:41"),
      ]},
 
     {"id": "codificacion", "codigo": "03 · PIEZA 3", "titulo": "Codificación por tasa",
-     "sub": "Convertir números en pulsos, y pulsos en una clase",
+     "sub": "4–40 Hz · 75 mV (Kagan et al., 2022)",
      "bloques": [
-         anim("tasa", "Prueba la codificación", "Mueve el valor: la frecuencia del tren de pulsos cambia entre 4 y 40 Hz, "
-              "como en Kagan et al. (2022). Amplitud: 75 mV.", ilustracion=True),
-         texto("Ida", "Cada uno de los 8 canales de datos se asigna a un electrodo de entrada. Un valor alto produce más "
-               "pulsos por segundo; uno bajo, menos (<i>rate coding</i>)."),
-         texto("Vuelta", "En los 8 electrodos de salida se cuentan las espigas de cada ventana de 1 s. Ese vector de tasas "
-               "entra a una regresión logística <b>congelada</b> que decide la clase."),
+         anim("tasa", "Valor → frecuencia de pulsos", "", ilustracion=True),
+         texto("Entrada", "8 canales de datos → 8 electrodos de entrada; la magnitud del valor fija la frecuencia del tren "
+               "de pulsos (<i>rate coding</i>)."),
+         texto("Salida", "Espigas por ventana de 1 s en 8 electrodos de salida → vector de tasas → regresión logística "
+               "<b>congelada</b> → clase."),
      ]},
 
-    {"id": "bucle", "codigo": "03 · FIGURA 2", "titulo": "El bucle cerrado en seis pasos",
+    {"id": "bucle", "codigo": "03 · FIGURA 2", "titulo": "Bucle cerrado",
      "sub": "Predecible si acierta, aleatorio si falla",
      "bloques": [
-         anim("bucle", "Recorrido animado", "Avanza solo; pulsa un paso para detenerte en él.", ilustracion=False),
-         ficha("Retroalimentación (como en Kagan et al., 2022)", [
-             ("Acierto", "estímulo predecible: 100 Hz durante 100 ms."),
-             ("Error", "estímulo aleatorio: 5 Hz, 150 mV, en sitios al azar."),
-             ("Idea", "una red tiende a reducir lo impredecible; marco interpretativo, no mecanismo demostrado."),
+         anim("bucle", "Secuencia", "", ilustracion=False),
+         ficha("Retroalimentación (Kagan et al., 2022)", [
+             ("Acierto", "estímulo predecible: 100 Hz, 100 ms."),
+             ("Error", "estímulo aleatorio: 5 Hz, 150 mV, sitios al azar."),
+             ("Marco", "reducción de lo impredecible; interpretativo, no mecanismo demostrado."),
          ]),
          video("DyqEvhUH5s8", "Neurocomputing with Brain Organoids: Closed-Loop Learning and Network Dynamics",
-               "MaxWell Biosystems (seminario)", "1:07:28", "Para profundizar: bucle cerrado con organoides."),
+               "MaxWell Biosystems (seminario)", "1:07:28"),
      ]},
 
     # ======================================================== columna 2
-    {"id": "hipotesis", "codigo": "04 · HIPÓTESIS", "titulo": "H1, H2 y cómo se leerían",
-     "sub": "Tiempo hasta la recuperación, con curvas de supervivencia",
+    {"id": "hipotesis", "codigo": "04 · HIPÓTESIS", "titulo": "Hipótesis y análisis",
+     "sub": "Tiempo hasta la recuperación · Kaplan–Meier",
      "bloques": [
-         anim("kaplan", "Curvas de Kaplan–Meier (ilustración)", "Cada escalón es un organoide que se recupera; las "
-              "marcas «+» son corridas censuradas (no se recuperaron antes de terminar). Una curva que baja antes significa "
-              "recuperación más rápida."),
-         ficha("Las dos hipótesis", [
-             ("H1 · exploratoria", "A (circuito cerrado) se recupera en menos ventanas que B (sin retroalimentación)."),
-             ("H2 · no inferioridad", "A no es peor que E (red reentrenada) por más de una razón de riesgo de 1,5."),
-             ("Si H1 sí y H2 no", "hay adaptación, pero sin relevancia práctica."),
+         anim("kaplan", "Curvas de Kaplan–Meier", ""),
+         ficha("Hipótesis", [
+             ("H1 · exploratoria", "A se recupera en menos ventanas que B."),
+             ("H2 · no inferioridad", "A no es peor que E por más de HR = 1,5."),
+             ("H1 sí, H2 no", "adaptación sin relevancia práctica."),
          ]),
-         aviso("<b>Potencia:</b> con ≈ 16 eventos, el efecto mínimo detectable es una razón de riesgo ≈ 4. Un resultado "
-               "positivo justificaría una réplica; uno nulo no refutaría la hipótesis."),
+         aviso("<b>Potencia:</b> ≈ 16 eventos; efecto mínimo detectable HR ≈ 4. Un positivo exige réplica; un nulo no "
+               "refuta."),
      ]},
 
-    {"id": "brazos", "codigo": "04 · BRAZOS", "titulo": "Cinco brazos, cinco preguntas",
+    {"id": "brazos", "codigo": "04 · BRAZOS", "titulo": "Brazos experimentales",
      "sub": "Cada control descarta una explicación alternativa",
      "bloques": [
-         anim("brazos", "Qué recibe cada brazo", "Los pulsos aqua son estímulo; el destello oscuro, retroalimentación.",
-              ilustracion=True),
-         ficha("Para qué sirve cada uno", [
-             ("A", "circuito cerrado con retroalimentación: la condición de interés."),
-             ("B", "mismo estímulo sin retroalimentación: ¿importa la retroalimentación o basta estimular?"),
-             ("C", "sin estímulo: ¿cuánto cambia el equipo o el cultivo por sí solo?"),
-             ("D", "red artificial congelada: empeora por construcción; muestra el tamaño de la deriva."),
-             ("E", "red artificial reentrenada en línea: <b>comparador principal</b>, la solución habitual."),
+         anim("brazos", "Estímulo y retroalimentación por brazo", "", ilustracion=True),
+         ficha("Brazos", [
+             ("A", "circuito cerrado con retroalimentación."),
+             ("B", "mismo estímulo, sin retroalimentación."),
+             ("C", "sin estímulo: deriva del equipo o del cultivo."),
+             ("D", "red artificial congelada: magnitud de la deriva."),
+             ("E", "red artificial reentrenada en línea: <b>comparador principal</b>."),
          ]),
      ]},
 
-    {"id": "recuperacion", "codigo": "04 · RECUPERACIÓN", "titulo": "¿Cuándo cuenta como «recuperado»?",
-     "sub": "Un umbral fijado antes de medir",
+    {"id": "recuperacion", "codigo": "04 · RECUPERACIÓN", "titulo": "Criterio de recuperación",
+     "sub": "Fijado antes de medir",
      "bloques": [
-         anim("deriva", "Umbral y ventana deslizante", "La línea punteada es el 90 % de la mediana previa a la deriva del "
-              "mismo organoide. Para contar, la curva debe quedarse arriba 10 ventanas seguidas."),
+         anim("deriva", "Umbral y ventana deslizante", ""),
          ficha("Regla", [
-             ("Métrica", "exactitud balanceada en ventana deslizante de 20 ventanas de 1 s."),
-             ("Umbral", "≥ 90 % de la mediana previa a la deriva, del mismo organoide."),
-             ("Persistencia", "sostenida 10 ventanas."),
-             ("Recaída", "si vuelve a caer, es recuperación transitoria y no cuenta."),
-             ("Censura", "fin de las 5 sesiones, muerte del cultivo o fallo del equipo; la corrida se conserva."),
+             ("Métrica", "exactitud balanceada, ventana deslizante de 20 × 1 s."),
+             ("Umbral", "≥ 90 % de la mediana previa a la deriva, mismo organoide."),
+             ("Persistencia", "10 ventanas."),
+             ("Recaída", "recuperación transitoria; no cuenta."),
+             ("Censura", "fin de las 5 sesiones, muerte del cultivo o fallo del equipo."),
          ]),
      ]},
 
-    {"id": "supervision", "codigo": "04 · SUPERVISIÓN", "titulo": "Dos supervisiones que no se ven entre sí",
-     "sub": "Separar el cuidado del cultivo de la decisión científica",
+    {"id": "supervision", "codigo": "04 · SUPERVISIÓN", "titulo": "Supervisión humana",
+     "sub": "Cuidado del cultivo separado de la decisión científica",
      "bloques": [
          ficha("Roles", [
-             ("Seguridad · no ciega", "cuida el cultivo y puede pausar. No ve el brazo ni el desempeño."),
-             ("Científica · ciega", "aplica los criterios sobre datos anonimizados, antes del desenlace. No toca el cultivo."),
-             ("Bitácora", "de solo añadir, publicada con los datos."),
-             ("Sensibilidad", "se recalcula con las corridas excluidas; si la conclusión cambia, es no concluyente."),
+             ("Seguridad · no ciega", "cuida el cultivo y puede pausar; no ve brazo ni desempeño."),
+             ("Científica · ciega", "aplica los criterios sobre datos anonimizados; no toca el cultivo."),
+             ("Bitácora", "solo de adición, publicada con los datos."),
+             ("Sensibilidad", "reanálisis con las corridas excluidas; si cambia la conclusión, no concluyente."),
          ]),
-         texto("Por qué importa", "En los experimentos con cultivos vivos hay muchas decisiones humanas (descartar una "
-               "sesión, pausar, excluir ventanas). Si quien decide sabe qué brazo va ganando, puede sesgar el resultado "
-               "sin querer. Separar los roles y cegar el análisis cierra esa puerta."),
+         texto("Justificación", "Descartar sesiones, pausar o excluir ventanas son decisiones humanas; con el análisis "
+               "cegado no dependen del brazo que va ganando."),
      ]},
 
     {"id": "modelo3d", "codigo": "05 · FIGURA 3", "titulo": "Modelo 3D de la propuesta",
-     "sub": "Cinco capas, de abajo hacia arriba · modelo conceptual, no a escala",
+     "sub": "Modelo conceptual, no a escala",
      "bloques": [
-         modelo("propuesta", "Gíralo, acércalo, sepáralo", "Arrastra para girar · rueda para acercar · doble clic para "
-                "restablecer · la barra separa las capas."),
-         ficha("Las capas", [
-             ("1 · Sustrato CMOS y microfluídica", "la electrónica del chip y los canales por donde circula el medio."),
-             ("2 · HD-MEA", "rejilla de electrodos que estimula (sube) y registra (baja)."),
-             ("3 · Organoide vivo", "el tejido que se pone a prueba."),
+         modelo("propuesta", "Capas", ""),
+         ficha("Capas", [
+             ("1 · Sustrato CMOS y microfluídica", "electrónica del chip y canales de perfusión."),
+             ("2 · HD-MEA", "estimulación y registro."),
+             ("3 · Organoide", "tejido bajo prueba."),
              ("4 · Biocámara", "perfusión, temperatura, CO₂ y pH."),
-             ("5 · Software y decisión humana", "codificación, lectura congelada y las dos supervisiones."),
+             ("5 · Software y supervisión", "codificación, lectura congelada y supervisión humana."),
          ]),
-         anim("organoide-mea", "Capas 2 y 3 en acción", "El organoide sobre la rejilla; cada electrodo se enciende con la "
-              "actividad cercana.", ilustracion=True),
-         aviso("Modelo <b>conceptual</b>: muestra la arquitectura propuesta, no un equipo construido."),
+         anim("organoide-mea", "Capas 2 y 3", "", ilustracion=True),
      ]},
 
-    {"id": "espigas", "codigo": "05 · ESPIGAS", "titulo": "De voltaje a espigas",
+    {"id": "espigas", "codigo": "05 · ESPIGAS", "titulo": "Detección de espigas",
      "sub": "Umbral T = 6 × mediana(σ) (Jordan et al., 2024)",
      "bloques": [
-         anim("espigas", "Detección por umbral", "La señal de un electrodo con ruido; cada cruce de la línea punteada cuenta "
-              "como espiga. Abajo, la tasa por ventana de 1 s.", ilustracion=True),
-         texto("Sin separación de espigas", "No se intenta saber qué neurona disparó (<i>spike sorting</i>): se cuentan "
-               "espigas por electrodo. Así se elimina una fuente de decisión humana."),
+         anim("espigas", "Detección por umbral", "", ilustracion=True),
+         texto("Sin <i>spike sorting</i>", "Se cuentan espigas por electrodo, sin asignarlas a neuronas: una decisión "
+               "humana menos."),
          video("geCaERWqIMY", "High-resolution Axonal Action Potential Propagation Tracking", "MaxWell Biosystems", "0:16"),
      ]},
 
-    {"id": "lectura", "codigo": "05 · LECTURA", "titulo": "La lectura congelada",
-     "sub": "Regresión logística entrenada antes de la deriva y luego intocable",
+    {"id": "lectura", "codigo": "05 · LECTURA", "titulo": "Lectura congelada",
+     "sub": "Regresión logística entrenada antes de la deriva",
      "bloques": [
-         anim("lectura", "Tasas → clase", "Ocho tasas entran a un clasificador con pesos fijos. Si la red viva "
-              "cambia su respuesta, la clase puede volver a ser correcta sin tocar los pesos.", ilustracion=True),
+         anim("lectura", "Tasas → clase", "", ilustracion=True),
          ficha("Reglas", [
-             ("Entrenamiento", "solo con ventanas previas a la deriva del mismo organoide; validación cruzada por bloques."),
-             ("Congelación", "los pesos se publican con fecha y hash antes de la primera ventana con deriva."),
-             ("Si alguien reentrena", "la corrida se invalida."),
+             ("Entrenamiento", "ventanas previas a la deriva del mismo organoide; validación cruzada por bloques."),
+             ("Congelación", "pesos publicados con fecha y hash antes de la primera ventana con deriva."),
+             ("Reentrenamiento", "invalida la corrida."),
          ]),
-         texto("La idea clave", "Si la exactitud se recupera con los pesos congelados, el cambio tuvo que ocurrir "
-               "<b>en el tejido</b>, no en el software."),
+         texto("Implicación", "Con los pesos fijos, una recuperación de la exactitud solo puede deberse a un cambio "
+               "<b>en el tejido</b>."),
      ]},
 
     {"id": "datos", "codigo": "05 · DATOS", "titulo": "Datos sintéticos con deriva",
-     "sub": "8 canales, 2 clases, ventanas de 1 s",
+     "sub": "8 canales · 2 clases · ventanas de 1 s",
      "bloques": [
-         anim("datos", "Las series y el cambio", "Ocho canales; el color de fondo marca la clase. Al aplicar la deriva, la "
-              "forma de los datos cambia y un clasificador fijo empieza a fallar."),
-         texto("Por qué sintéticos", "Porque así se conoce la verdad: dónde empieza la deriva y cuánto cambia. Es una "
-               "limitación declarada: el resultado no se extiende a datos reales ni a más clases."),
+         anim("datos", "Series por canal", ""),
+         texto("Datos sintéticos", "Inicio y magnitud de la deriva conocidos. Limitación: no se extrapola a datos reales ni "
+               "a más clases."),
      ]},
 
     # ======================================================== columna 3
-    {"id": "dishbrain", "codigo": "06 · DISHBRAIN", "titulo": "DishBrain: neuronas que juegan Pong",
-     "sub": "Kagan et al., 2022 · Neuron · evidencia publicada",
+    {"id": "dishbrain", "codigo": "06 · DISHBRAIN", "titulo": "DishBrain",
+     "sub": "Kagan et al., 2022 · Neuron",
      "bloques": [
-         anim("pong", "Cómo funcionaba", "Zona sensorial: el estímulo codifica dónde está la pelota. Zona motora: la "
-              "actividad mueve la paleta. Al fallar llega estímulo aleatorio; al acertar, predecible.", ilustracion=True),
+         anim("pong", "Paradigma", "", ilustracion=True),
          video("9ksLuRoEq6A", "Human brain cells in a dish learn to play Pong", "New Scientist", "1:00"),
-         modelo("dishbrain", "Esquema 3D", "Arrastra para girar · rueda para acercar."),
-         ficha("Qué reportó", [
+         modelo("dishbrain", "Esquema 3D", ""),
+         ficha("Resultados", [
              ("Material", "cultivo 2D de neuronas humanas (hiPSC) o de ratón sobre HD-MEA MaxOne."),
              ("Paradigma", "circuito cerrado con Pong simulado."),
-             ("Resultado", "mejor desempeño con bucle cerrado que en los controles sin retroalimentación."),
+             ("Resultado", "mejor desempeño con bucle cerrado que en los controles."),
              ("Plasticidad", "aumentó durante el juego."),
              ("Latencia y energía", "<span class='pill nr'>No reportadas</span>"),
          ]),
          fotos("Figuras del artículo", [I_KAGAN_F1, I_KAGAN_SEM]),
      ]},
 
-    {"id": "brainoware", "codigo": "06 · BRAINOWARE", "titulo": "Brainoware: un organoide como reservorio",
+    {"id": "brainoware", "codigo": "06 · BRAINOWARE", "titulo": "Brainoware",
      "sub": "Cai et al., 2023 · Nature Electronics · Indiana University y Cincinnati Children's",
      "bloques": [
-         anim("reservorio", "Cómputo de reservorio", "La entrada perturba el organoide (reservorio); su actividad, ya "
-              "transformada, la lee un clasificador. Solo se entrena la lectura.", ilustracion=True),
-         ficha("Qué reportó", [
-             ("Material", "organoide cerebral humano en 3D sobre HD-MEA."),
-             ("Paradigma", "reservorio: el organoide transforma la entrada; se entrena solo la salida."),
-             ("Tareas", "reconocimiento de voz (vocales de 8 hablantes) y predicción de una ecuación no lineal."),
-             ("Plasticidad", "al bloquearla, la mejora con el entrenamiento se frenó."),
+         anim("reservorio", "Cómputo de reservorio", "", ilustracion=True),
+         ficha("Resultados", [
+             ("Material", "organoide cerebral humano 3D sobre HD-MEA."),
+             ("Paradigma", "reservorio; solo se entrena la lectura."),
+             ("Tareas", "reconocimiento de voz (vocales, 8 hablantes) y predicción del mapa de Hénon."),
+             ("Plasticidad", "al bloquearla, la mejora se frenó."),
              ("Latencia y energía", "<span class='pill nr'>No reportadas</span>"),
          ]),
-         modelo("brainoware", "Esquema 3D (esquema propio)", "Arrastra para girar · rueda para acercar."),
-         texto("Diferencia con la propuesta", "Brainoware <b>entrena la lectura</b>. Aquí la lectura se congela: la "
-               "pregunta es si el tejido se ajusta solo."),
-         video("txtDpCLHUkU", "Here's How Biocomputing Works And Matters For AI", "Bloomberg Originals", "24:02",
-               "Contexto general sobre biocómputo; no es un video específico de Brainoware."),
+         modelo("brainoware", "Esquema 3D", ""),
+         texto("Diferencia con la propuesta", "Brainoware <b>entrena la lectura</b>; aquí se congela."),
+         video("txtDpCLHUkU", "Here's How Biocomputing Works And Matters For AI", "Bloomberg Originals", "24:02"),
      ]},
 
     {"id": "neuroplatform", "codigo": "06 · INFRAESTRUCTURA", "titulo": "Neuroplatform (FinalSpark)",
-     "sub": "Infraestructura, no evidencia de cómputo · Jordan et al., 2024",
+     "sub": "Infraestructura · Jordan et al., 2024",
      "bloques": [
          video("5wILRLhAq1g", "FinalSpark Neuroplatform used to control remotely the flight of a virtual butterfly",
                "FinalSpark", "1:21"),
-         ficha("Cómo es", [
-             ("Organoides", "16, en 4 MEA de 4 sitios con 8 electrodos cada uno."),
-             ("Vida útil", "hasta unos 100 días sobre el MEA."),
-             ("Mantenimiento", "incubadora y perfusión por microfluídica."),
-             ("Acceso", "remoto, por internet, para grupos de investigación."),
+         ficha("Características", [
+             ("Organoides", "16, en 4 MEA de 4 sitios × 8 electrodos."),
+             ("Viabilidad", "hasta ≈ 100 días sobre el MEA."),
+             ("Mantenimiento", "incubadora y perfusión microfluídica."),
+             ("Acceso", "remoto, para grupos de investigación."),
          ]),
-         fotos("Imágenes del artículo", [I_JORDAN_CHIP, I_JORDAN_MEA, I_JORDAN_SEM]),
-         modelo("neuroplatform", "Esquema 3D", "Arrastra para girar · rueda para acercar."),
-         fotos("Microfluídica: así se mantiene el tejido", [I_WM_MICROFLUIDICA]),
-         video("7nRM247t4jM", "Can living neurons become a new computing substrate?", "FinalSpark", "1:12:59",
-               "Charla completa, para profundizar."),
-         aviso("Por qué está aparte en el cartel: demuestra que se puede <b>mantener y operar</b> organoides en un chip por "
-               "meses, no que computen mejor."),
+         fotos("Figuras del artículo", [I_JORDAN_CHIP, I_JORDAN_MEA, I_JORDAN_SEM]),
+         modelo("neuroplatform", "Esquema 3D", ""),
+         fotos("Microfluídica", [I_WM_MICROFLUIDICA]),
+         video("7nRM247t4jM", "Can living neurons become a new computing substrate?", "FinalSpark", "1:12:59"),
+         aviso("Demuestra operación sostenida de organoides en chip, no ventaja de cómputo."),
      ]},
 
-    {"id": "nr", "codigo": "06 · NO REPORTADO", "titulo": "Latencia y energía: no reportadas",
-     "sub": "Por qué el cartel no afirma ventaja frente al silicio",
+    {"id": "nr", "codigo": "06 · NO REPORTADO", "titulo": "Latencia y energía",
+     "sub": "Sin ventaja frente al silicio",
      "bloques": [
-         texto("Lo que falta", "Ni DishBrain ni Brainoware publicaron cuánto tarda el sistema en responder (latencia) ni "
-               "cuánta energía consume el equipo completo: incubadora, perfusión, chip y computadora."),
-         texto("Por qué importa", "Se repite que las neuronas son «más eficientes» que el silicio. Eso puede valer para el "
-               "tejido aislado, pero sin medir el sistema completo no se puede afirmar. Por eso aquí energía y latencia "
-               "quedan <b>fuera del estudio</b> y son la primera línea futura."),
-         aviso("<span class='pill nr'>No reportado</span> = no aparece en el trabajo publicado. No significa que sea malo; "
-               "significa que no se sabe."),
+         texto("Ausente en la literatura", "Ni DishBrain ni Brainoware reportan latencia ni consumo del sistema completo "
+               "(incubadora, perfusión, chip y cómputo)."),
+         texto("Implicación", "La eficiencia del tejido aislado no equivale a la del sistema. Energía y latencia quedan "
+               "<b>fuera del estudio</b> y son la primera línea futura."),
      ]},
 
-    {"id": "limites", "codigo": "07 · LÍMITES", "titulo": "Lo que este estudio no puede decir",
-     "sub": "Declarado antes de medir",
+    {"id": "limites", "codigo": "07 · LÍMITES", "titulo": "Límites",
+     "sub": "Declarados antes de medir",
      "bloques": [
          ficha("Límites", [
-             ("Energía y latencia", "fuera del estudio: no se afirma ventaja frente al silicio."),
-             ("Potencia", "sin potencia confirmatoria: un positivo sería preliminar y exigiría réplica."),
-             ("Tarea", "sintética y binaria: no se extrapola a datos reales ni a más clases."),
-             ("Mecanismo", "la plasticidad se mide de forma indirecta; el mecanismo no queda demostrado."),
+             ("Energía y latencia", "fuera del estudio."),
+             ("Potencia", "no confirmatoria; un positivo exige réplica."),
+             ("Tarea", "sintética y binaria."),
+             ("Mecanismo", "plasticidad medida de forma indirecta."),
          ]),
-         texto("Tres niveles de conclusión", "1) <b>Viabilidad:</b> ¿se puede ejecutar el protocolo y la lectura congelada "
-               "se mantiene estable? 2) <b>Señal preliminar:</b> ¿hay diferencia direccional entre A y B? 3) "
-               "<b>Confirmación:</b> requiere réplica. Este estudio aspira al primero y, con reservas, al segundo."),
+         texto("Niveles de conclusión", "1) <b>Viabilidad</b> del protocolo y estabilidad de la lectura. 2) <b>Señal "
+               "preliminar</b> direccional entre A y B. 3) <b>Confirmación</b>, con réplica. Este estudio aspira al "
+               "primero y, con reservas, al segundo."),
      ]},
 
-    {"id": "futuro", "codigo": "07 · SIGUIENTE PASO", "titulo": "Hacia dónde va el campo",
-     "sub": "Medir energía y latencia · réplica con potencia · tarea no sintética",
+    {"id": "futuro", "codigo": "07 · SIGUIENTE PASO", "titulo": "Líneas futuras",
+     "sub": "Energía y latencia · réplica con potencia · tarea no sintética",
      "bloques": [
-         video("3KeC8gxopio", "This computer runs on living human brain cells", "Reuters", "2:34",
-               "El CL1 de Cortical Labs: equipo comercial con neuronas humanas sobre chip."),
+         video("3KeC8gxopio", "This computer runs on living human brain cells", "Reuters", "2:34"),
          video("yRV8fSw6HaE", "Living Human Brain Cells Play DOOM on a CL1", "Cortical Labs", "6:29"),
-         texto("Ética", "El trabajo con tejido humano exige procedencia y consentimiento documentados, aprobación de un "
-               "comité y datos abiertos. Las opiniones sobre la conciencia influyen en cómo se juzga este trabajo (Boyd et "
-               "al., 2026; Milford, Shaw y Starke, 2023)."),
+         texto("Ética", "Procedencia y consentimiento documentados, aprobación de comité y datos abiertos (Boyd et al., "
+               "2026; Milford, Shaw y Starke, 2023)."),
          fotos("", [I_WM_ETICA]),
-         video("3dIjWDCchtc", "The future of organoid intelligence", "Frontiers Forum · Thomas Hartung y colegas",
-               "1:24:52", "Para profundizar."),
+         video("3dIjWDCchtc", "The future of organoid intelligence", "Frontiers Forum · Thomas Hartung et al.",
+               "1:24:52"),
      ]},
 ]
 

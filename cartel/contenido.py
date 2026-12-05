@@ -247,6 +247,11 @@ REFERENCIAS = [
     {"texto": "Milford, S.R., Shaw, D. and Starke, G. (2023) ‘Playing brains: the ethical challenges posed by silicon sentience "
               "and hybrid intelligence in DishBrain’, <i>Science and Engineering Ethics</i>, 29, 38. "
               "doi: 10.1007/s11948-023-00457-x.", "doi": "10.1007/s11948-023-00457-x"},
+    {"texto": "Smirnova, L., Caffo, B.S., Gracias, D.H., Huang, Q., Morales Pantoja, I.E., Tang, B., Zack, D.J., "
+              "Berlinicke, C.A., Boyd, J.L., Harris, T.D., Johnson, E.C., Kagan, B.J., Kahn, J., Muotri, A.R., Paulhamus, "
+              "B.L., Schwamborn, J.C., Plotkin, J., Szalay, A.S., Vogelstein, J.T., Worley, P.F. and Hartung, T. (2023) "
+              "‘Organoid intelligence (OI): the new frontier in biocomputing and intelligence-in-a-dish’, <i>Frontiers in "
+              "Science</i>, 1, 1017235. doi: 10.3389/fsci.2023.1017235.", "doi": "10.3389/fsci.2023.1017235"},
     {"texto": "Tafazoli, S., MacDowell, C.J., Che, Z., Letai, K.C., Steinhardt, C.R. and Buschman, T.J. (2020) ‘Learning to "
               "control the brain through adaptive closed-loop patterned stimulation’, <i>Journal of Neural Engineering</i>, "
               "17, 056007. doi: 10.1088/1741-2552/abb860.", "doi": "10.1088/1741-2552/abb860"},

@@ -36,8 +36,10 @@ CSS = r"""
 :root { --tinta:#042f2e; --acento:#0f766e; --tenue:#4f7a76; --linea:rgba(4,47,46,.26);
         --blue:#14b8a6; --red:#0f766e; --green:#5eead4; --orange:#134e4a; --violet:#2dd4bf; --fondo:#effcf9; }
 html, body { background:#cde5e1; font-family: FUENTE; color: var(--tinta); }
-body { overflow-x: hidden; }
-#escenario { position: relative; margin: 0 auto; }
+body { overflow: hidden; }
+#escenario { position: fixed; inset: 0; overflow: hidden; touch-action: none; cursor: grab; }
+#escenario.moviendo { cursor: grabbing; }
+#escenario.moviendo * { cursor: grabbing !important; }
 .cartel { width: 900mm; height: 1200mm; position: absolute; top: 0; left: 0; transform-origin: 0 0; overflow: hidden;
           font-size: 21pt; line-height: 1.32; -webkit-print-color-adjust: exact; print-color-adjust: exact;
           background:
@@ -227,12 +229,18 @@ table.cmp td.prop { background: var(--fondo); }
 /* ---------- barra para presentar (solo pantalla) ---------- */
 .barra { position: fixed; z-index: 10; top: 10px; right: 12px; display: flex; gap: 6px; font: 700 13px FUENTE; opacity: .4; transition: opacity .2s; }
 .barra:hover { opacity: 1; }
+.barra .zoom { min-width: 34px; font-size: 16px; line-height: 1; }
+.barra .nivel { background: #042f2e; color: #fff; border: 1px solid #042f2e; padding: 6px 8px; min-width: 58px; text-align: center; }
+@media (hover: none) { .barra { opacity: .92; } }
+@media (max-width: 760px) { .barra { left: 8px; right: 8px; top: 8px; flex-wrap: wrap; justify-content: flex-end; font-size: 12px; gap: 4px; }
+  .barra button, .barra a { padding: 5px 7px; } #b-ancho, #b-completa { display: none; } }
 .barra button, .barra a { background: #fff; color: #042f2e; border: 1px solid #042f2e; padding: 6px 10px; cursor: pointer; text-decoration: none; }
 
 @media print {
   html, body { background: #fff; }
   .barra, .ampliar, .pestanas { display: none !important; }
-  #escenario { width: 900mm !important; height: 1200mm !important; }
+  body { overflow: visible; }
+  #escenario { position: static !important; overflow: visible !important; width: 900mm !important; height: 1200mm !important; }
   .cartel { transform: none !important; position: static; }
   .visor canvas, .mini canvas { display: none !important; }
   .visor img.impresion, .mini img { display: block !important; }
@@ -321,10 +329,10 @@ def cartel_html():
     cierre = (f'<ul class="limites" data-exp="limites">{"".join(f"<li>{x}</li>" for x in T_.LIMITES)}</ul>'
               f'<p class="final" data-exp="futuro">{T_.CONCLUSION}</p>'
               '<div class="futuras" data-exp="futuro">Siguiente paso, en este orden<div>' + "".join(f"<span>{x}</span>" for x in T_.LINEAS_FUTURAS) + "</div></div>"
-              '<div class="biblio"><div class="qr"><img src="assets/qr-referencias.svg" alt="Código QR al protocolo y la bibliografía"></div>'
-              f'<div class="leer"><b>▸ PROTOCOLO COMPLETO</b>Codificación, calibración, criterios ciegos, potencia y margen '
-              f'de no inferioridad, más {len(T_.REFERENCIAS)} referencias en formato Harvard con DOI.'
-              f'<small>{T_.URL_REFERENCIAS.replace("https://", "")}</small></div></div>')
+              '<div class="biblio"><div class="qr"><img src="assets/qr-cartel.svg" alt="Código QR al cartel interactivo"></div>'
+              f'<div class="leer"><b>▸ CARTEL INTERACTIVO</b>Expedientes por sección, modelos 3D, protocolo completo y '
+              f'{len(T_.REFERENCIAS)} referencias en formato Harvard con DOI.'
+              f'<small>{T_.URL_SITIO.replace("https://", "")}</small></div></div>')
 
     exp_json = json.dumps(X.EXPEDIENTES, ensure_ascii=False).replace("</", "<\\/")
 
@@ -339,8 +347,9 @@ def cartel_html():
 </head>
 <body>
 <div class="barra">
-  <button id="b-ajustar">Ajustar a pantalla</button><button id="b-ancho">Ajustar a lo ancho</button>
-  <button id="b-completa">Pantalla completa</button><button id="b-marcas" title="Mostrar u ocultar las marcas + de los expedientes">Marcas +</button><a href="referencias.html">Protocolo y referencias</a><a href="cartel-90x120.pdf">PDF</a>
+  <button id="b-menos" class="zoom" title="Alejar (tecla −)">−</button><span class="nivel" id="nivel">100 %</span><button id="b-mas" class="zoom" title="Acercar (tecla +)">+</button>
+  <button id="b-ajustar" title="Cartel completo (tecla 0)">Ajustar</button><button id="b-ancho">A lo ancho</button>
+  <button id="b-completa">Pantalla completa</button><button id="b-marcas" title="Mostrar u ocultar las marcas +">Marcas +</button><a href="referencias.html">Bibliografía</a><a href="cartel-90x120.pdf">PDF</a>
 </div>
 <div id="escenario">
 <div class="cartel" id="cartel">
@@ -381,20 +390,82 @@ def cartel_html():
 (function () {{
   const PX = 3.7795275591, W = 900 * PX, H = 1200 * PX;
   const esc = document.getElementById('escenario'), cartel = document.getElementById('cartel');
-  let modo = 'ajustar';
-  function escalar() {{
-    if (matchMedia('print').matches) return;
-    const s = modo === 'ajustar' ? Math.min(innerWidth / W, innerHeight / H) : innerWidth / W;
-    cartel.style.transform = 'scale(' + s + ')';
-    esc.style.width = (W * s) + 'px'; esc.style.height = (H * s) + 'px';
+  // zoom y desplazamiento: rueda del ratón, arrastre, pellizco con dos dedos y teclas + − 0
+  let s = 1, tx = 0, ty = 0, modo = 'ajustar';
+  const visores = [];
+  const ajuste = () => Math.min(innerWidth / W, innerHeight / H);
+  const nivel = document.getElementById('nivel');
+  function pintar() {{
+    const w = W * s, h = H * s, vw = innerWidth, vh = innerHeight;
+    tx = w <= vw ? (vw - w) / 2 : Math.min(0, Math.max(vw - w, tx));
+    ty = h <= vh ? (vh - h) / 2 : Math.min(0, Math.max(vh - h, ty));
+    cartel.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+    nivel.textContent = Math.round(s / ajuste() * 100) + ' %';
+    clearTimeout(pintar.t); pintar.t = setTimeout(() => visores.forEach(v => v.resize()), 160);   // nitidez de los modelos al zoom
   }}
-  addEventListener('resize', escalar); escalar();
-  document.getElementById('b-ajustar').onclick = () => {{ modo = 'ajustar'; escalar(); }};
-  document.getElementById('b-ancho').onclick = () => {{ modo = 'ancho'; escalar(); }};
+  function zoomEn(f, x, y) {{
+    const n = Math.max(ajuste(), Math.min(2.5, s * f));
+    tx = x - (x - tx) * n / s; ty = y - (y - ty) * n / s; s = n; modo = 'libre'; pintar();
+  }}
+  function encuadrar(m) {{
+    modo = m;
+    if (m === 'ajustar') s = ajuste();
+    else if (m === 'ancho') {{ s = innerWidth / W; tx = 0; ty = 0; }}
+    pintar();
+  }}
+  addEventListener('resize', () => modo === 'libre' ? (s = Math.max(s, ajuste()), pintar()) : encuadrar(modo));
+  encuadrar('ajustar');
+  document.getElementById('b-ajustar').onclick = () => encuadrar('ajustar');
+  document.getElementById('b-ancho').onclick = () => encuadrar('ancho');
+  document.getElementById('b-mas').onclick = () => zoomEn(1.4, innerWidth / 2, innerHeight / 2);
+  document.getElementById('b-menos').onclick = () => zoomEn(1 / 1.4, innerWidth / 2, innerHeight / 2);
+  const libre = el => !el.closest('#lienzo, input, button, select, label, a, iframe');
+  esc.addEventListener('wheel', e => {{
+    if (e.target.closest('#lienzo')) return;            // en el visor 3D la rueda acerca el modelo
+    e.preventDefault(); e.stopPropagation();
+    zoomEn(Math.exp(-Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode ? 30 : 1))) * 0.004), e.clientX, e.clientY);
+  }}, {{ passive: false, capture: true }});
+  const dedos = new Map(); let ini = null, movido = false;
+  esc.addEventListener('pointerdown', e => {{
+    if (e.button > 0 || !libre(e.target)) return;
+    dedos.set(e.pointerId, [e.clientX, e.clientY]); movido = false;
+    ini = {{ tx, ty, s, p: [...dedos.values()] }};
+  }});
+  addEventListener('pointermove', e => {{
+    if (!dedos.has(e.pointerId) || !ini) return;
+    dedos.set(e.pointerId, [e.clientX, e.clientY]);
+    const p = [...dedos.values()];
+    if (p.length !== ini.p.length) {{ ini = {{ tx, ty, s, p }}; return; }}
+    const c = q => [(q[0][0] + (q[1] ? q[1][0] : q[0][0])) / 2, (q[0][1] + (q[1] ? q[1][1] : q[0][1])) / 2];
+    const [x0, y0] = c(ini.p), [x1, y1] = c(p);
+    if (!movido && Math.hypot(x1 - x0, y1 - y0) < 5 && p.length < 2) return;
+    if (!movido) {{ movido = true; esc.classList.add('moviendo'); }}
+    let n = ini.s;
+    if (p.length >= 2) n = Math.max(ajuste(), Math.min(2.5, ini.s * Math.hypot(p[1][0] - p[0][0], p[1][1] - p[0][1]) /
+                                                         Math.max(1, Math.hypot(ini.p[1][0] - ini.p[0][0], ini.p[1][1] - ini.p[0][1]))));
+    s = n; tx = x1 - (x0 - ini.tx) * n / ini.s; ty = y1 - (y0 - ini.ty) * n / ini.s; modo = 'libre'; pintar();
+  }});
+  const soltar = e => {{ if (!dedos.delete(e.pointerId)) return; ini = dedos.size ? {{ tx, ty, s, p: [...dedos.values()] }} : null; if (!dedos.size) esc.classList.remove('moviendo'); }};
+  addEventListener('pointerup', soltar); addEventListener('pointercancel', soltar);
+  // un arrastre no debe abrir el expediente sobre el que terminó
+  addEventListener('click', e => {{ if (movido) {{ e.stopPropagation(); e.preventDefault(); movido = false; }} }}, true);
+  // al recorrer expedientes con ← →, llevar a la vista la zona del cartel si quedó fuera
+  window.Cartel = {{ mostrar(el) {{
+    const r = el.getBoundingClientRect();
+    if (r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight) return;
+    tx += innerWidth / 2 - (r.left + r.width / 2); ty += innerHeight / 2 - (r.top + r.height / 2); pintar();
+  }} }};
+  addEventListener('keydown', e => {{
+    if (e.target.closest('input, textarea') || document.querySelector('#exp-raiz.abierto, #exp-luz.abierto')) return;
+    if (e.key === '+' || e.key === '=') zoomEn(1.4, innerWidth / 2, innerHeight / 2);
+    else if (e.key === '-') zoomEn(1 / 1.4, innerWidth / 2, innerHeight / 2);
+    else if (e.key === '0') encuadrar('ajustar');
+  }});
   document.getElementById('b-marcas').onclick = () => document.body.classList.toggle('sin-marcas');
   document.getElementById('b-completa').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 
   const visor = new Modelos3D.Viewer(document.getElementById('lienzo'), 'propuesta', {{ mono: true, aqua: true }});
+  visores.push(visor);
   const titulo = document.getElementById('titulo-modelo');
   const botones = [...document.querySelectorAll('.pestanas button')];
   function elegir(k) {{ visor.set(k); titulo.textContent = '▸ ' + Modelos3D.MODELS[k].title; botones.forEach(b => b.classList.toggle('activo', b.dataset.modelo === k)); }}
@@ -404,7 +475,7 @@ def cartel_html():
   const ex = document.getElementById('explosion');
   ex.oninput = () => {{ visor.manualExplode = ex.value / 100; }};
   document.getElementById('ampliar').onclick = () => {{ const v = document.getElementById('visor'); document.fullscreenElement ? document.exitFullscreen() : v.requestFullscreen(); }};
-  document.querySelectorAll('canvas[data-mini]').forEach((c, i) => new Modelos3D.Viewer(c, c.dataset.mini, {{ labels: false, aqua: true, zoom: 1.25, yaw: -0.4 + i * 0.5 }}));
+  document.querySelectorAll('canvas[data-mini]').forEach((c, i) => visores.push(new Modelos3D.Viewer(c, c.dataset.mini, {{ labels: false, aqua: true, zoom: 1.25, yaw: -0.4 + i * 0.5 }})));
 }})();
 </script>
 </body>
@@ -423,6 +494,19 @@ def referencias_html():
                     for t, filas in T_.PROTOCOLO)
     cred = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in T_.CREDITOS_FIGURAS)
     pest = "".join(f'<button data-modelo="{k}" class="{"activo" if k == "propuesta" else ""}">{v}</button>' for k, v in T_.MODELOS)
+    # material de los expedientes: videos e imágenes, sin repetir
+    vids, imgs = {}, {}
+    for d in X.EXPEDIENTES:
+        for b in d["bloques"]:
+            if b["tipo"] == "video":
+                vids.setdefault(b["yt"], b)
+            elif b["tipo"] == "fotos":
+                for it in b["items"]:
+                    imgs.setdefault(it["src"], it)
+    lvid = "".join(f'<li>{v["canal"]} · <i>{v["titulo"]}</i> · {v["dur"]} · '
+                   f'<a href="https://www.youtube.com/watch?v={v["yt"]}">YOUTUBE ↗</a></li>' for v in vids.values())
+    limg = "".join(f'<li>{it["pie"]} {it["credito"]}' + (f' <a href="{it["enlace"]}">FUENTE ↗</a>' if it.get("enlace") else "") + "</li>"
+                   for it in imgs.values())
     return f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bibliografía · {T_.TITULO}</title>
@@ -453,14 +537,21 @@ table {{ width: 100%; border-collapse: collapse; font-size: .88rem; }} td {{ bor
 .pestanas button {{ font: 700 .85rem {FUENTE}; border: 1px solid #042f2e; background: #fff; color: #042f2e; padding: 5px 10px; }}
 .pestanas button.activo {{ background: #042f2e; color: #fff; }}
 .boton {{ display: inline-block; border: 1px solid #042f2e; color: #042f2e; padding: 9px 14px; text-decoration: none; margin: 4px 6px 0 0; }}
+.boton.lleno {{ background: #042f2e; color: #fff; }}
+.material li {{ margin-bottom: 6px; font-size: .9rem; }}
+.indice {{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }}
+.indice a {{ font-size: .8rem; border: 1px solid rgba(4,47,46,.4); padding: 4px 8px; text-decoration: none; }}
 </style></head><body>
-<header><small>MITI // UTM MORELIA // BIBLIOGRAFÍA</small><h1>{T_.TITULO} {T_.SUBTITULO}</h1><p>{T_.AUTORES} · {T_.ADSCRIPCION}<br>{T_.MATERIA}</p></header>
+<header><small>MITI // UTM MORELIA // BIBLIOGRAFÍA</small><h1>{T_.TITULO} {T_.SUBTITULO}</h1><p>{T_.AUTORES} · {T_.ADSCRIPCION}<br>{T_.MATERIA}</p>
+<a class="boton lleno" href="index.html">◂ CARTEL INTERACTIVO</a><a class="boton" href="cartel-90x120.pdf">PDF 90 × 120 CM</a>
+<nav class="indice"><a href="#referencias">Referencias</a><a href="#protocolo">Protocolo</a><a href="#material">Videos e imágenes</a><a href="#modelos">Modelos 3D</a><a href="#creditos">Créditos</a></nav></header>
 <main>
-<section><h2>▸ Protocolo completo</h2><p>Parámetros y criterios que el cartel resume. Todos son <b>decisiones de diseño</b>, no resultados; donde un parámetro proviene de un trabajo publicado, se cita ese trabajo.</p>{proto}</section><section><h2>▸ Referencias (Harvard)</h2><ol>{refs}</ol></section>
-<section><h2>▸ Modelos 3D interactivos</h2><p>Arrastra para girar, pellizca o usa la rueda para acercar; doble toque para restablecer.</p>
+<section id="referencias"><h2>▸ Referencias (Harvard)</h2><ol>{refs}</ol></section>
+<section id="protocolo"><h2>▸ Protocolo completo</h2><p>Decisiones de diseño, no resultados; los parámetros tomados de trabajos publicados citan su fuente.</p>{proto}</section>
+<section id="material" class="material"><h2>▸ Videos de los expedientes</h2><ol>{lvid}</ol><h2>▸ Imágenes de los expedientes</h2><ol>{limg}</ol></section>
+<section id="modelos"><h2>▸ Modelos 3D</h2>
 <div class="pestanas">{pest}</div><div class="visor"><canvas id="lienzo"></canvas></div></section>
-<section><h2>▸ Créditos de las figuras</h2><table>{cred}</table></section>
-<section><h2>▸ Cartel completo</h2><a class="boton" href="index.html">VER CARTEL INTERACTIVO</a><a class="boton" href="cartel-90x120.pdf">DESCARGAR PDF 90 × 120 CM</a></section>
+<section id="creditos"><h2>▸ Créditos de las figuras</h2><table>{cred}</table></section>
 </main>
 <script src="assets/modelos3d.js"></script>
 <script>

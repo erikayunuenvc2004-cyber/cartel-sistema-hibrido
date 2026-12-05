@@ -467,7 +467,8 @@
     }
     resize() {
       const r = this.cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-      this.cv.width = Math.max(50, Math.round(r.width * dpr)); this.cv.height = Math.max(50, Math.round(r.height * dpr));
+      const k = Math.min(1, 2600 / Math.max(1, r.width * dpr, r.height * dpr));   // tope de resolución al hacer zoom
+      this.cv.width = Math.max(50, Math.round(r.width * dpr * k)); this.cv.height = Math.max(50, Math.round(r.height * dpr * k));
       const ar = this.cv.width / this.cv.height;
       if (!this._ar || Math.abs(ar - this._ar) > 0.02) this.ajustar();
     }
