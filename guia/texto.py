@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Contenido de la guía de estudio. Solo se citan las 13 fuentes del cartel.
+"""Contenido de la guía de estudio. Solo se citan las fuentes del cartel.
 Donde algo es interpretación y no hallazgo publicado, el texto lo dice."""
 
 TITULO = "Guía de estudio del cartel"
@@ -39,16 +39,25 @@ GUIA = [
       "tecnología que un sensor de cámara. Más electrodos significa poder elegir cuáles usar para estimular y cuáles "
       "para registrar, y poder seguir la actividad con mucho más detalle espacial. Los tres trabajos centrales que vas "
       "a citar —Kagan et al. (2022), Cai et al. (2023) y Jordan et al. (2024)— usan HD-MEA."),
+("p", "Conviene que puedas definirlo con números, no solo con siglas. El MaxOne, el chip de referencia del protocolo, "
+      "integra la electrónica CMOS debajo de los electrodos: 26 400 electrodos en unos 3,9 × 2,1 mm, separados 17,5 µm "
+      "entre sí, de los cuales se registran hasta 1 024 a la vez. Esa separación es menor que el tamaño de una neurona, "
+      "y por eso se habla de resolución subcelular."),
 ("h2", "1.3 De cultivo plano a organoide"),
 ("p", "Un cultivo clásico es una capa de neuronas: bidimensional. Un <i>organoide</i> es un agregado tridimensional "
       "que se obtiene diferenciando células madre pluripotentes inducidas (hiPSC) hasta que se organizan solas en una "
       "estructura con varios tipos celulares. No es un cerebro en miniatura, por más que esa frase aparezca en la "
       "prensa: no tiene la arquitectura, ni la vascularización, ni las entradas sensoriales de un cerebro. Es tejido "
       "nervioso humano que se organiza parcialmente por su cuenta."),
+("p", "Los datos que debes tener a la mano: mide entre 300 y 500 micrómetros, contiene neuronas y glía, y en algunos "
+      "protocolos llega a tener hasta cerca del 40 % de los axones mielinizados (Smirnova et al., 2023). Su límite "
+      "físico más importante es la falta de vasos sanguíneos: el oxígeno solo llega por difusión, lo que mantiene "
+      "sano un espesor de unos cientos de micrómetros; por encima de eso, el centro se necrosa. Por eso el diseño "
+      "trabaja con organoides de unos 500 micrómetros y con perfusión."),
 ("p", "Jordan et al. (2024) trabajan con organoides de prosencéfalo derivados de células madre neurales de hiPSC, de "
       "alrededor de 500 micrómetros, colocados sobre MEA. Cuatro organoides por chip, cuatro chips: dieciséis en "
       "total. Ese es el orden de magnitud real del campo. No son miles; son dieciséis."),
-("cartel", ("02", "Qué se sabe y qué no", "Las tres microfotografías del cartel son exactamente esto: neuronas sobre "
+("cartel", ("02", "Marco teórico", "Las tres microfotografías del cartel son exactamente esto: neuronas sobre "
             "electrodos (Kagan et al., 2022) y organoides sobre MEA (Jordan et al., 2024). El pie aclara que cada "
             "cultivo es distinto, que es la razón de que el lote entre en el análisis estadístico.")),
 
@@ -69,6 +78,9 @@ GUIA = [
       "un revisor te va a lanzar. Buckley y Toyoizumi muestran que la retroalimentación ambiental en lazo cerrado "
       "modula la ganancia neuronal y estabiliza la actividad de la red. Dicho sin tecnicismos: <b>el simple hecho de "
       "cerrar el bucle ya cambia el comportamiento de la red, independientemente de que haya aprendido algo</b>."),
+("p", "La forma matemática de la idea es sencilla de enunciar: una retroalimentación negativa del entorno, con peso "
+      "menor que cero, suprime las fluctuaciones intrínsecas del sistema. Funciona como un termostato: cuando la red "
+      "se dispara de más, el entorno la regresa a un régimen estable."),
 ("cita", "Si cerrar el bucle cambia la actividad por sí mismo, entonces observar que una red con retroalimentación se "
          "comporta distinto que una red sin ella no demuestra aprendizaje. Demuestra que el bucle está cerrado."),
 ("p", "Por eso tu diseño experimental tiene un brazo B: el mismo cultivo, el mismo estímulo, sin retroalimentación. "
@@ -132,7 +144,7 @@ GUIA = [
 ("p", "Dos revisiones te dan el panorama: Halužan Vasle y Moškon (2024) sobre redes neuronales biológicas sintéticas, "
       "y Talavera y Ulmann (2025) sobre cómputo con organoides. Si solo vas a leer dos cosas completas además de "
       "Kagan y Cai, que sean estas dos."),
-("cartel", ("06", "Evidencia publicada vs. diseño", "La tabla del cartel es el resumen de esta sección entera. Las "
+("cartel", ("06", "Estado del arte", "La tabla del cartel es el resumen de esta sección entera. Las "
             "dos primeras columnas son DishBrain y Brainoware, con lo que efectivamente midieron. La tercera son tus "
             "decisiones, sin resultados. La banda superior lo separa para que nadie los lea como equivalentes.")),
 
@@ -153,22 +165,32 @@ GUIA = [
       "sus conexiones en respuesta a la actividad. A eso se le llama plasticidad. La apuesta —y es una apuesta, no un "
       "hecho— es que un sistema cuyo sustrato es plástico podría reacomodarse a la deriva sin que nadie reentrene "
       "nada, porque el reacomodo ocurre en el sustrato y no en el software."),
+("p", "Hay una segunda razón, más concreta, para hablar de deriva en este campo: los propios registros crónicos de "
+      "tejido vivo son inestables. Las conexiones cambian continuamente, de modo que la deriva no es un accidente del "
+      "experimento sino una propiedad del sustrato. Esa es la justificación correcta para mirar hacia lo biológico. "
+      "La incorrecta sería sugerir que el tejido rinde más que el silicio: ningún trabajo lo ha reportado y una "
+      "tarjeta gráfica comercial supera hoy con holgura a cualquier organoide."),
 ("nota", "Fíjate en la forma de ese argumento: es una <b>hipótesis plausible</b>, no una observación. Nadie ha "
-         "demostrado que un organoide se re-adapte a una deriva con la lectura congelada. Eso es, exactamente, lo "
+         "demostrado que un organoide se readapte a una deriva con la lectura congelada. Eso es, exactamente, lo "
          "que tu cartel propone poner a prueba. El valor de tu trabajo está en formular bien la prueba, no en "
          "anticipar su resultado."),
-("cartel", ("01", "Resumen y pregunta", "El panel de apertura comprime esta sección entera en un párrafo y la "
-            "convierte en una pregunta falsable. La caja de «No se afirma» existe para impedir que el lector dé por "
-            "hecho lo que todavía no se sabe.")),
+("cartel", ("01", "Introducción", "El panel de apertura comprime esta sección en un párrafo y la convierte en la "
+            "pregunta de investigación. El párrafo de «Alcance» existe para impedir que el lector dé por hecho lo que "
+            "todavía no se sabe.")),
 
 ("h1", "4. El argumento biológico, desarmado"),
 ("h2", "4.1 La cadena causal y su eslabón débil"),
-("p", "El argumento completo tiene tres eslabones. Primero: la retroalimentación induce plasticidad. Segundo: esa "
-      "plasticidad cambia la dinámica de la red. Tercero: ese cambio de dinámica recupera la exactitud de la "
-      "clasificación."),
-("p", "El primer eslabón tiene evidencia, y es indirecta: la plasticidad funcional aumentó durante el juego en "
-      "DishBrain (Kagan et al., 2022), y bloquearla detuvo la mejora en Brainoware (Cai et al., 2023). Los eslabones "
-      "segundo y tercero no tienen evidencia publicada. Son lo que tu experimento pondría a prueba."),
+("p", "El argumento tiene tres eslabones: <b>actividad → plasticidad → adaptación</b>. La actividad son las espigas "
+      "transitorias que registran los electrodos. La plasticidad es un cambio en los pesos sinápticos o en las "
+      "respuestas del tejido. La adaptación es una reorganización sostenida que, en tu experimento, se observaría como "
+      "la recuperación de la exactitud con la lectura congelada."),
+("p", "Una imagen que ayuda a explicarlo es la de un río. La actividad es el agua que corre después de una tormenta: "
+      "es transitoria. La plasticidad es el agua erosionando las rocas: un cambio estructural a corto plazo. La "
+      "adaptación es el río cambiando de cauce de forma duradera."),
+("p", "El nivel de evidencia de cada eslabón es distinto, y tienes que decirlo con exactitud. La actividad tiene "
+      "evidencia sólida. La plasticidad tiene evidencia parcial: aumentó durante el juego en DishBrain (Kagan et al., "
+      "2022) y bloquearla detuvo la mejora en Brainoware (Cai et al., 2023). La adaptación a largo plazo no tiene "
+      "evidencia publicada: es lo que tu experimento pondría a prueba."),
 ("p", "Saber esto de memoria te protege de la trampa más común en este tema, que es deslizarse del primer eslabón al "
       "tercero sin notarlo y terminar afirmando que los organoides aprenden a adaptarse. Nadie lo ha mostrado."),
 ("h2", "4.2 Los cuatro conceptos que no se deben confundir"),
@@ -179,12 +201,12 @@ GUIA = [
     "Leer plasticidad como aprendizaje."],
    ["Adaptación", "Mejora del desempeño después de un cambio en las condiciones.",
     "Suponer que toda mejora es adaptación y no deriva del equipo."],
-   ["Aprendizaje", "Mejora que persiste cuando se retira la retroalimentación.",
-    "Llamar aprendizaje a algo que solo ocurre mientras el bucle está cerrado."]])),
+   ["Aprendizaje", "Mejora que persiste cuando se retira la retroalimentación. Es un término conductual; el cartel no "
+    "lo usa ni lo evalúa.", "Llamar aprendizaje a algo que solo ocurre mientras el bucle está cerrado."]])),
 ("p", "El cartel pone estos cuatro conceptos en recuadros separados precisamente porque la confusión entre ellos es "
       "el error dominante en la divulgación de este campo. Si en la presentación logras que tu público salga "
       "distinguiendo actividad de aprendizaje, ya hiciste una contribución."),
-("cartel", ("02", "Qué se sabe y qué no", "Los cuatro recuadros de conceptos y la caja de cadena causal son esta "
+("cartel", ("02", "Marco teórico", "Los cuatro recuadros de conceptos y la caja de cadena causal son esta "
             "sección. Es el panel que más te conviene tener dominado, porque es donde se juega el rigor del trabajo.")),
 
 ("h1", "5. Pros y contras, sin adornos"),
@@ -214,7 +236,7 @@ GUIA = [
       "cuánto dura el efecto. No se sabe si escala a tareas no sintéticas. No se sabe cuánta energía consume el bucle "
       "completo. Decir «no se sabe» en una presentación no es debilidad: es la única respuesta correcta cuando no hay "
       "dato, y un comité lo nota."),
-("cartel", ("07", "Límites y conclusión", "El panel de cierre es esta sección reducida a cuatro líneas y una "
+("cartel", ("07", "Conclusiones", "El panel de cierre es esta sección reducida a cuatro líneas y una "
             "conclusión. Es, deliberadamente, el panel menos triunfalista del cartel.")),
 
 ("h1", "6. Cómo una idea se convierte en un experimento"),
@@ -260,6 +282,10 @@ GUIA = [
       "organoide, y no un modelo lineal mixto. El desenlace no es un número, es un tiempo que a veces no llegas a "
       "observar. Si te preguntan por qué Cox, esta es la respuesta en una frase: porque el desenlace es un tiempo "
       "censurado."),
+("p", "Un ejemplo para explicarlo: mides el tiempo hasta que un organoide recupera la exactitud, pero el organoide "
+      "muere en la sesión tres por necrosis. Sabes que no se había recuperado hasta ese momento, pero no cuándo lo "
+      "habría hecho. Un ANOVA no puede usar ese dato; el modelo de Cox sí. Además, el término de fragilidad por lote "
+      "absorbe la variabilidad biológica entre cultivos, que es justamente la objeción más previsible del jurado."),
 ("h2", "6.5 La potencia: el límite que define todo lo demás"),
 ("p", "Esta es la parte incómoda y hay que decirla primero, antes de que la encuentren. Con doce organoides en tres "
       "lotes y una atrición esperada del 30 %, quedan alrededor de dieciséis eventos por comparación. Con ese número "
@@ -285,29 +311,30 @@ GUIA = [
       "cambia, se reporta como no concluyente."),
 ("cartel", ("04", "Diseño experimental", "Todo este capítulo es el panel 04. Es el panel más denso del cartel y el "
             "que más preguntas técnicas va a atraer. El panel 05 complementa con los parámetros concretos; el detalle "
-            "completo está en la página del código QR.")),
+            "completo está en la página de bibliografía del sitio.")),
 
 ("h1", "7. El cartel, panel por panel"),
 ("p", "Esta sección es para repasar el día de la presentación. Para cada panel: qué dice, de dónde sale, y qué hacer "
       "si te preguntan."),
 
-("h3", "Panel 01 · Resumen y pregunta"),
-("p", "<b>Qué dice.</b> Que un clasificador fijo pierde exactitud cuando los datos cambian, y que el cartel presenta "
-      "el diseño de un experimento para saber si una red neuronal viva puede recuperarse sin reentrenar su lectura. "
-      "Y que no hay resultados."),
+("h3", "Panel 01 · Introducción"),
+("p", "<b>Qué dice.</b> Que los clasificadores pierden exactitud cuando cambia la distribución de los datos, que el "
+      "trabajo propone un diseño experimental para evaluar si un organoide recupera la exactitud sin reentrenar su "
+      "lectura, y que no se reportan resultados. Incluye la pregunta de investigación, los antecedentes y el alcance."),
 ("p", "<b>De dónde sale.</b> Secciones 3 y 4 de esta guía."),
 ("p", "<b>Si te preguntan «¿y ya lo hicieron?»</b> No. Esto es el diseño. Aquí ningún organoide ha clasificado nada. "
       "Dilo sin rodeos; es la frase que te da credibilidad para todo lo demás."),
 
-("h3", "Panel 02 · Qué se sabe y qué no"),
+("h3", "Panel 02 · Marco teórico"),
 ("p", "<b>Qué dice.</b> Los cuatro conceptos, la cadena causal con su eslabón débil señalado, y las tres "
       "microfotografías del sustrato real."),
 ("p", "<b>De dónde sale.</b> Secciones 1 y 4."),
-("p", "<b>Si te preguntan «¿entonces el organoide aprende?»</b> No lo sabemos, y el cartel distingue cuatro cosas "
-      "que suelen confundirse. Hay evidencia de plasticidad; aprendizaje significaría que la mejora persiste al "
-      "retirar la retroalimentación, y eso no está medido."),
+("p", "<b>Si te preguntan «¿entonces el organoide aprende?»</b> No se afirma, y el cartel distingue cuatro cosas "
+      "que suelen confundirse. Si te preguntan qué eslabón tiene sustento, responde con precisión: la actividad tiene "
+      "evidencia sólida, la plasticidad evidencia parcial (Kagan et al., 2022; Cai et al., 2023) y la adaptación a "
+      "largo plazo es, por ahora, teórica."),
 
-("h3", "Panel 03 · Método del bucle"),
+("h3", "Panel 03 · Metodología"),
 ("p", "<b>Qué dice.</b> Los cuatro pilares del montaje y el diagrama del bucle en seis pasos."),
 ("p", "<b>De dónde sale.</b> Secciones 1 y 2, más los parámetros de Kagan et al. (2022)."),
 ("p", "<b>Si te preguntan «¿por qué los mismos electrodos estimulan y registran?»</b> Porque es lo que hace un "
@@ -322,22 +349,23 @@ GUIA = [
       "presupuesto realista, y por eso el estudio se declara de viabilidad y no confirmatorio. No lo defiendas como "
       "si fuera suficiente; recoñócelo como el límite que es."),
 
-("h3", "Panel 05 · Componentes y modelo"),
+("h3", "Panel 05 · Arquitectura del sistema"),
 ("p", "<b>Qué dice.</b> Los parámetros del montaje y el modelo tridimensional de las cinco capas del sistema."),
 ("p", "<b>De dónde sale.</b> Los parámetros vienen de Kagan et al. (2022) y Jordan et al. (2024); el modelo es "
       "elaboración propia."),
 ("p", "<b>Si te preguntan por el modelo 3D.</b> Es un esquema conceptual, no está a escala y no demuestra nada; "
       "sirve para enseñar cómo se conectan las piezas que están listadas al lado."),
 
-("h3", "Panel 06 · Evidencia publicada vs. diseño"),
+("h3", "Panel 06 · Estado del arte"),
 ("p", "<b>Qué dice.</b> La comparación entre DishBrain, Brainoware y tu propuesta, con una banda que separa lo "
       "publicado de lo que es diseño sin datos."),
 ("p", "<b>De dónde sale.</b> Sección 2."),
 ("p", "<b>Si te preguntan por latencia o energía.</b> Ni DishBrain ni Brainoware las reportaron, y tu estudio no las "
       "mide. Por eso el cartel no afirma ninguna ventaja frente al silicio. Es la respuesta completa; no la adornes."),
 
-("h3", "Panel 07 · Límites y conclusión"),
-("p", "<b>Qué dice.</b> Los cuatro límites, la conclusión y el código QR al protocolo completo."),
+("h3", "Panel 07 · Conclusiones"),
+("p", "<b>Qué dice.</b> Los cuatro límites, la conclusión, el trabajo futuro y el código QR al cartel interactivo, "
+      "desde donde se consulta la bibliografía completa."),
 ("p", "<b>De dónde sale.</b> Secciones 5 y 6.5."),
 ("p", "<b>Si te preguntan «¿para qué sirve entonces?»</b> Para convertir una idea que circula en divulgación en una "
       "prueba que se puede ejecutar y que puede salir mal. Eso es la contribución: el diseño, no el resultado."),
@@ -360,17 +388,29 @@ GUIA = [
    ["¿Es ético?",
     "Es una pregunta abierta en la literatura. Hay consentimiento y procedencia documentados, aprobación de comité y "
     "datos abiertos. Y hay trabajo publicado que discute el problema de fondo, que no se resuelve con un protocolo."],
+   ["¿Cómo piensan escalar el organoide a millones de neuronas si se necrosa en el centro?",
+    "Tiene razón: sin vascularización, la difusión de oxígeno limita el tejido sano a unos cientos de micrómetros. "
+    "Por eso el diseño se limita a organoides de unos 500 micrómetros con perfusión. El escalamiento no es objeto "
+    "de este estudio."],
+   ["¿Cómo garantizan que el organoide del brazo A es equivalente al del brazo E?",
+    "No se asume. Velasco et al. (2019) mostraron que se puede obtener diversidad celular reproducible con protocolos "
+    "estrictos, pero Bhaduri et al. (2020) reportaron que el estrés celular del cultivo altera la especificación. Por "
+    "esa variabilidad, los brazos se asignan al azar dentro de cada lote y el modelo de Cox incluye fragilidad por lote."],
+   ["¿Se puede controlar la arquitectura tridimensional del organoide?",
+    "En la literatura actual eso aún no está resuelto. Es preferible decirlo así que inventar una respuesta."],
    ["¿Por qué no usar electrónica neuromórfica?",
     "Es la apuesta alternativa al mismo problema, y es legítima. Son dos caminos distintos; este cartel no sostiene "
     "que el biológico sea mejor."]])),
 
 ("h1", "9. Lo que no debes afirmar"),
-("p", "Cinco frases que invalidarían el rigor del cartel si se te escapan en la presentación:"),
+("p", "Seis frases que invalidarían el rigor del cartel si se te escapan en la presentación:"),
 ("ul", ["«El organoide aprende.» No está medido. Di plasticidad, o di adaptación, según corresponda.",
         "«Es más eficiente que el silicio.» No hay dato de energía en ninguna fuente citada.",
         "«Es más rápido.» No hay dato de latencia.",
         "«Demostramos que…» No se demuestra nada: es un diseño sin ejecutar.",
-        "«Es una alternativa a los sistemas actuales.» Sería una conclusión que ningún dato disponible sostiene."]),
+        "«Es una alternativa a los sistemas actuales.» Sería una conclusión que ningún dato disponible sostiene.",
+        "Parámetros que no están en tus fuentes. Cita solo los del protocolo: codificación de 4 a 40 Hz y 75 mV, "
+        "retroalimentación de 100 Hz por 100 ms o de 5 Hz y 150 mV, y pulso de prueba de 20 Hz durante 500 ms."]),
 ("nota", "La banda bajo el título del cartel dice exactamente esto por escrito. Si en algún momento de tu "
          "presentación una frase tuya contradice esa banda, el cartel te está desmintiendo a ti."),
 

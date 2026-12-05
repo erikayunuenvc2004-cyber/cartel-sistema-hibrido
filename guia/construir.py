@@ -8,8 +8,8 @@ from cartel import contenido as C
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 
 CSS = """
-@font-face { font-family: Mono; src: url(assets/fuentes/AnonymousPro-Regular.ttf); font-weight: 400; }
-@font-face { font-family: Mono; src: url(assets/fuentes/AnonymousPro-Bold.ttf); font-weight: 700; }
+@font-face { font-family: Mono; src: url(../assets/fuentes/AnonymousPro-Regular.ttf); font-weight: 400; }
+@font-face { font-family: Mono; src: url(../assets/fuentes/AnonymousPro-Bold.ttf); font-weight: 700; }
 @page { size: A4; margin: 20mm 18mm 18mm; }
 :root { --tinta:#042f2e; --acento:#0f766e; --tenue:#4f7a76; --fondo:#effcf9; --linea:rgba(4,47,46,.18); --naranja:#134e4a; }
 * { box-sizing: border-box; }
@@ -102,8 +102,8 @@ def html():
 <div class="portada">
   <div>
     <div class="arriba">
-      <img src="assets/img/logo_utm.png" alt="UTM">
-      <img class="miti" src="assets/img/logo_miti.png" alt="MITI">
+      <img src="../assets/img/logo_utm.png" alt="UTM">
+      <img class="miti" src="../assets/img/logo_miti.png" alt="MITI">
     </div>
   </div>
   <div>
@@ -117,7 +117,7 @@ def html():
 </div>
 {cuerpo}
 <h1>11. Referencias</h1>
-<p>Las trece fuentes del cartel, en formato Harvard. Esta guía no cita ninguna otra.</p>
+<p>Las {len(C.REFERENCIAS)} fuentes del cartel, en formato Harvard. Esta guía no cita ninguna otra.</p>
 <ol class="refs">{refs}</ol>
 </body></html>"""
 
@@ -127,7 +127,8 @@ def main():
     salida.write_text(html(), encoding="utf-8")
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        b = (p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+             if pathlib.Path("/usr/bin/google-chrome").exists() else p.chromium.launch(channel="chrome"))
         pg = b.new_page()
         pg.goto((RAIZ / "guia" / "guia-de-estudio.html").as_uri())
         pg.wait_for_timeout(900)

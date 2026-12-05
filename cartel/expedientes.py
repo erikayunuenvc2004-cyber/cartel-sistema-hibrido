@@ -98,7 +98,7 @@ I_WM_FLUJO = img("https://upload.wikimedia.org/wikipedia/commons/d/db/Cerebral_o
 # Orden = orden de lectura del cartel (las flechas ← → recorren en este orden).
 EXPEDIENTES = [
     # ======================================================== columna 1
-    {"id": "pregunta", "codigo": "01 · PREGUNTA", "titulo": "Pregunta de investigación",
+    {"id": "pregunta", "codigo": "01 · INTRODUCCIÓN", "titulo": "Pregunta de investigación",
      "sub": "Deriva de datos y recuperación sin reentrenamiento",
      "bloques": [
          texto("Deriva", "Cambio en la distribución de los datos de entrada tras el entrenamiento; la exactitud de un "
@@ -121,7 +121,7 @@ EXPEDIENTES = [
                "la respuesta es «no» para estas condiciones."),
      ]},
 
-    {"id": "conceptos", "codigo": "02 · CONCEPTOS", "titulo": "Actividad, plasticidad, adaptación y aprendizaje",
+    {"id": "conceptos", "codigo": "02 · MARCO TEÓRICO", "titulo": "Actividad, plasticidad, adaptación y aprendizaje",
      "sub": "Definiciones operativas",
      "bloques": [
          anim("raster", "Ráster de espigas", ""),
@@ -206,7 +206,7 @@ EXPEDIENTES = [
          video("mGV5cyWke2I", "MaxOne Organoid Placement Tool", "MaxWell Biosystems", "0:30"),
      ]},
 
-    {"id": "metodo", "codigo": "03 · MÉTODO", "titulo": "Método del bucle",
+    {"id": "metodo", "codigo": "03 · METODOLOGÍA", "titulo": "Metodología",
      "sub": "Cuatro componentes",
      "bloques": [
          fotos("Antecedente: DishBrain", [I_KAGAN_F1]),
@@ -221,7 +221,7 @@ EXPEDIENTES = [
          anim("bucle", "Bucle cerrado", "", ilustracion=False),
      ]},
 
-    {"id": "tejido", "codigo": "03 · PIEZA 1", "titulo": "Tejido vivo",
+    {"id": "tejido", "codigo": "03 · COMPONENTE 1", "titulo": "Tejido vivo",
      "sub": "Mantenimiento del cultivo",
      "bloques": [
          texto("Condiciones", "37 °C, CO₂ y pH estables, aporte de oxígeno y nutrientes y retiro de desechos mediante "
@@ -232,7 +232,7 @@ EXPEDIENTES = [
                "pausar; no ve el brazo ni el desempeño."),
      ]},
 
-    {"id": "hdmea", "codigo": "03 · PIEZA 2", "titulo": "Interfaz HD-MEA",
+    {"id": "hdmea", "codigo": "03 · COMPONENTE 2", "titulo": "Interfaz HD-MEA",
      "sub": "Matriz de microelectrodos CMOS de alta densidad",
      "bloques": [
          anim("mea", "Mapa de actividad", "", ilustracion=True),
@@ -248,7 +248,7 @@ EXPEDIENTES = [
          video("GR7XzMkBuQM", "What Is Microelectrode Array (MEA) Technology?", "Axion BioSystems", "3:41"),
      ]},
 
-    {"id": "codificacion", "codigo": "03 · PIEZA 3", "titulo": "Codificación por tasa",
+    {"id": "codificacion", "codigo": "03 · COMPONENTE 3", "titulo": "Codificación por tasa",
      "sub": "4–40 Hz · 75 mV (Kagan et al., 2022)",
      "bloques": [
          anim("tasa", "Valor → frecuencia de pulsos", "", ilustracion=True),
@@ -460,7 +460,7 @@ EXPEDIENTES = [
                "primero y, con reservas, al segundo."),
      ]},
 
-    {"id": "futuro", "codigo": "07 · SIGUIENTE PASO", "titulo": "Líneas futuras",
+    {"id": "futuro", "codigo": "07 · TRABAJO FUTURO", "titulo": "Trabajo futuro",
      "sub": "Energía y latencia · réplica con potencia · tarea no sintética",
      "bloques": [
          video("3KeC8gxopio", "This computer runs on living human brain cells", "Reuters", "2:34"),

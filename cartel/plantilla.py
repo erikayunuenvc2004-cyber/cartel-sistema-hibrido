@@ -270,26 +270,25 @@ def cartel_html():
     clave = '<div class="clave"><b>CLAVE DE COLOR</b>' + "".join(
         f'<span style="--c:{COL[c]}">{t}</span>' for c, t in T_.CLAVE_COLOR) + "</div>"
 
-    # 01 Resumen y pregunta
+    # 01 Introducción
     resumen = (f"<p>{T_.RESUMEN}</p>"
-               f'<div class="pregunta" data-exp="pregunta"><b class="et">Pregunta falsable</b>{T_.PREGUNTA_CAJA}</div>'
+               f'<div class="pregunta" data-exp="pregunta"><b class="et">Pregunta de investigación</b>{T_.PREGUNTA_CAJA}</div>'
                f"<p>{T_.CASO}</p>"
                f'<p class="noafirma">{T_.NO_SE_AFIRMA}</p>')
 
-    # 02 Qué se sabe y qué no
+    # 02 Marco teórico
     fotos = "".join(f'<figure{_x(EXP_FOTOS.get(l))}><div class="img" style="background-image:url({src})" role="img" aria-label="{alt}"></div><b>{l}</b>'
                     f'<figcaption>{alt}</figcaption></figure>' for l, src, alt in T_.FOTOS)
     marco = ('<div class="conceptos" data-exp="conceptos">' + "".join(f"<div><b>{a}</b>{d}</div>" for a, d in T_.CONCEPTOS) + "</div>"
              f'<p class="destacado" data-exp="conceptos">{T_.CADENA}</p>'
              f'<div class="fotos">{fotos}</div><p class="pie">{T_.FOTOS_PIE}</p>')
 
-    # 03 Método del bucle
+    # 03 Metodología
     metodo = ('<div class="pilares">' + "".join(
         f'<div class="pilar" style="--c:{COL[c]}"{_x(EXP_PILARES[i])}><div class="ic">{icono(ic, COL[c])}</div><h3>{t}</h3><div>{d}</div></div>'
         for i, (c, ic, t, d) in enumerate(T_.PILARES)) + "</div>"
         + '<div data-exp="bucle">' + diagrama_bucle() + "</div>"
-        + '<p class="pie"><b>Figura 2.</b> El bucle en seis pasos: estímulo predecible si acierta, aleatorio si falla '
-          '(Kagan et al., 2022). La lectura no se reentrena; las supervisiones humanas actúan fuera del bucle.</p>')
+        + '<p class="pie"><b>Figura 2.</b> Bucle cerrado en seis pasos. La retroalimentación es predecible ante un acierto y aleatoria ante un error (Kagan et al., 2022).</p>')
 
     # 04 Diseño experimental
     diseno = ("<dl class='hipo' data-exp='hipotesis'>" + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in T_.HIPOTESIS) + "</dl>"
@@ -302,7 +301,7 @@ def cartel_html():
               '<div class="sup" data-exp="supervision">' + "".join(f"<div><b>{a}</b>{d}</div>" for a, d in T_.SUPERVISION) + "</div>"
               f'<p class="pie">{T_.SUPERVISION_NOTA}</p>')
 
-    # 05 Componentes y modelo
+    # 05 Arquitectura del sistema
     pest = "".join(f'<button data-modelo="{k}" class="{"activo" if k == "propuesta" else ""}">{v}</button>' for k, v in T_.MODELOS)
     comp = ("<dl class='espec'>" + "".join(f"<dt>{a}</dt><dd{_x(EXP_ESPEC.get(a))}>{b}</dd>" for a, b in T_.ESPEC) + "</dl>"
             f'<div class="pestanas">{pest}<label class="ctl">Explosión <input id="explosion" type="range" min="0" max="100" value="100"></label></div>'
@@ -314,21 +313,21 @@ def cartel_html():
             '<div class="leyenda" data-exp="modelo3d">' + "".join(f'<span style="--c:{COL[c]}">{t}</span>' for c, t in T_.MODELO_CAPAS) + "</div>"
             f'<p class="pie">{T_.MODELO_PIE}</p>')
 
-    # 06 Evidencia publicada vs. diseño
+    # 06 Estado del arte
     cab = "".join(f'<th>{_mini(k, "Esquema 3D de " + n)}<span class="nom">{n}<small>{c}</small></span></th>' for k, n, c in T_.TABLA_COLS)
     filas = "".join(f"<tr><th{_x(EXP_FILAS.get(a))}>{a}</th><td>{marcas(b)}</td><td>{marcas(c)}</td><td class='prop'>{marcas(d)}</td></tr>"
                     for a, b, c, d in T_.TABLA)
     tabla = ('<table class="cmp"><colgroup><col style="width:19%"><col style="width:26%"><col style="width:26%"><col style="width:29%"></colgroup>'
-             '<thead><tr class="banda"><th></th><th colspan="2">EVIDENCIA PUBLICADA</th><th class="hy">SIN DATOS: DISEÑO</th></tr>'
+             '<thead><tr class="banda"><th></th><th colspan="2">EVIDENCIA PUBLICADA</th><th class="hy">DISEÑO SIN RESULTADOS</th></tr>'
              f'<tr><th></th>{cab}</tr></thead><tbody>{filas}</tbody></table>'
              f'<div class="infra">{_mini("neuroplatform", "Esquema 3D de Neuroplatform")}<p data-exp="neuroplatform">{T_.INFRA}</p></div>'
-             '<p class="pie"><b>Figura 4.</b> Las dos primeras columnas son trabajos publicados; la tercera son decisiones '
-             'de este cartel, sin resultados. La comparación no implica paridad.</p>')
+             '<p class="pie"><b>Figura 4.</b> Las dos primeras columnas corresponden a trabajos publicados y la tercera, a decisiones '
+             'de diseño sin resultados. La comparación no implica equivalencia.</p>')
 
-    # 07 Límites y conclusión
+    # 07 Conclusiones
     cierre = (f'<ul class="limites" data-exp="limites">{"".join(f"<li>{x}</li>" for x in T_.LIMITES)}</ul>'
               f'<p class="final" data-exp="futuro">{T_.CONCLUSION}</p>'
-              '<div class="futuras" data-exp="futuro">Siguiente paso, en este orden<div>' + "".join(f"<span>{x}</span>" for x in T_.LINEAS_FUTURAS) + "</div></div>"
+              '<div class="futuras" data-exp="futuro">Trabajo futuro<div>' + "".join(f"<span>{x}</span>" for x in T_.LINEAS_FUTURAS) + "</div></div>"
               '<div class="biblio"><div class="qr"><img src="assets/qr-cartel.svg" alt="Código QR al cartel interactivo"></div>'
               f'<div class="leer"><b>▸ CARTEL INTERACTIVO</b>Expedientes por sección, modelos 3D, protocolo completo y '
               f'{len(T_.REFERENCIAS)} referencias en formato Harvard con DOI.'
@@ -367,17 +366,17 @@ def cartel_html():
 </header>
 <main>
   <div class="col">
-    {seccion(1, "Resumen y pregunta", resumen, exp="pregunta")}
-    {seccion(2, "Qué se sabe y qué no", marco, "crece", exp="conceptos")}
-    {seccion(3, "Método del bucle", metodo, "crece", exp="metodo")}
+    {seccion(1, "Introducción", resumen, exp="pregunta")}
+    {seccion(2, "Marco teórico", marco, "crece", exp="conceptos")}
+    {seccion(3, "Metodología", metodo, "crece", exp="metodo")}
   </div>
   <div class="col">
     {seccion(4, "Diseño experimental", diseno, exp="hipotesis")}
-    {seccion(5, "Componentes y modelo", comp, "crece", exp="modelo3d")}
+    {seccion(5, "Arquitectura del sistema", comp, "crece", exp="modelo3d")}
   </div>
   <div class="col">
-    {seccion(6, "Evidencia publicada vs. diseño", tabla, "crece", exp="dishbrain")}
-    {seccion(7, "Límites y conclusión", cierre, exp="limites")}
+    {seccion(6, "Estado del arte", tabla, "crece", exp="dishbrain")}
+    {seccion(7, "Conclusiones", cierre, exp="limites")}
   </div>
 </main>
 <div class="nav"><span>{T_.AUTORES.upper()} // MITI-UTM // 2026</span><span>{T_.URL_SITIO.replace("https://", "")}</span></div>

@@ -12,73 +12,80 @@ Reglas de rigor:
 URL_SITIO = "https://erikayunuenvc2004-cyber.github.io/cartel-sistema-hibrido/"
 URL_REFERENCIAS = URL_SITIO + "referencias.html"
 
-TITULO = "¿Se re-adapta a la deriva una red neuronal viva?"
-SUBTITULO = "Diseño de un experimento de viabilidad con lectura congelada"
+TITULO = "¿Se readapta una red neuronal viva a la deriva de datos?"
+SUBTITULO = "Diseño experimental de viabilidad con lectura congelada"
 AUTORES = "Erika Yunuen Calderón Vázquez"
 ADSCRIPCION = ("Maestría en Innovación en Tecnologías de la Información (MITI), Universidad Tecnológica de Morelia, "
                "Morelia, Michoacán, México")
 MATERIA = "Transformación digital · Docente: Dr. José Luis Cendejas Valdez"
 
 # Banda de calificación: va bajo el título, en negativo, imposible de pasar por alto.
-BANDA = ("ESTUDIO DE VIABILIDAD EXPERIMENTAL · NO PRESENTA RESULTADOS NI DEMUESTRA ADAPTACIÓN, "
-         "EFICIENCIA O VENTAJA FRENTE AL SILICIO")
+BANDA = ("PROPUESTA DE DISEÑO EXPERIMENTAL · SIN RESULTADOS · NO SE DEMUESTRA ADAPTACIÓN, "
+         "EFICIENCIA NI VENTAJA FRENTE AL SILICIO")
 
 # Clave de color reducida a tres canales: electrónica, tejido vivo y decisión humana.
 CLAVE_COLOR = [("blue", "Electrónica: estímulo y registro"), ("violet", "Tejido vivo"),
                ("orange", "Decisión humana")]
 
 RESUMEN = (
-    "Un clasificador fijo pierde exactitud cuando la distribución de los datos cambia (deriva). "
-    "Este cartel presenta <b>el diseño de un experimento</b> para saber si una red neuronal viva puede recuperarse de "
-    "esa deriva sin reentrenar su lectura. <b>No presenta resultados:</b> aquí ningún organoide ha clasificado nada."
+    "Los clasificadores pierden exactitud cuando la distribución de los datos se modifica después del entrenamiento, "
+    "fenómeno conocido como deriva de datos, cuya corrección habitual es el reentrenamiento. Este trabajo propone un "
+    "<b>diseño experimental</b> para evaluar si un organoide cerebral humano, acoplado en circuito cerrado a una matriz "
+    "de microelectrodos, recupera su exactitud sin que se modifique el clasificador que interpreta su actividad. Al "
+    "tratarse de una propuesta metodológica, <b>no se reportan resultados</b>."
 )
 
-PREGUNTA_CAJA = ("¿Recupera el organoide en circuito cerrado una exactitud predefinida tras una deriva concreta, "
-                 "<b>sin reentrenar su lectura</b>, antes que sus controles y no peor que una red artificial "
-                 "reentrenada en línea?")
-NO_SE_AFIRMA = ("<b>No se afirma:</b> que sea más rápido, más eficiente o una alternativa al silicio; que exista "
-                "aprendizaje; que el resultado se extienda a datos reales.")
-CASO = ("<b>Contexto:</b> las redes vivas sobre MEA son un modelo de laboratorio establecido (Cerina, Piastra y Frega, "
-        "2023). Evidencia previa: adaptación en circuito cerrado (Kagan et al., 2022) y reservorio con organoides, "
-        "donde bloquear la plasticidad frenó la mejora (Cai et al., 2023). Ninguno reportó latencia ni energía.")
+PREGUNTA_CAJA = ("¿Puede un organoide cerebral operado en circuito cerrado recuperar una exactitud predefinida tras una "
+                 "deriva controlada, <b>sin reentrenamiento de la lectura</b>, en menos tiempo que sus controles y con un "
+                 "desempeño no inferior al de una red artificial reentrenada en línea?")
+NO_SE_AFIRMA = ("<b>Alcance.</b> El trabajo no sostiene que el sustrato biológico supere al silicio en velocidad o "
+                "eficiencia, no evalúa aprendizaje y no pretende generalizar sus conclusiones a datos reales.")
+CASO = ("<b>Antecedentes.</b> Las redes neuronales cultivadas sobre matrices de microelectrodos (MEA) constituyen un "
+        "modelo experimental consolidado (Cerina, Piastra y Frega, 2023). Kagan et al. (2022) documentaron una mejora "
+        "del desempeño de cultivos neuronales en circuito cerrado, y Cai et al. (2023) observaron que el bloqueo de la "
+        "plasticidad atenúa la mejora de organoides empleados como reservorio. Ninguno de estos estudios reporta "
+        "latencia ni consumo energético.")
 
 CONCEPTOS = [
-    ("Actividad", "disparos registrados"),
-    ("Plasticidad", "cambio en conexiones o respuestas"),
-    ("Adaptación", "mejora tras un cambio"),
-    ("Aprendizaje", "mejora que persiste sin retroalimentación"),
+    ("Actividad", "potenciales de acción registrados"),
+    ("Plasticidad", "modificación de conexiones o respuestas"),
+    ("Adaptación", "recuperación del desempeño tras un cambio"),
+    ("Aprendizaje", "mejora persistente sin retroalimentación"),
 ]
-CADENA = ("<b>Cadena causal supuesta:</b> actividad → plasticidad → adaptación (recuperación de la exactitud). "
-          "La actividad tiene evidencia sólida; la plasticidad, parcial; la adaptación es lo que se pone a prueba.")
+CADENA = ("<b>Cadena causal supuesta.</b> Se plantea que la actividad induce plasticidad y que esta, a su vez, permite "
+          "la adaptación. La actividad cuenta con evidencia sólida y la plasticidad con evidencia parcial; la adaptación "
+          "constituye la hipótesis que el experimento somete a prueba.")
 
 FOTOS = [
     ("A", "assets/img/kagan2022_fig2G_sem_hud.png", "Neuronas sobre electrodos"),
     ("B", "assets/img/jordan2024_fig1C_organoide_sem_hud.png", "Organoide (≈ 500 µm)"),
     ("C", "assets/img/jordan2024_fig1D_organoide_mea_hud.png", "Organoide sobre MEA"),
 ]
-FOTOS_PIE = ("<b>Figura 1.</b> El sustrato que se mide. (A) Kagan et al. (2022); (B, C) Jordan et al. (2024). "
-             "CC BY 4.0, imágenes tramadas.")
+FOTOS_PIE = ("<b>Figura 1.</b> Sustrato biológico del estudio. (A) Kagan et al. (2022); (B, C) Jordan et al. (2024). "
+             "Licencia CC BY 4.0; imágenes tramadas.")
 
 # ---------------------------------------------------------------- método
 PILARES = [
-    ("violet", "matraz", "Tejido vivo", "Organoides de prosencéfalo de hiPSC con perfusión y control ambiental."),
-    ("blue", "chip", "Interfaz HD-MEA", "Chip CMOS tipo MaxOne: los mismos electrodos estimulan y registran."),
-    ("blue", "espiga", "Codificación", "Valores → pulsos por tasa; tasas por electrodo → clase."),
-    ("orange", "bucle", "Circuito cerrado", "Lectura congelada; retroalimentación según acierto."),
+    ("violet", "matraz", "Tejido vivo", "Organoides de prosencéfalo derivados de hiPSC, mantenidos con perfusión y control ambiental."),
+    ("blue", "chip", "Interfaz HD-MEA", "Chip CMOS tipo MaxOne, cuyos electrodos estimulan y registran."),
+    ("blue", "espiga", "Codificación", "Cada valor se traduce en una frecuencia de pulsos, y las tasas de salida, en una clase."),
+    ("orange", "bucle", "Circuito cerrado", "La lectura permanece congelada y la retroalimentación depende del acierto."),
 ]
 
 # ---------------------------------------------------------------- diseño experimental
 HIPOTESIS = [
     ("H1 · exploratoria", "El circuito cerrado <b>(A)</b> alcanza el umbral de recuperación en <b>menos ventanas</b> "
                           "que el mismo cultivo sin retroalimentación <b>(B)</b>."),
-    ("H2 · no inferioridad", "El tiempo de <b>A</b> no supera al de la red reentrenada en línea <b>(E)</b> con una "
-                             "razón de riesgo mayor a <b>1,5</b> (límite superior del IC 95 %)."),
+    ("H2 · no inferioridad", "<b>A</b> no es inferior a la red reentrenada en línea <b>(E)</b>: el límite superior del "
+                             "IC 95 % de la razón de riesgo no excede <b>1,5</b>."),
 ]
-HIPOTESIS_NOTA = ("<b>E es el comparador principal.</b> D (red congelada) empeora por construcción y no demuestra nada "
-                  "por sí sola. Si H1 se cumple y H2 no, hay adaptación <b>sin relevancia práctica</b>.")
-RECUPERACION = ("<b>«Recuperación»:</b> la exactitud balanceada, en ventana deslizante de 20 ventanas, alcanza ≥ 90 % de "
-                "la mediana previa a la deriva <b>del mismo organoide</b> y se mantiene 10 ventanas. Si después vuelve a "
-                "caer, se registra como recuperación transitoria y no cuenta como evento.")
+HIPOTESIS_NOTA = ("<b>E es el comparador principal.</b> El brazo D (red congelada) se degrada por construcción y solo "
+                  "cuantifica la magnitud de la deriva. Si se confirma H1 pero no H2, se concluirá que existe adaptación "
+                  "<b>sin relevancia práctica</b>.")
+RECUPERACION = ("<b>Criterio de recuperación.</b> Un organoide se considera recuperado cuando su exactitud balanceada, en "
+                "una ventana deslizante de 20 ventanas, alcanza al menos el 90 % de su mediana previa a la deriva y se "
+                "mantiene durante 10 ventanas. Una caída posterior se registra como recuperación transitoria y no se "
+                "contabiliza como evento.")
 
 BRAZOS = [
     ("A", "Circuito cerrado con retroalimentación."),
@@ -89,30 +96,30 @@ BRAZOS = [
 ]
 
 ANALISIS = [
-    ("Desenlace", "ventanas hasta la recuperación, con censura a la derecha; las corridas censuradas se conservan."),
-    ("Modelo", "Cox con fragilidad por lote y organoide; Kaplan–Meier por brazo; α = 0,05 con Holm."),
-    ("Muestra", "12 organoides (3 lotes × 4), 5 sesiones; con 30 % de atrición, ≈ 16 eventos por comparación."),
+    ("Desenlace", "ventanas hasta la recuperación, con censura por la derecha; las corridas censuradas se conservan."),
+    ("Modelo", "riesgos proporcionales de Cox con fragilidad por lote y organoide; Kaplan–Meier por brazo; α = 0,05 con Holm."),
+    ("Muestra", "12 organoides (3 lotes × 4) y 5 sesiones; con 30 % de atrición se esperan ≈ 16 eventos por comparación."),
     ("Prerregistro", "hipótesis, criterios, margen y código se depositan antes del primer organoide."),
 ]
-POTENCIA = ("<b>Límite de potencia, declarado antes de medir.</b> Con ≈ 16 eventos, el efecto mínimo detectable es una "
-            "razón de riesgo ≈ 4: implausible en biología. Por tanto <b>un resultado positivo no confirma la hipótesis</b> "
-            "—solo justifica una réplica con potencia adecuada— y <b>uno nulo no la refuta</b>. La conclusión válida se "
-            "limita a la viabilidad del protocolo.")
+POTENCIA = ("<b>Limitación de potencia declarada a priori.</b> Con ≈ 16 eventos, el efecto mínimo detectable corresponde "
+            "a una razón de riesgo cercana a 4, poco plausible en sistemas biológicos. En consecuencia, <b>un resultado "
+            "positivo no confirmaría la hipótesis</b>, sino que justificaría una réplica con potencia adecuada, y <b>un "
+            "resultado nulo no la refutaría</b>. La conclusión válida se limita a la viabilidad del protocolo.")
 
 SUPERVISION = [
-    ("Seguridad · no ciega", "cuida el cultivo y puede pausar. No ve el brazo ni el desempeño."),
-    ("Científica · ciega", "aplica los criterios sobre datos anonimizados, antes del desenlace. No toca el cultivo."),
+    ("Seguridad · no ciega", "mantiene el cultivo y puede interrumpir una sesión, sin conocer el brazo ni el desempeño."),
+    ("Científica · ciega", "aplica los criterios sobre datos anonimizados antes del desenlace y no interviene en el cultivo."),
 ]
-SUPERVISION_NOTA = ("Bitácora de solo añadir y análisis de sensibilidad con las corridas excluidas: si la conclusión "
-                    "cambia, se reporta como no concluyente.")
+SUPERVISION_NOTA = ("Las decisiones se registran en una bitácora de solo adición. El análisis de sensibilidad incluye las "
+                    "corridas excluidas; si la conclusión cambia, el resultado se reporta como no concluyente.")
 
 # ---------------------------------------------------------------- componentes (resumen; detalle en el QR)
 ESPEC = [
-    ("Biológico", "organoides de prosencéfalo de hiPSC, semanas 10–14 (Jordan et al., 2024)."),
-    ("Codificación", "tasa 4–40 Hz, amplitud 75 mV (Kagan et al., 2022)."),
-    ("Espigas", "umbral T = 6 × mediana(σ) (Jordan et al., 2024). <b>Sin separación de espigas:</b> tasas por electrodo."),
-    ("Lectura", "regresión logística entrenada antes de la deriva; pesos publicados con hash y congelados."),
-    ("Datos", "series sintéticas de 8 canales y 2 clases; ventanas de 1 s."),
+    ("Biológico", "organoides de prosencéfalo derivados de hiPSC, semanas 10–14 (Jordan et al., 2024)."),
+    ("Codificación", "por tasa, de 4 a 40 Hz, con amplitud de 75 mV (Kagan et al., 2022)."),
+    ("Espigas", "umbral T = 6 × mediana(σ) (Jordan et al., 2024); tasas por electrodo, <b>sin separación de espigas</b>."),
+    ("Lectura", "regresión logística entrenada antes de la deriva, con pesos congelados y publicados con hash."),
+    ("Datos", "series sintéticas de 8 canales y 2 clases, en ventanas de 1 s."),
 ]
 
 MODELOS = [
@@ -126,39 +133,39 @@ MODELO_CAPAS = [
     ("blue", "2 HD-MEA (estímulo y registro)"),
     ("violet", "3 Organoide vivo"),
     ("blue", "4 Biocámara: perfusión, T, CO₂, pH"),
-    ("orange", "5 Software y decisión humana"),
+    ("orange", "5 Software y supervisión humana"),
 ]
-MODELO_PIE = ("<b>Figura 3.</b> Modelo <b>conceptual</b>, no a escala y sin evidencia experimental.")
+MODELO_PIE = ("<b>Figura 3.</b> Modelo <b>conceptual</b> de la arquitectura propuesta, sin escala ni validación experimental.")
 
 # ---------------------------------------------------------------- evidencia vs. diseño
 TABLA_COLS = [("dishbrain", "DishBrain", "Kagan et al., 2022"), ("brainoware", "Brainoware", "Cai et al., 2023"),
-              ("propuesta", "Este cartel", "decisiones de diseño")]
+              ("propuesta", "Propuesta", "diseño sin ejecutar")]
 TABLA = [
-    ("Resultados", "Publicados", "Publicados", "[NR:Ninguno: no se ha ejecutado]"),
+    ("Resultados", "Publicados", "Publicados", "[NR:Ninguno; no se ha ejecutado]"),
     ("Material", "Cultivo 2D de neuronas", "Organoide 3D humano", "Organoides de hiPSC"),
     ("Interfaz", "HD-MEA MaxOne", "HD-MEA", "HD-MEA CMOS tipo MaxOne"),
     ("Paradigma", "Circuito cerrado", "Reservorio", "Circuito cerrado, lectura congelada"),
     ("Tarea", "Pong simulado", "Reconocimiento de voz", "Series sintéticas con deriva"),
-    ("Plasticidad", "Aumentó durante el juego", "Bloquearla frenó la mejora", "Se mediría: pulso de prueba"),
-    ("Adaptación", "Mejor con bucle cerrado", "Mejora al entrenar", "Por medir: ventanas hasta recuperar"),
+    ("Plasticidad", "Aumentó durante el juego", "Su bloqueo atenuó la mejora", "Por medir: pulso de prueba"),
+    ("Adaptación", "Mejor con bucle cerrado", "Mejora al entrenar", "Por medir: ventanas hasta la recuperación"),
     ("Latencia", "[NR:No reportada]", "[NR:No reportada]", "[NR:Fuera del estudio]"),
     ("Energía", "[NR:No reportada]", "[NR:No reportada]", "[NR:Fuera del estudio]"),
     ("Rol humano", "Diseña el entorno", "Entrena la lectura", "Dos supervisiones separadas"),
 ]
-INFRA = ("<b>Infraestructura, no evidencia de cómputo:</b> Neuroplatform mantiene 16 organoides en 4 MEA, con vida útil "
-         "de hasta unos 100 días (Jordan et al., 2024).")
+INFRA = ("<b>Infraestructura, no evidencia de cómputo.</b> La Neuroplatform mantiene 16 organoides en 4 MEA con una "
+         "viabilidad de hasta ≈ 100 días (Jordan et al., 2024).")
 
 # ---------------------------------------------------------------- límites y conclusión
 LIMITES = [
-    "<b>Energía y latencia quedan fuera del estudio.</b> Por eso no se afirma ventaja frente al silicio.",
-    "<b>Sin potencia confirmatoria:</b> un resultado positivo sería preliminar y exigiría réplica.",
-    "<b>Tarea sintética y binaria:</b> no se extrapola a datos reales ni a más clases.",
-    "<b>La plasticidad se mediría de forma indirecta;</b> el mecanismo no queda demostrado.",
+    "<b>Energía y latencia</b> quedan fuera del estudio; por consiguiente, no se afirma ventaja frente al silicio.",
+    "<b>Potencia estadística.</b> El diseño no es confirmatorio; un resultado positivo sería preliminar y requeriría réplica.",
+    "<b>Tarea.</b> Es sintética y binaria, por lo que sus resultados no se extrapolan a datos reales ni a más clases.",
+    "<b>Mecanismo.</b> La plasticidad se mide de forma indirecta, de modo que el mecanismo no queda demostrado.",
 ]
-CONCLUSION = ("Este cartel <b>propone una prueba; no demuestra un principio</b>. Con la evidencia disponible no se puede "
-              "afirmar que una red neuronal viva se re-adapte a la deriva sin reentrenar su lectura. Lo que sí se puede "
-              "hacer es diseñar el experimento que lo decida.")
-LINEAS_FUTURAS = ["Medir energía y latencia", "Réplica externa con mayor potencia", "Tarea no sintética"]
+CONCLUSION = ("El trabajo <b>propone una prueba y no demuestra un principio</b>. La evidencia disponible no permite "
+              "afirmar que una red neuronal viva se readapte a la deriva sin reentrenar su lectura; su contribución es "
+              "el diseño experimental que permitiría decidirlo.")
+LINEAS_FUTURAS = ["Medición de energía y latencia", "Réplica externa con mayor potencia", "Validación con datos reales"]
 
 # ---------------------------------------------------------------- protocolo completo (solo en la página del QR)
 PROTOCOLO = [

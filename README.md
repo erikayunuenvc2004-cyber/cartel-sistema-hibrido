@@ -30,9 +30,9 @@ dibujo en movimiento de los modelos usa un archivo pequeño en JavaScript (`asse
 que Python incrusta en la página.
 
 ## Estructura
-01 Resumen · 02 Problema y pregunta · 03 Objetivo e hipótesis · 04 Trabajador del conocimiento ·
-05 Metodología · 06 Modelo 3D central · 07 Evidencia vs. propuesta · 08 Diseño experimental ·
-09 Conclusiones · Bibliografía (QR al cartel interactivo; 16 fuentes en formato Harvard).
+01 Introducción · 02 Marco teórico · 03 Metodología · 04 Diseño experimental ·
+05 Arquitectura del sistema · 06 Estado del arte · 07 Conclusiones · Bibliografía (QR al cartel
+interactivo; 16 fuentes en formato Harvard).
 
 ## Estilo visual
 FUI/HUD (interfaz técnica de ciencia ficción) en versión clara: fondo blanco, una sola tipografía
