@@ -303,6 +303,13 @@ table.cmp td.prop { background: var(--palido); }
 """.replace("FUENTE", FUENTE)
 
 
+def _v(ruta):
+    """ruta?v=<huella del archivo>: al cambiar el archivo cambia la dirección y ningún navegador usa la copia vieja."""
+    import hashlib, pathlib
+    f = pathlib.Path(__file__).resolve().parent.parent / ruta
+    return f"{ruta}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:8]}" if f.exists() else ruta
+
+
 def cartel_html():
     C = T
     col1, col2 = _cuerpo()
@@ -319,8 +326,8 @@ def cartel_html():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{C.TITULO}: {C.SUBTITULO.lower()}</title>
 <style>{CSS}</style>
-<link rel="stylesheet" href="assets/expedientes.css">
-<link rel="stylesheet" href="assets/editor.css">
+<link rel="stylesheet" href="{_v("assets/expedientes.css")}">
+<link rel="stylesheet" href="{_v("assets/editor.css")}">
 </head>
 <body>
 <div class="barra">
@@ -346,11 +353,11 @@ def cartel_html():
 <div class="nav"><span>{C.AUTORES.upper()} // MITI-UTM // 2026</span><span>{C.URL_SITIO.replace("https://", "")}</span></div>
 </div>
 </div>
-<script src="assets/modelos3d.js"></script>
-<script src="assets/ediciones.js"></script>
-<script src="assets/editor.js"></script>
+<script src="{_v("assets/modelos3d.js")}"></script>
+<script src="{_v("assets/ediciones.js")}"></script>
+<script src="{_v("assets/editor.js")}"></script>
 <script id="exp-datos" type="application/json">{exp_json}</script>
-<script src="assets/expedientes.js"></script>
+<script src="{_v("assets/expedientes.js")}"></script>
 {script}
 </body>
 </html>

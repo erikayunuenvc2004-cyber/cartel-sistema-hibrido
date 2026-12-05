@@ -59,10 +59,16 @@ def generar_pdf():
 
 def publicar():
     log = []
+    # index.html enlaza ediciones.js con su huella (?v=…): se regenera para que nadie vea la versión anterior
+    c, o = correr([sys.executable, "-c", "import pathlib; from cartel import plantilla; "
+                   "pathlib.Path('index.html').write_text(plantilla.cartel_html(), encoding='utf-8', newline=chr(10))"])
+    log.append(o)
+    if c:
+        return False, "no se pudo regenerar index.html", log
     c, o = generar_pdf(); log.append(o)
     if c:
         return False, "no se pudo generar el PDF", log
-    for cmd in (["git", "add", "assets/ediciones.js", "cartel-90x120.pdf"],):
+    for cmd in (["git", "add", "assets/ediciones.js", "index.html", "cartel-90x120.pdf"],):
         c, o = correr(cmd); log.append(o)
     c, o = correr(["git", "diff", "--cached", "--quiet"])
     if c == 0:
