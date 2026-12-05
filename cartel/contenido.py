@@ -12,8 +12,8 @@ Reglas de rigor:
 URL_SITIO = "https://erikayunuenvc2004-cyber.github.io/cartel-sistema-hibrido/"
 URL_REFERENCIAS = URL_SITIO + "referencias.html"
 
-TITULO = "Hacia un sistema híbrido biológico-electrónico:"
-SUBTITULO = "planteamiento de una solución para el procesamiento adaptativo de datos"
+TITULO = "¿Se re-adapta a la deriva una red neuronal viva?"
+SUBTITULO = "Diseño de un experimento de viabilidad con lectura congelada"
 AUTORES = "Erika Yunuen Calderón Vázquez"
 ADSCRIPCION = ("Maestría en Innovación en Tecnologías de la Información (MITI), Universidad Tecnológica de Morelia, "
                "Morelia, Michoacán, México")

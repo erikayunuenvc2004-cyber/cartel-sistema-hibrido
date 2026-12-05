@@ -1,6 +1,10 @@
-# Hacia un sistema híbrido biológico-electrónico
+# ¿Se re-adapta a la deriva una red neuronal viva?
+
+**Diseño de un experimento de viabilidad con lectura congelada.**
 
 Cartel científico (90 × 120 cm) con modelos 3D en movimiento, generado con **Python**.
+Estudio de viabilidad: no presenta resultados ni demuestra adaptación, eficiencia o
+ventaja frente al silicio.
 
 - **Cartel interactivo (para presentar):** https://erikayunuenvc2004-cyber.github.io/cartel-sistema-hibrido/
 - **Referencias (destino del QR):** https://erikayunuenvc2004-cyber.github.io/cartel-sistema-hibrido/referencias.html
