@@ -436,6 +436,7 @@
       new ResizeObserver(() => this.resize()).observe(canvas);
       requestAnimationFrame(n => this.loop(n));
     }
+    destruir() { this.muerto = true; }   // detiene el bucle al cerrar una ficha
     set(name) {
       this.name = name; this.model = MODELS[name];
       this.cam = { yaw: this.o.yaw ?? -0.62, pitch: this.o.pitch ?? -0.42, zoom: this.o.zoom ?? 1 };
@@ -475,6 +476,7 @@
     }
     loop(now) {
       const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now; this.t += dt; this.idle += dt;
+      if (this.muerto) return;
       if (!this.auto && this.idle > 5) this.auto = true;
       if (this.auto) this.cam.yaw += dt * 0.32;
       this.explode = this.manualExplode ?? (this.explodeAnim ? 0.7 + 0.3 * Math.cos(this.t * 0.45) : 1);
