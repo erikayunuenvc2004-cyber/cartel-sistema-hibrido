@@ -75,14 +75,14 @@ def diagrama_bucle():
     flecha("M179,152 L123,152", "red")
     flecha("M98,134 L114,124", "ink")
     flecha("M186,93 L204,81", "blue", 2.4)
-    s.append('<text x="206" y="100" class="b-r">retro</text>')
+    s.append('<text x="206" y="100" class="b-r">retroalimentación</text>')
     nodo(2, 65, 62, "Codificación", "en pulsos", "blue")
     nodo(3, 235, 62, "Estimulación", "HD-MEA", "blue")
     nodo(4, 235, 152, "Red neuronal", "viva", "violet")
     nodo(5, 65, 152, "Registro y", "decodificación", "red")
     s.append(f'<polygon points="150,80 208,107 150,134 92,107" fill="{NODO}" stroke="{C["ink"]}" stroke-width="1.8"/>'
              '<text x="150" y="104" text-anchor="middle" class="b-n">6 ¿Acierto?</text>'
-             '<text x="150" y="115" text-anchor="middle" class="b-s">vs. etiqueta</text>')
+             '<text x="150" y="115" text-anchor="middle" class="b-s">frente a etiqueta</text>')
     # entrada y salida
     s.append(f'<rect x="20" y="4" width="90" height="22" fill="{C["ink"]}"/>'
              '<text x="65" y="19" text-anchor="middle" class="b-w">1 Datos con deriva</text>')

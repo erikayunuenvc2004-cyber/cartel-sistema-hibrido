@@ -252,7 +252,7 @@ table.cmp td.prop { background: var(--fondo); }
 EXP_MINI = {"propuesta": "modelo3d", "dishbrain": "dishbrain", "brainoware": "brainoware", "neuroplatform": "neuroplatform"}
 EXP_FOTOS = {"A": "neuronas", "B": "organoide", "C": "organoide-mea"}
 EXP_PILARES = ["tejido", "hdmea", "codificacion", "bucle"]
-EXP_ESPEC = {"Biológico": "organoide", "Codificación": "codificacion", "Espigas": "espigas", "Lectura": "lectura", "Datos": "datos"}
+EXP_ESPEC = {"Material biológico": "organoide", "Codificación": "codificacion", "Espigas": "espigas", "Lectura": "lectura", "Datos": "datos"}
 EXP_FILAS = {"Interfaz": "hdmea", "Paradigma": "bucle", "Latencia": "nr", "Energía": "nr", "Rol humano": "supervision"}
 
 
@@ -329,8 +329,8 @@ def cartel_html():
               f'<p class="final" data-exp="futuro">{T_.CONCLUSION}</p>'
               '<div class="futuras" data-exp="futuro">Trabajo futuro<div>' + "".join(f"<span>{x}</span>" for x in T_.LINEAS_FUTURAS) + "</div></div>"
               '<div class="biblio"><div class="qr"><img src="assets/qr-cartel.svg" alt="Código QR al cartel interactivo"></div>'
-              f'<div class="leer"><b>▸ CARTEL INTERACTIVO</b>Expedientes por sección, modelos 3D, protocolo completo y '
-              f'{len(T_.REFERENCIAS)} referencias en formato Harvard con DOI.'
+              f'<div class="leer"><b>▸ VERSIÓN INTERACTIVA</b>Material complementario, protocolo y '
+              f'{len(T_.REFERENCIAS)} referencias (Harvard, con DOI).'
               f'<small>{T_.URL_SITIO.replace("https://", "")}</small></div></div>')
 
     exp_json = json.dumps(X.EXPEDIENTES, ensure_ascii=False).replace("</", "<\\/")
