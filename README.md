@@ -23,11 +23,16 @@ fijas de los modelos en `cartel/render.py`. El navegador no ejecuta Python, así
 dibujo en movimiento de los modelos usa un archivo pequeño en JavaScript (`assets/modelos3d.js`)
 que Python incrusta en la página.
 
-## Estructura (IMRYD / CLIDi)
-1 Abstract · 2 Introduction and Problem Statement · 3 Objetivo general · 4 Trabajador del conocimiento ·
-5 Metodología · 6 Modelo 3D central · 7 Evidencia publicada · 8 Tabla comparativa ·
-9 Conclusiones y líneas futuras · 10 Referencias.
+## Estructura
+01 Resumen · 02 Problema y pregunta · 03 Objetivo e hipótesis · 04 Trabajador del conocimiento ·
+05 Metodología · 06 Modelo 3D central · 07 Evidencia vs. propuesta · 08 Diseño experimental ·
+09 Conclusiones · Bibliografía (QR, 13 fuentes en formato Harvard).
+
+## Estilo visual
+FUI/HUD (interfaz técnica de ciencia ficción) en versión clara: fondo blanco, una sola tipografía
+monoespaciada (Anonymous Pro, licencia OFL), paneles de línea fina con esquinas de visor, rejilla técnica,
+imágenes tramadas (dithering Floyd–Steinberg, `cartel/imagenes.py`) y una clave de color única.
 
 ## Créditos
-Figuras de Kagan et al. (2022) y Jordan et al. (2024) bajo licencia CC BY 4.0. Modelos 3D y
+Figuras de Kagan et al. (2022) y Jordan et al. (2024) bajo licencia CC BY 4.0, adaptadas (tramado). Modelos 3D y
 diagramas: elaboración propia (el de Brainoware es un esquema).

@@ -2,9 +2,9 @@
 import math
 import random
 
-COL = {"blue": "#3d8bff", "red": "#ff5a67", "green": "#39e58c", "orange": "#ffad33",
-       "violet": "#b77dff", "ink": "#9fdcff", "muted": "#5f87a8"}
-NODO = "#081a2e"   # relleno de los nodos (fondo de pantalla)
+COL = {"blue": "#1a5fd0", "red": "#d1323f", "green": "#16894f", "orange": "#d97706",
+       "violet": "#7b3fbf", "ink": "#0b1f33", "muted": "#5a6a82"}
+NODO = "#ffffff"   # relleno de los nodos
 
 # ------------------------------------------------------------------ íconos (24x24, trazo)
 _ICON = {
@@ -44,82 +44,58 @@ def patron_neuronal(ancho=900, alto=190, semilla=4, n=70):
 
 # ------------------------------------------------------------------ diagrama del bucle cerrado
 def diagrama_bucle():
-    """Figura 2: el procesamiento como un bucle cerrado, con la supervisión del investigador."""
-    W, H = 300, 300
-    cx, cy, R = 150, 132, 100
-    nodos = [  # (texto en líneas, color, estilo)
-        (["Algoritmo de", "codificación"], "blue", ""),
-        (["Estimulación", "HD-MEA"], "blue", ""),
-        (["Respuesta de la", "red neuronal"], "violet", ""),
-        (["Spike", "sorting"], "red", ""),
-        (["Decodifi-", "cación"], "red", ""),
-        (["¿Cumple", "criterios?"], "ink", "rombo"),
-        (["Ajuste", "adaptativo"], "blue", "guion"),
-    ]
-    n = len(nodos)
-    pos = []
-    for i in range(n):
-        a = -math.pi / 2 + 2 * math.pi * i / n
-        pos.append((cx + R * math.cos(a), cy + R * math.sin(a)))
+    """Figura 2: el bucle cerrado en seis pasos, con la supervisión humana."""
+    W, H = 300, 250
+    C = COL
+    defs = "".join(f'<marker id="fl-{k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
+                   f'<path d="M0,0 L10,5 L0,10 z" fill="{v}"/></marker>' for k, v in C.items())
     s = [f'<svg class="bucle" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" '
-         f'aria-label="Diagrama de flujo del bucle cerrado">',
-         '<defs>' + "".join(
-             f'<marker id="fl-{k}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
-             f'<path d="M0,0 L10,5 L0,10 z" fill="{v}"/></marker>' for k, v in COL.items()) + '</defs>']
-    # anillo y flechas en los puntos medios
-    circ = f"M{cx},{cy - R} a{R},{R} 0 1,1 -0.01,0"
-    s.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#1f4a6e" stroke-width="3" stroke-dasharray="2 3"/>')
-    for i in range(n):
-        a = -math.pi / 2 + 2 * math.pi * (i + 0.5) / n
-        x, y = cx + R * math.cos(a), cy + R * math.sin(a)
-        t = a + math.pi / 2
-        col = COL["blue"] if i == 5 else COL["muted"]
-        s.append(f'<path d="M{x - 5 * math.cos(t):.1f},{y - 5 * math.sin(t):.1f} L{x + 5 * math.cos(t):.1f},{y + 5 * math.sin(t):.1f}" '
-                 f'stroke="{col}" stroke-width="2.4" marker-end="url(#fl-{"blue" if i == 5 else "muted"})"/>')
-    # pulsos animados que recorren el bucle
+         f'aria-label="Diagrama del bucle cerrado en seis pasos"><defs>{defs}</defs>']
+
+    def nodo(n, x, y, l1, l2, col, w=112, h=36):
+        s.append(f'<rect x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" fill="{NODO}" stroke="{C[col]}" stroke-width="1.8"/>'
+                 f'<rect x="{x - w / 2}" y="{y - h / 2}" width="15" height="{h}" fill="{C[col]}"/>'
+                 f'<text x="{x - w / 2 + 7.5}" y="{y + 3.4}" text-anchor="middle" class="b-num">{n}</text>'
+                 f'<text x="{x + 7}" y="{y - 2.5}" text-anchor="middle" class="b-n">{l1}</text>'
+                 f'<text x="{x + 7}" y="{y + 9.5}" text-anchor="middle" class="b-n">{l2}</text>')
+
+    def flecha(d, col, ancho=2):
+        s.append(f'<path d="{d}" fill="none" stroke="{C[col]}" stroke-width="{ancho}" marker-end="url(#fl-{col})"/>')
+
+    # trayectoria del pulso animado
+    ruta = "M65,62 L235,62 L235,152 L65,152 L150,107 L235,62"
+    s.append(f'<path d="{ruta}" fill="none" stroke="#c9d4e3" stroke-width="7" stroke-linejoin="round" opacity=".55"/>')
+    flecha("M121,62 L177,62", "blue")
+    flecha("M235,80 L235,132", "violet")
+    flecha("M179,152 L123,152", "red")
+    flecha("M98,134 L114,124", "ink")
+    flecha("M186,93 L204,81", "blue", 2.4)
+    s.append('<text x="206" y="100" class="b-r">retro</text>')
+    nodo(2, 65, 62, "Codificación", "en pulsos", "blue")
+    nodo(3, 235, 62, "Estimulación", "HD-MEA", "blue")
+    nodo(4, 235, 152, "Red neuronal", "viva", "violet")
+    nodo(5, 65, 152, "Registro y", "decodificación", "red")
+    s.append(f'<polygon points="150,80 208,107 150,134 92,107" fill="{NODO}" stroke="{C["ink"]}" stroke-width="1.8"/>'
+             '<text x="150" y="104" text-anchor="middle" class="b-n">6 ¿Acierto?</text>'
+             '<text x="150" y="115" text-anchor="middle" class="b-s">vs. etiqueta</text>')
+    # entrada y salida
+    s.append(f'<rect x="20" y="4" width="90" height="22" fill="{C["ink"]}"/>'
+             '<text x="65" y="19" text-anchor="middle" class="b-w">1 Datos con deriva</text>')
+    flecha("M65,26 L65,42", "ink")
+    flecha("M65,170 L65,188", "ink")
+    s.append(f'<rect x="8" y="190" width="114" height="22" fill="#eef2f8" stroke="{C["ink"]}" stroke-width="1.4"/>'
+             '<text x="65" y="205" text-anchor="middle" class="b-n">Salida y métricas</text>')
+    # supervisión humana
+    s.append(f'<path d="M122,201 L138,201" stroke="{C["orange"]}" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#fl-orange)"/>')
+    s.append(f'<rect x="140" y="182" width="156" height="64" fill="#fff6eb" stroke="{C["orange"]}" stroke-width="1.8"/>'
+             '<text x="218" y="198" text-anchor="middle" class="b-o">Supervisión humana</text>')
+    for (t, x, y) in [("Valida", 165, 205), ("Descarta cultivo", 233, 205), ("Redefine protocolo", 218, 225)]:
+        w = len(t) * 4.7 + 10
+        s.append(f'<rect x="{x - w / 2:.1f}" y="{y}" width="{w:.1f}" height="14" fill="#fff" stroke="{C["orange"]}" stroke-width="1"/>'
+                 f'<text x="{x}" y="{y + 10}" text-anchor="middle" class="b-c">{t}</text>')
+    s.append(f'<path d="M260,182 L248,171" stroke="{C["orange"]}" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#fl-orange)"/>')
+    # pulsos animados
     for k, c in enumerate(["blue", "violet", "red"]):
-        s.append(f'<circle r="4.2" fill="{COL[c]}" opacity="0.9"><animateMotion dur="7s" begin="{-k * 2.33:.2f}s" '
-                 f'repeatCount="indefinite" path="{circ}"/></circle>')
-    # rótulo central
-    s.append(f'<text x="{cx}" y="{cy - 6}" text-anchor="middle" class="b-cen">Bucle</text>'
-             f'<text x="{cx}" y="{cy + 12}" text-anchor="middle" class="b-cen">cerrado</text>')
-    # etiqueta "No" en el arco decisión → ajuste
-    a = -math.pi / 2 + 2 * math.pi * 5.5 / n
-    s.append(f'<text x="{cx + (R - 20) * math.cos(a):.1f}" y="{cy + (R - 20) * math.sin(a) + 3:.1f}" text-anchor="middle" class="b-no">No</text>')
-    # nodos
-    for i, ((l1, l2), c, est) in enumerate(nodos):
-        x, y = pos[i]
-        w, h = 86, 30
-        col = COL[c]
-        if est == "rombo":
-            s.append(f'<polygon points="{x},{y - 22} {x + 48},{y} {x},{y + 22} {x - 48},{y}" fill="{NODO}" stroke="{col}" stroke-width="2"/>')
-        else:
-            dash = ' stroke-dasharray="4 3"' if est == "guion" else ""
-            s.append(f'<rect x="{x - w / 2:.1f}" y="{y - h / 2:.1f}" width="{w}" height="{h}" rx="2" fill="{NODO}" stroke="{col}" stroke-width="1.6"{dash}/>')
-            s.append(f'<rect x="{x - w / 2:.1f}" y="{y - h / 2:.1f}" width="5" height="{h}" rx="1" fill="{col}"/>')
-        s.append(f'<text x="{x + (0 if est == "rombo" else 3):.1f}" y="{y - 2.5:.1f}" text-anchor="middle" class="b-n">{l1}</text>'
-                 f'<text x="{x + (0 if est == "rombo" else 3):.1f}" y="{y + 9:.1f}" text-anchor="middle" class="b-n">{l2}</text>')
-    # entrada de datos
-    x0, y0 = pos[0]
-    s.append(f'<rect x="2" y="{y0 - 13}" width="58" height="26" rx="2" fill="#0f3550" stroke="{COL["ink"]}" stroke-width="1.4"/>'
-             f'<text x="31" y="{y0 - 1.5}" text-anchor="middle" class="b-w">Entrada</text>'
-             f'<text x="31" y="{y0 + 8.5}" text-anchor="middle" class="b-w">de datos</text>'
-             f'<path d="M60,{y0} L{x0 - 45},{y0}" stroke="{COL["ink"]}" stroke-width="2.2" marker-end="url(#fl-ink)"/>')
-    # Sí → salida y métricas → supervisión
-    xd, yd = pos[5]
-    s.append(f'<path d="M{xd},{yd + 22} L{xd},{252}" stroke="{COL["ink"]}" stroke-width="2.2" marker-end="url(#fl-ink)"/>'
-             f'<text x="{xd - 6}" y="{yd + 40}" text-anchor="end" class="b-si">Sí</text>')
-    s.append(f'<rect x="{xd - 48}" y="254" width="96" height="30" rx="2" fill="#0d2238" stroke="{COL["ink"]}" stroke-width="1.6"/>'
-             f'<text x="{xd}" y="266.5" text-anchor="middle" class="b-n">Salida y</text>'
-             f'<text x="{xd}" y="278" text-anchor="middle" class="b-n">métricas</text>')
-    sx = xd + 48
-    s.append(f'<path d="M{sx},269 L{150},269" stroke="{COL["orange"]}" stroke-width="2.4" marker-end="url(#fl-orange)"/>')
-    s.append(f'<rect x="152" y="240" width="146" height="58" rx="2" fill="#2a1806" stroke="{COL["orange"]}" stroke-width="1.8"/>'
-             f'<text x="225" y="256" text-anchor="middle" class="b-o">Supervisión del investigador</text>')
-    for k, (t, xx) in enumerate([("Valida", 175), ("Descarta cultivo", 245), ("Redefine protocolo", 225)]):
-        yy = 263 if k < 2 else 280
-        w = len(t) * 4.6 + 10
-        s.append(f'<rect x="{xx - w / 2:.1f}" y="{yy}" width="{w:.1f}" height="13" rx="1.5" fill="{NODO}" stroke="{COL["orange"]}" stroke-width="1"/>'
-                 f'<text x="{xx}" y="{yy + 9.4}" text-anchor="middle" class="b-c">{t}</text>')
+        s.append(f'<circle class="pulso" r="4.5" fill="{C[c]}"><animateMotion dur="6s" begin="{-k * 2:.1f}s" repeatCount="indefinite" path="{ruta}"/></circle>')
     s.append("</svg>")
     return "".join(s)

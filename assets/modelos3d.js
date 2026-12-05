@@ -10,7 +10,7 @@
   };
 
   /* ---------------------------------------------------------------- tema HUD (holograma sobre pantalla oscura) */
-  let HUD = false, FONT = 'Arial, "Liberation Sans", Helvetica, sans-serif';
+  let HUD = false, MONO = false, FONT = 'Arial, "Liberation Sans", Helvetica, sans-serif';
   const HUDMAP = { "#252d40": "#2f6a99", "#2c3448": "#163a5c", "#2a3245": "#163a5c", "#9aa5b6": "#3f6f96", "#c7ced9": "#123553",
     "#b0b8c6": "#2a5d86", "#14213d": "#9fdcff", "#0d0f14": "#06182a", "#1b2740": "#06182a", "#2f5f4f": "#1b5a48", "#3d7562": "#123f33",
     "#5b6b86": "#5f87a8", "#8796b0": "#2b4f72", "#d9cdb3": "#2d5578", "#efe6d2": "#12324f", "#f6b469": "#7a4d10", "#fff1df": "#2a1806",
@@ -301,7 +301,7 @@
 
   /* ---------------------------------------------------------------- render */
   function render(ctx, W, H, model, cam, t, explode, opts = {}) {
-    HUD = !!opts.hud; FONT = HUD ? '"PosterMono", "Anonymous Pro", "Liberation Mono", monospace' : 'Arial, "Liberation Sans", Helvetica, sans-serif';
+    HUD = !!opts.hud; MONO = HUD || !!opts.mono; FONT = MONO ? '"PosterMono", "Anonymous Pro", "Liberation Mono", monospace' : 'Arial, "Liberation Sans", Helvetica, sans-serif';
     LAYER = 0; const items = model.build(t, explode);
     const s = Math.min(W, H * 1.05) / (model.sizeAt ? model.sizeAt(explode) : model.size) * cam.zoom, cx = W / 2 + (opts.dx || 0) * W, cy = H / 2 + (opts.dy || 0) * H;
     const cY = Math.cos(cam.yaw), sY = Math.sin(cam.yaw), cP = Math.cos(cam.pitch), sP = Math.sin(cam.pitch), D = 2600;
@@ -371,10 +371,10 @@
   function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 
   function drawLabels(ctx, W, H, labels) {
-    const fs = Math.max(9, W * (HUD ? 0.024 : 0.026)), lh = fs * 1.2, badge = fs * 0.78;
+    const fs = Math.max(9, W * (MONO ? 0.024 : 0.026)), lh = fs * 1.2, badge = fs * 0.78;
     const font = (w, k = 1) => `${w} ${fs * k}px ${FONT}`;
     const items = labels.map(l => {
-      const t = l.lines.map((x, i) => HUD && i === 0 ? x.toUpperCase() : x);
+      const t = l.lines.map((x, i) => MONO && i === 0 ? x.toUpperCase() : x);
       const w = Math.max(...t.map((x, i) => { ctx.font = font(i ? 400 : 700); return ctx.measureText(x).width; }));
       const right = l.q[0] > W * 0.42, h = t.length * lh;
       const x = right ? Math.min(W - w - fs * 0.6, l.q[0] + fs * 2.2) : Math.max(badge * 2.4 + fs * 0.4, l.q[0] - fs * 2.2 - w);
@@ -392,8 +392,8 @@
       ctx.beginPath(); ctx.moveTo(l.q[0], l.q[1]); ctx.lineTo(l.right ? bx - badge : bx + badge, by); ctx.stroke();
       ctx.fillStyle = l.c; ctx.beginPath(); ctx.arc(l.q[0], l.q[1], fs * 0.16, 0, 7); ctx.fill();
       const px = bx - badge - fs * 0.25, py = l.y - fs * 0.22, pw = l.w + badge * 2.35 + fs * 0.5, ph = l.h + fs * 0.34;
-      if (HUD) {
-        ctx.fillStyle = "rgba(4,12,24,0.86)"; ctx.fillRect(px, py, pw, ph);
+      if (MONO) {
+        ctx.fillStyle = HUD ? "rgba(4,12,24,0.86)" : "rgba(255,255,255,0.9)"; ctx.fillRect(px, py, pw, ph);
         ctx.strokeStyle = l.c; ctx.lineWidth = Math.max(1, fs * 0.06); ctx.globalAlpha = 0.7; ctx.strokeRect(px, py, pw, ph); ctx.globalAlpha = 1;
         const k = fs * 0.5; ctx.lineWidth = Math.max(1.5, fs * 0.12);   // esquinas tipo visor
         [[px, py, 1, 1], [px + pw, py, -1, 1], [px, py + ph, 1, -1], [px + pw, py + ph, -1, -1]].forEach(([x, y, dx, dy]) => {

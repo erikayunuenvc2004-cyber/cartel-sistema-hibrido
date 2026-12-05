@@ -1,14 +1,14 @@
-"""Tratamiento de imágenes al estilo de monitor CRT: tramado (dithering) monocromo en tono fósforo."""
+"""Tratamiento de imágenes al estilo de impresión técnica: tramado (dithering) monocromo."""
 import pathlib
 
 from PIL import Image, ImageOps, ImageEnhance
 
-FOSFORO = (176, 228, 255)   # azul hielo
-FONDO = (5, 13, 26)
+FOSFORO = (255, 255, 255)   # zonas claras
+FONDO = (11, 31, 51)        # punto de trama azul tinta
 
 
 def tramar(origen: pathlib.Path, destino: pathlib.Path, ancho=520, contraste=1.35):
-    """Escala de grises → contraste → tramado Floyd–Steinberg a 1 bit → color fósforo sobre fondo oscuro."""
+    """Escala de grises → contraste → tramado Floyd–Steinberg a 1 bit → punto azul tinta sobre blanco."""
     im = Image.open(origen).convert("L")
     im = ImageOps.autocontrast(im, cutoff=1)
     im = ImageEnhance.Contrast(im).enhance(contraste)

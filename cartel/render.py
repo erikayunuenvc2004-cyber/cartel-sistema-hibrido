@@ -26,8 +26,8 @@ def imagenes_modelos(raiz: pathlib.Path, modelos):
         pg.goto(pagina.as_uri())
         pg.evaluate("Promise.all([document.fonts.load(\"700 20px PosterMono\"), document.fonts.load(\"20px PosterMono\")])")
         for i, m in enumerate(modelos):
-            grande = pg.evaluate(f"Modelos3D.snapshot('{m}', 2600, 2900, {{zoom: 1.02, hud: true}})")
-            mini = pg.evaluate(f"Modelos3D.snapshot('{m}', 800, 1000, {{labels:false, hud: true, zoom: 1.25, yaw:{-0.4 + i * 0.5}}})")
+            grande = pg.evaluate(f"Modelos3D.snapshot('{m}', 2600, 2900, {{zoom: 1.02, mono: true}})")
+            mini = pg.evaluate(f"Modelos3D.snapshot('{m}', 900, 760, {{labels:false, zoom: 1.3, yaw:{-0.4 + i * 0.5}}})")
             for nombre, datos in [(f"modelo_{m}.png", grande), (f"modelo_{m}_mini.png", mini)]:
                 (raiz / "assets" / "img" / nombre).write_bytes(base64.b64decode(datos.split(",", 1)[1]))
         nav.close()
