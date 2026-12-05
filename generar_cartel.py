@@ -35,6 +35,8 @@ def main():
         from cartel import render
         render.imagenes_modelos(RAIZ, [k for k, _ in contenido.MODELOS])
         render.pdf(RAIZ, RAIZ / "cartel-90x120.pdf")
+        render.metadatos(RAIZ / "cartel-90x120.pdf", f"{contenido.TITULO} {contenido.SUBTITULO}", contenido.AUTORES,
+                         contenido.MATERIA, "biocomputación, organoides, HD-MEA, circuito cerrado, deriva de datos")
         print("✔ cartel-90x120.pdf")
 
 

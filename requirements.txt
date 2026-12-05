@@ -2,3 +2,4 @@ opencv-python>=4.8
 numpy
 playwright>=1.40
 pillow
+pypdf

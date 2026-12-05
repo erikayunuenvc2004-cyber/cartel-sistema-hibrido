@@ -42,5 +42,18 @@ def pdf(raiz: pathlib.Path, salida: pathlib.Path):
         pg.goto((raiz / "index.html").as_uri())
         pg.wait_for_load_state("networkidle")
         pg.evaluate("document.fonts.ready")
-        pg.pdf(path=str(salida), width="900mm", height="1200mm", print_background=True, prefer_css_page_size=True)
+        pg.pdf(path=str(salida), width="900mm", height="1200mm", print_background=True, prefer_css_page_size=True,
+               tagged=True, outline=True)  # PDF etiquetado: texto seleccionable y orden de lectura accesible
         nav.close()
+
+
+def metadatos(ruta: pathlib.Path, titulo: str, autora: str, tema: str, claves: str):
+    """Agrega título, autora, tema y palabras clave al PDF (lo que leen buscadores y lectores de pantalla)."""
+    try:
+        from pypdf import PdfReader, PdfWriter
+    except ImportError:
+        return
+    escritor = PdfWriter(clone_from=PdfReader(str(ruta)))   # conserva la estructura etiquetada
+    escritor.add_metadata({"/Title": titulo, "/Author": autora, "/Subject": tema, "/Keywords": claves})
+    with open(ruta, "wb") as f:
+        escritor.write(f)
