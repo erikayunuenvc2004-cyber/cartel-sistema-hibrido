@@ -5,7 +5,7 @@ import cv2
 import numpy as np
 
 
-def guardar_svg(texto: str, destino: pathlib.Path, color="#13224a", margen=4):
+def guardar_svg(texto: str, destino: pathlib.Path, color="#042f2e", margen=4):
     params = cv2.QRCodeEncoder_Params()
     params.correction_level = cv2.QRCodeEncoder_CORRECT_LEVEL_M
     m = cv2.QRCodeEncoder.create(params).encode(texto)

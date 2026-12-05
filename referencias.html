@@ -5,24 +5,24 @@
 @font-face { font-family: 'PosterMono'; src: url('assets/fuentes/AnonymousPro-Regular.ttf'); font-weight: 400; }
 @font-face { font-family: 'PosterMono'; src: url('assets/fuentes/AnonymousPro-Bold.ttf'); font-weight: 700; }
 @font-face { font-family: 'PosterMono'; src: url('assets/fuentes/AnonymousPro-Italic.ttf'); font-style: italic; }
-body { font-family: 'PosterMono', 'Anonymous Pro', 'Liberation Mono', monospace; color: #0b1f33; margin: 0; background: #fff; line-height: 1.55;
-       background-image: repeating-linear-gradient(0deg, rgba(11,31,51,.045) 0 1px, transparent 1px 32px), repeating-linear-gradient(90deg, rgba(11,31,51,.045) 0 1px, transparent 1px 32px); }
-header { border-bottom: 2px solid #0b1f33; padding: 22px 18px; }
-header small { color: #0a6f8f; letter-spacing: .2em; font-size: .75rem; font-weight: 700; }
+body { font-family: 'PosterMono', 'Anonymous Pro', 'Liberation Mono', monospace; color: #042f2e; margin: 0; background: #fff; line-height: 1.55;
+       background-image: repeating-linear-gradient(0deg, rgba(4,47,46,.05) 0 1px, transparent 1px 32px), repeating-linear-gradient(90deg, rgba(4,47,46,.05) 0 1px, transparent 1px 32px); }
+header { border-bottom: 2px solid #042f2e; padding: 22px 18px; }
+header small { color: #0f766e; letter-spacing: .2em; font-size: .75rem; font-weight: 700; }
 header h1 { margin: 6px 0; font-size: 1.35rem; }
-header p { margin: 0; font-size: .9rem; color: #5a6a82; }
+header p { margin: 0; font-size: .9rem; color: #4f7a76; }
 main { max-width: 860px; margin: 0 auto; padding: 16px; }
-section { border: 1px solid rgba(11,31,51,.3); background: #fff; padding: 16px 18px; margin-bottom: 16px; }
-h2 { margin: 0 0 10px; font-size: 1.05rem; color: #0a6f8f; letter-spacing: .12em; text-transform: uppercase; }
+section { border: 1px solid rgba(4,47,46,.3); background: #fff; padding: 16px 18px; margin-bottom: 16px; }
+h2 { margin: 0 0 10px; font-size: 1.05rem; color: #0f766e; letter-spacing: .12em; text-transform: uppercase; }
 ol li { margin-bottom: 12px; }
-a { color: #0a6f8f; font-weight: 700; }
-table { width: 100%; border-collapse: collapse; font-size: .88rem; } td { border-top: 1px solid rgba(11,31,51,.2); padding: 6px 4px; vertical-align: top; }
-.visor { position: relative; height: 70vh; max-height: 560px; border: 1px solid #0b1f33; background: radial-gradient(circle at 50% 45%, #fff, #eef3f9); }
+a { color: #0f766e; font-weight: 700; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; } td { border-top: 1px solid rgba(4,47,46,.2); padding: 6px 4px; vertical-align: top; }
+.visor { position: relative; height: 70vh; max-height: 560px; border: 1px solid #042f2e; background: radial-gradient(circle at 50% 45%, #fff, #effcf9); }
 .visor canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
 .pestanas { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-.pestanas button { font: 700 .85rem 'PosterMono', 'Anonymous Pro', 'Liberation Mono', monospace; border: 1px solid #0b1f33; background: #fff; color: #0b1f33; padding: 5px 10px; }
-.pestanas button.activo { background: #0b1f33; color: #fff; }
-.boton { display: inline-block; border: 1px solid #0b1f33; color: #0b1f33; padding: 9px 14px; text-decoration: none; margin: 4px 6px 0 0; }
+.pestanas button { font: 700 .85rem 'PosterMono', 'Anonymous Pro', 'Liberation Mono', monospace; border: 1px solid #042f2e; background: #fff; color: #042f2e; padding: 5px 10px; }
+.pestanas button.activo { background: #042f2e; color: #fff; }
+.boton { display: inline-block; border: 1px solid #042f2e; color: #042f2e; padding: 9px 14px; text-decoration: none; margin: 4px 6px 0 0; }
 </style></head><body>
 <header><small>MITI // UTM MORELIA // BIBLIOGRAFÍA</small><h1>Hacia un sistema híbrido biológico-electrónico: planteamiento de una solución para el procesamiento adaptativo de datos</h1><p>Erika Yunuen Calderón Vázquez · Maestría en Innovación en Tecnologías de la Información (MITI), Universidad Tecnológica de Morelia, Morelia, Michoacán, México<br>Transformación digital · Docente: Dr. José Luis Cendejas Valdez</p></header>
 <main>
@@ -34,7 +34,7 @@ table { width: 100%; border-collapse: collapse; font-size: .88rem; } td { border
 </main>
 <script src="assets/modelos3d.js"></script>
 <script>
-const v = new Modelos3D.Viewer(document.getElementById('lienzo'), 'propuesta', { mono: true });
+const v = new Modelos3D.Viewer(document.getElementById('lienzo'), 'propuesta', { mono: true, aqua: true });
 const bs = [...document.querySelectorAll('.pestanas button')];
 bs.forEach(b => b.onclick = () => { v.set(b.dataset.modelo); bs.forEach(x => x.classList.toggle('activo', x === b)); });
 </script>

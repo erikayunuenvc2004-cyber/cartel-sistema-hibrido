@@ -4,7 +4,7 @@ import pathlib
 from PIL import Image, ImageOps, ImageEnhance
 
 FOSFORO = (255, 255, 255)   # zonas claras
-FONDO = (11, 31, 51)        # punto de trama azul tinta
+FONDO = (4, 47, 46)         # punto de trama aqua profundo
 
 
 def tramar(origen: pathlib.Path, destino: pathlib.Path, ancho=520, contraste=1.35):

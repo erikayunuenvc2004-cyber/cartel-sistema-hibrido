@@ -31,7 +31,7 @@ que Python incrusta en la página.
 ## Estilo visual
 FUI/HUD (interfaz técnica de ciencia ficción) en versión clara: fondo blanco, una sola tipografía
 monoespaciada (Anonymous Pro, licencia OFL), paneles de línea fina con esquinas de visor, rejilla técnica,
-imágenes tramadas (dithering Floyd–Steinberg, `cartel/imagenes.py`) y una clave de color única.
+imágenes tramadas (dithering Floyd–Steinberg, `cartel/imagenes.py`) y una sola gama de color, verde aqua (las categorías se distinguen por tono y etiqueta).
 
 ## Créditos
 Figuras de Kagan et al. (2022) y Jordan et al. (2024) bajo licencia CC BY 4.0, adaptadas (tramado). Modelos 3D y

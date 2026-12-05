@@ -29,16 +29,16 @@ CSS = r"""
 @font-face { font-family: 'PosterMono'; src: url('assets/fuentes/AnonymousPro-Italic.ttf') format('truetype'); font-style: italic; }
 @page { size: 900mm 1200mm; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-:root { --tinta:#0b1f33; --acento:#0a6f8f; --tenue:#5a6a82; --linea:rgba(11,31,51,.28);
-        --blue:#1a5fd0; --red:#d1323f; --green:#16894f; --orange:#d97706; --violet:#7b3fbf; }
-html, body { background:#cfd6e0; font-family: FUENTE; color: var(--tinta); }
+:root { --tinta:#042f2e; --acento:#0f766e; --tenue:#4f7a76; --linea:rgba(4,47,46,.26);
+        --blue:#14b8a6; --red:#0f766e; --green:#5eead4; --orange:#134e4a; --violet:#2dd4bf; --fondo:#effcf9; }
+html, body { background:#cde5e1; font-family: FUENTE; color: var(--tinta); }
 body { overflow-x: hidden; }
 #escenario { position: relative; margin: 0 auto; }
 .cartel { width: 900mm; height: 1200mm; position: absolute; top: 0; left: 0; transform-origin: 0 0; overflow: hidden;
           font-size: 21pt; line-height: 1.32; -webkit-print-color-adjust: exact; print-color-adjust: exact;
           background:
-            repeating-linear-gradient(0deg, rgba(11,31,51,.045) 0 0.3mm, transparent 0.3mm 15mm),
-            repeating-linear-gradient(90deg, rgba(11,31,51,.045) 0 0.3mm, transparent 0.3mm 15mm), #ffffff; }
+            repeating-linear-gradient(0deg, rgba(4,47,46,.05) 0 0.3mm, transparent 0.3mm 15mm),
+            repeating-linear-gradient(90deg, rgba(4,47,46,.05) 0 0.3mm, transparent 0.3mm 15mm), #ffffff; }
 b, strong { font-weight: 700; color: var(--tinta); }
 
 /* ---------- cabecera ---------- */
@@ -105,7 +105,7 @@ main { display: grid; grid-template-columns: 262mm 300mm 262mm; column-gap: 15mm
 
 .qpc { display: grid; grid-template-columns: 37mm 1fr; gap: 2mm 3.5mm; font-size: 20.5pt; line-height: 1.25; }
 .qpc dt { font-weight: 700; color: #fff; background: var(--acento); padding: 0.5mm 2mm; align-self: start; text-align: center; }
-.hip { border: 0.6mm solid var(--orange); border-left: 3mm solid var(--orange); background: #fff8ee; padding: 3mm 4mm; font-size: 21.5pt; line-height: 1.3; }
+.hip { border: 0.6mm solid var(--orange); border-left: 3mm solid var(--orange); background: var(--fondo); padding: 3mm 4mm; font-size: 21.5pt; line-height: 1.3; }
 .hip > b:first-child { display: block; font-size: 16pt; letter-spacing: .2em; color: var(--orange); text-transform: uppercase; }
 .vars { display: grid; grid-template-columns: 52mm 1fr; font-size: 18pt; line-height: 1.22; }
 .vars dt, .vars dd { padding: 1.2mm 0; border-top: 0.35mm solid var(--linea); }
@@ -125,28 +125,28 @@ table.dec th { width: 34%; color: var(--orange); text-transform: uppercase; font
 .pilar h3 { font-size: 17.5pt; line-height: 1.12; margin-bottom: 0.6mm; }
 svg.bucle { width: 100%; height: auto; display: block; }
 svg.bucle text { font-family: FUENTE; }
-.b-n { font-size: 9.2px; font-weight: 700; fill: #0b1f33; }
+.b-n { font-size: 9.2px; font-weight: 700; fill: #042f2e; }
 .b-num { font-size: 10px; font-weight: 700; fill: #fff; }
-.b-s { font-size: 7.6px; fill: #5a6a82; }
+.b-s { font-size: 7.6px; fill: #4f7a76; }
 .b-w { font-size: 8.6px; font-weight: 700; fill: #fff; }
-.b-r { font-size: 7.4px; font-weight: 700; fill: #1a5fd0; }
-.b-o { font-size: 9.4px; font-weight: 700; fill: #d97706; }
-.b-c { font-size: 7.4px; font-weight: 700; fill: #0b1f33; }
+.b-r { font-size: 7.4px; font-weight: 700; fill: #0f766e; }
+.b-o { font-size: 9.4px; font-weight: 700; fill: #134e4a; }
+.b-c { font-size: 7.4px; font-weight: 700; fill: #042f2e; }
 .terminos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 4mm; font-size: 15pt; line-height: 1.2; }
 .terminos b { display: block; color: var(--acento); text-transform: uppercase; font-size: 13.5pt; letter-spacing: .04em; }
 
 /* ---------- visor 3D ---------- */
 .visor { position: relative; flex: 1; min-height: 0; border: 0.4mm solid var(--tinta);
-         background: radial-gradient(circle at 50% 45%, #ffffff 0%, #eef3f9 75%),
-                     repeating-linear-gradient(0deg, rgba(11,31,51,.06) 0 0.3mm, transparent 0.3mm 10mm),
-                     repeating-linear-gradient(90deg, rgba(11,31,51,.06) 0 0.3mm, transparent 0.3mm 10mm); }
+         background: radial-gradient(circle at 50% 45%, #ffffff 0%, #effcf9 75%),
+                     repeating-linear-gradient(0deg, rgba(4,47,46,.06) 0 0.3mm, transparent 0.3mm 10mm),
+                     repeating-linear-gradient(90deg, rgba(4,47,46,.06) 0 0.3mm, transparent 0.3mm 10mm); }
 .visor canvas, .visor img.impresion { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 .visor img.impresion { display: none; object-fit: contain; }
 .pestanas { display: flex; gap: 2mm; flex-wrap: wrap; align-items: center; }
 .pestanas button { font: 700 15pt FUENTE; border: 0.4mm solid var(--tinta); background: #fff; color: var(--tinta); padding: 0.6mm 3.2mm; cursor: pointer; }
 .pestanas button.activo { background: var(--tinta); color: #fff; }
 .pestanas .ctl { margin-left: auto; display: flex; align-items: center; gap: 2mm; font-size: 13pt; color: var(--tenue); }
-.pestanas input[type=range] { width: 36mm; accent-color: #0a6f8f; }
+.pestanas input[type=range] { width: 36mm; accent-color: #0f766e; }
 .ampliar { position: absolute; right: 3mm; top: 3mm; z-index: 2; font: 700 13pt FUENTE; border: 0.4mm solid var(--tinta); background: #fff; color: var(--tinta); padding: 0.6mm 2.4mm; cursor: pointer; }
 .titulo-modelo { position: absolute; left: 4mm; top: 3mm; z-index: 2; font-size: 14pt; font-weight: 700; color: var(--acento); letter-spacing: .06em; text-transform: uppercase; }
 .leyenda { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 4mm; font-size: 15pt; line-height: 1.2; }
@@ -159,7 +159,7 @@ table.cmp { width: 100%; border-collapse: collapse; table-layout: fixed; font-si
 table.cmp th, table.cmp td { padding: 2.2mm 1.5mm; vertical-align: top; text-align: left; border-top: 0.35mm solid var(--linea); }
 table.cmp thead th { border-top: 0; vertical-align: bottom; padding: 0 1mm 1.6mm; }
 table.cmp thead .mini { position: relative; height: 104mm; border: 0.4mm solid var(--linea); cursor: pointer;
-                        background: radial-gradient(circle at 50% 45%, #fff, #eef3f9); }
+                        background: radial-gradient(circle at 50% 45%, #fff, #effcf9); }
 table.cmp thead .mini canvas, table.cmp thead .mini img { position: absolute; inset: 0; width: 100%; height: 100%; }
 table.cmp thead .mini img { display: none; object-fit: contain; }
 table.cmp thead .nom { display: block; margin-top: 1.4mm; font-size: 17pt; text-transform: uppercase; letter-spacing: .04em; }
@@ -168,7 +168,7 @@ table.cmp thead tr.banda th { font-size: 12.5pt; letter-spacing: .18em; color: v
 table.cmp thead tr.banda th.hy { color: var(--orange); border-bottom-color: var(--orange); }
 table.cmp thead tr.banda th:first-child { border-bottom: 0; }
 table.cmp tbody th { color: var(--acento); font-weight: 700; text-transform: uppercase; font-size: 14.5pt; letter-spacing: .03em; }
-table.cmp td.prop { background: #fff8ee; }
+table.cmp td.prop { background: var(--fondo); }
 .pill { display: inline-block; font-size: 13pt; font-weight: 700; padding: 0.2mm 2mm; white-space: nowrap; border: 0.35mm solid var(--tenue); color: var(--tenue); }
 .infra { display: grid; grid-template-columns: 82mm 1fr; gap: 3.5mm; align-items: center; font-size: 17pt; line-height: 1.25; border: 0.4mm dashed var(--linea); padding: 2mm; }
 .infra .mini { position: relative; height: 70mm; cursor: pointer; }
@@ -197,7 +197,7 @@ table.cmp td.prop { background: #fff8ee; }
 /* ---------- barra para presentar (solo pantalla) ---------- */
 .barra { position: fixed; z-index: 10; top: 10px; right: 12px; display: flex; gap: 6px; font: 700 13px FUENTE; opacity: .4; transition: opacity .2s; }
 .barra:hover { opacity: 1; }
-.barra button, .barra a { background: #fff; color: #0b1f33; border: 1px solid #0b1f33; padding: 6px 10px; cursor: pointer; text-decoration: none; }
+.barra button, .barra a { background: #fff; color: #042f2e; border: 1px solid #042f2e; padding: 6px 10px; cursor: pointer; text-decoration: none; }
 
 @media print {
   html, body { background: #fff; }
@@ -332,7 +332,7 @@ def cartel_html():
   document.getElementById('b-ancho').onclick = () => {{ modo = 'ancho'; escalar(); }};
   document.getElementById('b-completa').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 
-  const visor = new Modelos3D.Viewer(document.getElementById('lienzo'), 'propuesta', {{ mono: true }});
+  const visor = new Modelos3D.Viewer(document.getElementById('lienzo'), 'propuesta', {{ mono: true, aqua: true }});
   const titulo = document.getElementById('titulo-modelo');
   const botones = [...document.querySelectorAll('.pestanas button')];
   function elegir(k) {{ visor.set(k); titulo.textContent = '▸ ' + Modelos3D.MODELS[k].title; botones.forEach(b => b.classList.toggle('activo', b.dataset.modelo === k)); }}
@@ -342,7 +342,7 @@ def cartel_html():
   const ex = document.getElementById('explosion');
   ex.oninput = () => {{ visor.manualExplode = ex.value / 100; }};
   document.getElementById('ampliar').onclick = () => {{ const v = document.getElementById('visor'); document.fullscreenElement ? document.exitFullscreen() : v.requestFullscreen(); }};
-  document.querySelectorAll('canvas[data-mini]').forEach((c, i) => new Modelos3D.Viewer(c, c.dataset.mini, {{ labels: false, zoom: 1.25, yaw: -0.4 + i * 0.5 }}));
+  document.querySelectorAll('canvas[data-mini]').forEach((c, i) => new Modelos3D.Viewer(c, c.dataset.mini, {{ labels: false, aqua: true, zoom: 1.25, yaw: -0.4 + i * 0.5 }}));
 }})();
 </script>
 </body>
@@ -365,24 +365,24 @@ def referencias_html():
 @font-face {{ font-family: 'PosterMono'; src: url('assets/fuentes/AnonymousPro-Regular.ttf'); font-weight: 400; }}
 @font-face {{ font-family: 'PosterMono'; src: url('assets/fuentes/AnonymousPro-Bold.ttf'); font-weight: 700; }}
 @font-face {{ font-family: 'PosterMono'; src: url('assets/fuentes/AnonymousPro-Italic.ttf'); font-style: italic; }}
-body {{ font-family: {FUENTE}; color: #0b1f33; margin: 0; background: #fff; line-height: 1.55;
-       background-image: repeating-linear-gradient(0deg, rgba(11,31,51,.045) 0 1px, transparent 1px 32px), repeating-linear-gradient(90deg, rgba(11,31,51,.045) 0 1px, transparent 1px 32px); }}
-header {{ border-bottom: 2px solid #0b1f33; padding: 22px 18px; }}
-header small {{ color: #0a6f8f; letter-spacing: .2em; font-size: .75rem; font-weight: 700; }}
+body {{ font-family: {FUENTE}; color: #042f2e; margin: 0; background: #fff; line-height: 1.55;
+       background-image: repeating-linear-gradient(0deg, rgba(4,47,46,.05) 0 1px, transparent 1px 32px), repeating-linear-gradient(90deg, rgba(4,47,46,.05) 0 1px, transparent 1px 32px); }}
+header {{ border-bottom: 2px solid #042f2e; padding: 22px 18px; }}
+header small {{ color: #0f766e; letter-spacing: .2em; font-size: .75rem; font-weight: 700; }}
 header h1 {{ margin: 6px 0; font-size: 1.35rem; }}
-header p {{ margin: 0; font-size: .9rem; color: #5a6a82; }}
+header p {{ margin: 0; font-size: .9rem; color: #4f7a76; }}
 main {{ max-width: 860px; margin: 0 auto; padding: 16px; }}
-section {{ border: 1px solid rgba(11,31,51,.3); background: #fff; padding: 16px 18px; margin-bottom: 16px; }}
-h2 {{ margin: 0 0 10px; font-size: 1.05rem; color: #0a6f8f; letter-spacing: .12em; text-transform: uppercase; }}
+section {{ border: 1px solid rgba(4,47,46,.3); background: #fff; padding: 16px 18px; margin-bottom: 16px; }}
+h2 {{ margin: 0 0 10px; font-size: 1.05rem; color: #0f766e; letter-spacing: .12em; text-transform: uppercase; }}
 ol li {{ margin-bottom: 12px; }}
-a {{ color: #0a6f8f; font-weight: 700; }}
-table {{ width: 100%; border-collapse: collapse; font-size: .88rem; }} td {{ border-top: 1px solid rgba(11,31,51,.2); padding: 6px 4px; vertical-align: top; }}
-.visor {{ position: relative; height: 70vh; max-height: 560px; border: 1px solid #0b1f33; background: radial-gradient(circle at 50% 45%, #fff, #eef3f9); }}
+a {{ color: #0f766e; font-weight: 700; }}
+table {{ width: 100%; border-collapse: collapse; font-size: .88rem; }} td {{ border-top: 1px solid rgba(4,47,46,.2); padding: 6px 4px; vertical-align: top; }}
+.visor {{ position: relative; height: 70vh; max-height: 560px; border: 1px solid #042f2e; background: radial-gradient(circle at 50% 45%, #fff, #effcf9); }}
 .visor canvas {{ position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }}
 .pestanas {{ display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }}
-.pestanas button {{ font: 700 .85rem {FUENTE}; border: 1px solid #0b1f33; background: #fff; color: #0b1f33; padding: 5px 10px; }}
-.pestanas button.activo {{ background: #0b1f33; color: #fff; }}
-.boton {{ display: inline-block; border: 1px solid #0b1f33; color: #0b1f33; padding: 9px 14px; text-decoration: none; margin: 4px 6px 0 0; }}
+.pestanas button {{ font: 700 .85rem {FUENTE}; border: 1px solid #042f2e; background: #fff; color: #042f2e; padding: 5px 10px; }}
+.pestanas button.activo {{ background: #042f2e; color: #fff; }}
+.boton {{ display: inline-block; border: 1px solid #042f2e; color: #042f2e; padding: 9px 14px; text-decoration: none; margin: 4px 6px 0 0; }}
 </style></head><body>
 <header><small>MITI // UTM MORELIA // BIBLIOGRAFÍA</small><h1>{T_.TITULO} {T_.SUBTITULO}</h1><p>{T_.AUTORES} · {T_.ADSCRIPCION}<br>{T_.MATERIA}</p></header>
 <main>
@@ -394,7 +394,7 @@ table {{ width: 100%; border-collapse: collapse; font-size: .88rem; }} td {{ bor
 </main>
 <script src="assets/modelos3d.js"></script>
 <script>
-const v = new Modelos3D.Viewer(document.getElementById('lienzo'), 'propuesta', {{ mono: true }});
+const v = new Modelos3D.Viewer(document.getElementById('lienzo'), 'propuesta', {{ mono: true, aqua: true }});
 const bs = [...document.querySelectorAll('.pestanas button')];
 bs.forEach(b => b.onclick = () => {{ v.set(b.dataset.modelo); bs.forEach(x => x.classList.toggle('activo', x === b)); }});
 </script>

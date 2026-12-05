@@ -2,8 +2,13 @@
 import math
 import random
 
-COL = {"blue": "#1a5fd0", "red": "#d1323f", "green": "#16894f", "orange": "#d97706",
-       "violet": "#7b3fbf", "ink": "#0b1f33", "muted": "#5a6a82"}
+# Gama única verde aqua: las categorías se distinguen por tono (claro → oscuro) y por su etiqueta.
+COL = {"blue": "#14b8a6",    # estímulo (aqua medio)
+       "red": "#0f766e",     # registro (aqua oscuro)
+       "violet": "#2dd4bf",  # tejido vivo (aqua claro)
+       "green": "#5eead4",   # soporte vital (aqua muy claro)
+       "orange": "#134e4a",  # decisión humana (aqua profundo)
+       "ink": "#042f2e", "muted": "#4f7a76"}
 NODO = "#ffffff"   # relleno de los nodos
 
 # ------------------------------------------------------------------ íconos (24x24, trazo)
@@ -64,7 +69,7 @@ def diagrama_bucle():
 
     # trayectoria del pulso animado
     ruta = "M65,62 L235,62 L235,152 L65,152 L150,107 L235,62"
-    s.append(f'<path d="{ruta}" fill="none" stroke="#c9d4e3" stroke-width="7" stroke-linejoin="round" opacity=".55"/>')
+    s.append(f'<path d="{ruta}" fill="none" stroke="#ccfbf1" stroke-width="7" stroke-linejoin="round" opacity=".55"/>')
     flecha("M121,62 L177,62", "blue")
     flecha("M235,80 L235,132", "violet")
     flecha("M179,152 L123,152", "red")
@@ -83,11 +88,11 @@ def diagrama_bucle():
              '<text x="65" y="19" text-anchor="middle" class="b-w">1 Datos con deriva</text>')
     flecha("M65,26 L65,42", "ink")
     flecha("M65,170 L65,188", "ink")
-    s.append(f'<rect x="8" y="190" width="114" height="22" fill="#eef2f8" stroke="{C["ink"]}" stroke-width="1.4"/>'
+    s.append(f'<rect x="8" y="190" width="114" height="22" fill="#effcf9" stroke="{C["ink"]}" stroke-width="1.4"/>'
              '<text x="65" y="205" text-anchor="middle" class="b-n">Salida y métricas</text>')
     # supervisión humana
     s.append(f'<path d="M122,201 L138,201" stroke="{C["orange"]}" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#fl-orange)"/>')
-    s.append(f'<rect x="140" y="182" width="156" height="64" fill="#fff6eb" stroke="{C["orange"]}" stroke-width="1.8"/>'
+    s.append(f'<rect x="140" y="182" width="156" height="64" fill="#effcf9" stroke="{C["orange"]}" stroke-width="1.8"/>'
              '<text x="218" y="198" text-anchor="middle" class="b-o">Supervisión humana</text>')
     for (t, x, y) in [("Valida", 165, 205), ("Descarta cultivo", 233, 205), ("Redefine protocolo", 218, 225)]:
         w = len(t) * 4.7 + 10

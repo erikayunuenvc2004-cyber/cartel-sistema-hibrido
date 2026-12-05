@@ -16,7 +16,23 @@
     "#5b6b86": "#5f87a8", "#8796b0": "#2b4f72", "#d9cdb3": "#2d5578", "#efe6d2": "#12324f", "#f6b469": "#7a4d10", "#fff1df": "#2a1806",
     "#1f63d6": "#3d8bff", "#d63a3a": "#ff5a67", "#1f9d5a": "#39e58c", "#ef8a17": "#ffad33", "#8b46c9": "#9b5cf0", "#e3c46b": "#ffd76a",
     "#b9a35a": "#e8c35a", "#ffffff": "#d8f1ff", "#5c4a2a": "#c79a4a", "#a89870": "#5f87a8", "#b9ad90": "#5f87a8" };
-  const hc = c => (HUD && HUDMAP[c]) || c;
+  // Tema de una sola gama (verde aqua): colores semánticos fijos y el resto convertido por luminosidad.
+  let AQUA = false;
+  const AQUASEM = { "#1f63d6": "#14b8a6", "#d63a3a": "#0f766e", "#8b46c9": "#2dd4bf", "#1f9d5a": "#5eead4", "#ef8a17": "#134e4a",
+                    "#14213d": "#042f2e", "#e3c46b": "#99f6e4", "#b9a35a": "#5eead4", "#ffffff": "#ffffff", "#fff7c2": "#ccfbf1",
+                    "#f1e4ff": "#ccfbf1", "#ffd6ea": "#ccfbf1", "#e7a6c9": "#2dd4bf", "#f5c518": "#14b8a6", "#d6713a": "#0f766e",
+                    "#bdf0d3": "#ccfbf1", "#e9fff2": "#f0fdfa", "#7fd1ff": "#5eead4", "#e8eef8": "#ccfbf1", "#f1df9a": "#99f6e4", "#f3e3a6": "#ccfbf1" };
+  const RAMPA = [[4, 47, 46], [19, 78, 74], [15, 118, 110], [13, 148, 136], [20, 184, 166], [94, 234, 212], [204, 251, 241], [240, 253, 250]];
+  function aqua(c) {
+    if (AQUASEM[c]) return AQUASEM[c];
+    if (!/^#[0-9a-f]{6}$/i.test(c)) return c;
+    const n = parseInt(c.slice(1), 16), r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255;
+    const L = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255, x = L * (RAMPA.length - 1), i = Math.min(RAMPA.length - 2, Math.floor(x)), f = x - i;
+    const m = RAMPA[i].map((v, k) => Math.round(v + (RAMPA[i + 1][k] - v) * f));
+    return "#" + m.map(v => v.toString(16).padStart(2, "0")).join("");
+  }
+  const hc = c => (HUD && HUDMAP[c]) || (AQUA ? aqua(c) : c);
+  const legible = c => { const n = parseInt(c.slice(1), 16); const L = (0.2126 * (n >> 16 & 255) + 0.7152 * (n >> 8 & 255) + 0.0722 * (n & 255)) / 255; return L > 0.55 ? "#0f766e" : c; };
 
   /* ---------------------------------------------------------------- utilidades */
   function hexRgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
@@ -301,7 +317,7 @@
 
   /* ---------------------------------------------------------------- render */
   function render(ctx, W, H, model, cam, t, explode, opts = {}) {
-    HUD = !!opts.hud; MONO = HUD || !!opts.mono; FONT = MONO ? '"PosterMono", "Anonymous Pro", "Liberation Mono", monospace' : 'Arial, "Liberation Sans", Helvetica, sans-serif';
+    HUD = !!opts.hud; AQUA = !!opts.aqua; MONO = HUD || !!opts.mono; FONT = MONO ? '"PosterMono", "Anonymous Pro", "Liberation Mono", monospace' : 'Arial, "Liberation Sans", Helvetica, sans-serif';
     LAYER = 0; const items = model.build(t, explode);
     const s = Math.min(W, H * 1.05) / (model.sizeAt ? model.sizeAt(explode) : model.size) * cam.zoom, cx = W / 2 + (opts.dx || 0) * W, cy = H / 2 + (opts.dy || 0) * H;
     const cY = Math.cos(cam.yaw), sY = Math.sin(cam.yaw), cP = Math.cos(cam.pitch), sP = Math.sin(cam.pitch), D = 2600;
@@ -378,7 +394,7 @@
       const w = Math.max(...t.map((x, i) => { ctx.font = font(i ? 400 : 700); return ctx.measureText(x).width; }));
       const right = l.q[0] > W * 0.42, h = t.length * lh;
       const x = right ? Math.min(W - w - fs * 0.6, l.q[0] + fs * 2.2) : Math.max(badge * 2.4 + fs * 0.4, l.q[0] - fs * 2.2 - w);
-      return { ...l, t, w, h, right, x, y: l.q[1] - h / 2, c: hc(l.c) };
+      return { ...l, t, w, h, right, x, y: l.q[1] - h / 2, c: hc(l.c), ct: legible(hc(l.c)) };
     }).sort((a, b) => a.y - b.y);
     for (let it = 0; it < 30; it++) for (let i = 1; i < items.length; i++) {
       const a = items[i - 1], b = items[i];
@@ -403,9 +419,9 @@
         ctx.fillStyle = "rgba(255,255,255,0.82)"; roundRect(ctx, px, py, pw, ph, fs * 0.35); ctx.fill();
         ctx.fillStyle = l.c; ctx.beginPath(); ctx.arc(bx, by, badge, 0, 7); ctx.fill();
       }
-      ctx.fillStyle = HUD ? "#04101e" : "#fff"; ctx.font = font(700, 0.95); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(l.n), bx, by + fs * 0.03);
+      ctx.fillStyle = HUD ? "#04101e" : (legible(l.c) !== l.c ? "#042f2e" : "#fff"); ctx.font = font(700, 0.95); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(l.n), bx, by + fs * 0.03);
       ctx.textAlign = "left"; ctx.textBaseline = "top";
-      l.t.forEach((x, i) => { ctx.font = font(i ? 400 : 700); ctx.fillStyle = i ? (HUD ? "#cfe9ff" : "#1d2638") : l.c; ctx.fillText(x, l.x, l.y + i * lh); });
+      l.t.forEach((x, i) => { ctx.font = font(i ? 400 : 700); ctx.fillStyle = i ? (HUD ? "#cfe9ff" : (AQUA ? "#042f2e" : "#1d2638")) : l.ct; ctx.fillText(x, l.x, l.y + i * lh); });
     }
   }
 
