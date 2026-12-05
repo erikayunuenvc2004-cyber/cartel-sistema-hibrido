@@ -87,44 +87,46 @@ main { display: grid; grid-template-columns: 285mm 292mm 262mm; column-gap: 15mm
 .lista li { position: relative; padding-left: 7mm; }
 .lista li + li { margin-top: 2.4mm; }
 .lista li::before { content: "▸"; position: absolute; left: 0; color: var(--acento); }
-.pie { font-size: 16pt; line-height: 1.28; color: var(--tenue); }
+.pie { font-size: 17.5pt; line-height: 1.3; color: var(--tenue); }
 .pie b { color: var(--tinta); }
 .cita { color: var(--acento); }
 
-.resumen p { font-size: 21.5pt; line-height: 1.32; }
+.resumen p { font-size: 24pt; line-height: 1.34; }
 .conceptos { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; }
-.conceptos div { border: 0.4mm solid var(--linea); border-left: 1.6mm solid var(--tinta); padding: 1.4mm 2.6mm; font-size: 18pt; line-height: 1.2; }
-.conceptos b { display: block; text-transform: uppercase; letter-spacing: .05em; font-size: 16pt; color: var(--acento); }
-.fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; height: 118mm; }
+.conceptos div { border: 0.4mm solid var(--linea); border-left: 1.6mm solid var(--tinta); padding: 2.2mm 3mm; font-size: 20pt; line-height: 1.22; }
+.conceptos b { display: block; text-transform: uppercase; letter-spacing: .05em; font-size: 17.5pt; color: var(--acento); }
+.fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; height: 152mm; }
 .fotos figure { position: relative; border: 0.4mm solid var(--tinta); display: flex; flex-direction: column; min-height: 0; }
 .fotos .img { flex: 1; min-height: 0; background-size: cover; background-position: center; image-rendering: pixelated; }
 .fotos b { position: absolute; left: 0; top: 0; background: var(--tinta); color: #fff; font-size: 16pt; padding: 0 2mm; }
-.fotos figcaption { font-size: 14pt; line-height: 1.15; padding: 1mm 1.6mm; border-top: 0.4mm solid var(--tinta); }
+.fotos figcaption { font-size: 16pt; line-height: 1.15; padding: 1mm 1.6mm; border-top: 0.4mm solid var(--tinta); }
 .ods { font-size: 17.5pt; line-height: 1.28; border: 0.4mm dashed var(--linea); padding: 2mm 3mm; }
 
 .pregunta { border: 0.6mm solid var(--acento); border-left: 3.4mm solid var(--acento); background: var(--fondo);
-            padding: 3mm 4mm; font-size: 22pt; line-height: 1.26; }
+            padding: 4mm 5mm; font-size: 24.5pt; line-height: 1.28; }
 .pregunta b.et { display: block; font-size: 15pt; letter-spacing: .2em; color: var(--acento); text-transform: uppercase; margin-bottom: 1mm; }
-.noafirma { font-size: 17pt; line-height: 1.26; border: 0.4mm dashed var(--orange); padding: 2mm 3mm; color: var(--tinta); }
+.noafirma { font-size: 19pt; line-height: 1.28; border: 0.4mm dashed var(--orange); padding: 2mm 3mm; color: var(--tinta); }
 
-.hipo { display: grid; grid-template-columns: 44mm 1fr; gap: 2mm 3.5mm; font-size: 19.5pt; line-height: 1.24; }
-.hipo dt { font-weight: 700; color: #fff; background: var(--acento); padding: 0.8mm 2mm; align-self: start; text-align: center; font-size: 15pt; letter-spacing: .04em; }
-.destacado { border-left: 2.4mm solid var(--orange); background: var(--fondo); padding: 2mm 3mm; font-size: 18pt; line-height: 1.26; }
-.brazos { display: grid; grid-template-columns: 11mm 1fr; gap: 1.6mm 3mm; font-size: 17.5pt; line-height: 1.22; }
+.hipo { display: grid; grid-template-columns: 50mm 1fr; gap: 2.6mm 4mm; font-size: 21pt; line-height: 1.26; }
+.hipo dt { font-weight: 700; color: #fff; background: var(--acento); padding: 1.2mm 2mm; align-self: start; text-align: center; font-size: 16pt; letter-spacing: .04em; }
+.destacado { border-left: 2.4mm solid var(--orange); background: var(--fondo); padding: 2.8mm 3.6mm; font-size: 20pt; line-height: 1.28; }
+.brazos { display: grid; grid-template-columns: 12mm 1fr; gap: 2.4mm 3.4mm; font-size: 19.5pt; line-height: 1.24; }
 .brazos dt { font-weight: 700; background: var(--tinta); color: #fff; text-align: center; align-self: start; }
 .brazos dt.clave-e { background: var(--orange); }
-.espec { display: grid; grid-template-columns: 62mm 1fr; font-size: 16.5pt; line-height: 1.2; }
-.espec dt, .espec dd { padding: 1.15mm 0; border-top: 0.35mm solid var(--linea); }
-.espec dt { font-weight: 700; color: var(--acento); text-transform: uppercase; font-size: 13pt; letter-spacing: .03em; }
+.espec { display: grid; grid-template-columns: 58mm 1fr; font-size: 19.5pt; line-height: 1.24; }
+.espec dt, .espec dd { padding: 2mm 0; border-top: 0.35mm solid var(--linea); }
+.espec dt { font-weight: 700; color: var(--acento); text-transform: uppercase; font-size: 15.5pt; letter-spacing: .03em; }
 .sup { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; }
-.sup div { border: 0.4mm solid var(--linea); border-top: 1.6mm solid var(--orange); padding: 1.6mm 2.4mm; font-size: 15.5pt; line-height: 1.18; }
-.sup b { display: block; text-transform: uppercase; letter-spacing: .04em; font-size: 14pt; color: var(--orange); }
+.sup div { border: 0.4mm solid var(--linea); border-top: 1.6mm solid var(--orange); padding: 2.2mm 3mm; font-size: 17.5pt; line-height: 1.2; }
+.sup b { display: block; text-transform: uppercase; letter-spacing: .04em; font-size: 15.5pt; color: var(--orange); }
 .limites { list-style: none; }
-.limites li { position: relative; padding-left: 8mm; font-size: 17.5pt; line-height: 1.24; }
+.limites li { position: relative; padding-left: 9mm; font-size: 20pt; line-height: 1.26; }
 .limites li + li { margin-top: 2mm; }
 .limites li::before { content: "!"; position: absolute; left: 0; top: 0; width: 5.6mm; height: 5.6mm; background: var(--orange);
                       color: #fff; font-weight: 700; font-size: 13pt; display: flex; align-items: center; justify-content: center; }
-.final { border: 0.6mm solid var(--tinta); background: var(--fondo); padding: 3mm 4mm; font-size: 20.5pt; line-height: 1.28; }
+.alerta { border: 0.6mm solid var(--orange); border-left: 3.4mm solid var(--orange); background: #fff;
+          padding: 3mm 4mm; font-size: 19.5pt; line-height: 1.28; }
+.final { border: 0.6mm solid var(--tinta); background: var(--fondo); padding: 4mm 5mm; font-size: 23pt; line-height: 1.3; }
 .fracaso { font-size: 17pt; line-height: 1.24; }
 
 .qpc { display: grid; grid-template-columns: 37mm 1fr; gap: 2mm 3.5mm; font-size: 20.5pt; line-height: 1.25; }
@@ -144,9 +146,9 @@ table.dec th { width: 34%; color: var(--orange); text-transform: uppercase; font
 
 .pilares { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; }
 .pilar { border: 0.4mm solid var(--linea); border-left: 1.6mm solid var(--c); padding: 2mm 2.6mm; display: grid; grid-template-columns: 12mm 1fr;
-         gap: 0 2.6mm; font-size: 15.5pt; line-height: 1.2; }
+         gap: 0 2.6mm; font-size: 17.5pt; line-height: 1.22; }
 .pilar .ic { width: 12mm; height: 12mm; border: 0.45mm solid var(--c); padding: 1.8mm; grid-row: span 2; }
-.pilar h3 { font-size: 17.5pt; line-height: 1.12; margin-bottom: 0.6mm; }
+.pilar h3 { font-size: 19.5pt; line-height: 1.12; margin-bottom: 0.6mm; }
 svg.bucle { width: 100%; height: auto; display: block; }
 svg.bucle text { font-family: FUENTE; }
 .b-n { font-size: 9.2px; font-weight: 700; fill: #042f2e; }
@@ -173,29 +175,29 @@ svg.bucle text { font-family: FUENTE; }
 .pestanas input[type=range] { width: 36mm; accent-color: #0f766e; }
 .ampliar { position: absolute; right: 3mm; top: 3mm; z-index: 2; font: 700 13pt FUENTE; border: 0.4mm solid var(--tinta); background: #fff; color: var(--tinta); padding: 0.6mm 2.4mm; cursor: pointer; }
 .titulo-modelo { position: absolute; left: 4mm; top: 3mm; z-index: 2; font-size: 14pt; font-weight: 700; color: var(--acento); letter-spacing: .06em; text-transform: uppercase; }
-.leyenda { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 4mm; font-size: 15pt; line-height: 1.2; }
+.leyenda { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 4mm; font-size: 17pt; line-height: 1.2; }
 .leyenda span { display: flex; gap: 2.2mm; align-items: center; }
 .leyenda span::before { content: ""; flex: none; width: 5mm; height: 5mm; background: var(--c); }
 .visor:fullscreen { background: #fff; }
 
 /* ---------- tabla evidencia vs. propuesta ---------- */
-table.cmp { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 16pt; line-height: 1.18; }
-table.cmp th, table.cmp td { padding: 1.5mm 1.4mm; vertical-align: top; text-align: left; border-top: 0.35mm solid var(--linea); }
+table.cmp { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 22pt; line-height: 1.24; }
+table.cmp th, table.cmp td { overflow-wrap: anywhere; padding: 5.6mm 1.8mm; vertical-align: top; text-align: left; border-top: 0.35mm solid var(--linea); }
 table.cmp thead th { border-top: 0; vertical-align: bottom; padding: 0 1mm 1.6mm; }
-table.cmp thead .mini { position: relative; height: 68mm; border: 0.4mm solid var(--linea); cursor: pointer;
+table.cmp thead .mini { position: relative; height: 246mm; border: 0.4mm solid var(--linea); cursor: pointer;
                         background: radial-gradient(circle at 50% 45%, #fff, #effcf9); }
 table.cmp thead .mini canvas, table.cmp thead .mini img { position: absolute; inset: 0; width: 100%; height: 100%; }
 table.cmp thead .mini img { display: none; object-fit: contain; }
-table.cmp thead .nom { display: block; margin-top: 1.4mm; font-size: 17pt; text-transform: uppercase; letter-spacing: .04em; }
+table.cmp thead .nom { display: block; margin-top: 1.4mm; font-size: 19pt; text-transform: uppercase; letter-spacing: .04em; }
 table.cmp thead .nom small { display: block; font-weight: 400; font-size: 12.5pt; color: var(--tenue); text-transform: none; letter-spacing: 0; }
 table.cmp thead tr.banda th { font-size: 12.5pt; letter-spacing: .18em; color: var(--tenue); text-align: center; padding: 0 0 1.2mm; border-bottom: 0.6mm solid var(--tinta); }
 table.cmp thead tr.banda th.hy { color: var(--orange); border-bottom-color: var(--orange); }
 table.cmp thead tr.banda th:first-child { border-bottom: 0; }
-table.cmp tbody th { color: var(--acento); font-weight: 700; text-transform: uppercase; font-size: 13.5pt; letter-spacing: .03em; }
+table.cmp tbody th { color: var(--acento); font-weight: 700; text-transform: uppercase; font-size: 17.5pt; letter-spacing: .03em; }
 table.cmp td.prop { background: var(--fondo); }
 .pill { display: inline-block; font-size: 13pt; font-weight: 700; padding: 0.2mm 2mm; white-space: nowrap; border: 0.35mm solid var(--tenue); color: var(--tenue); }
-.infra { font-size: 16pt; line-height: 1.25; border: 0.4mm dashed var(--linea); padding: 2mm; }
-.infra .mini { position: relative; height: 70mm; cursor: pointer; }
+.infra { font-size: 19pt; line-height: 1.25; border: 0.4mm dashed var(--linea); padding: 2mm; }
+.infra .mini { position: relative; height: 92mm; cursor: pointer; }
 .infra .mini canvas, .infra .mini img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .infra .mini img { display: none; object-fit: contain; }
 
@@ -207,12 +209,12 @@ table.cmp td.prop { background: var(--fondo); }
 .concl .lista li::before { color: var(--orange); }
 .futuras { font-size: 14.5pt; font-weight: 700; color: var(--tenue); letter-spacing: .14em; text-transform: uppercase; }
 .futuras div { display: flex; flex-wrap: wrap; gap: 1.8mm; margin-top: 1.2mm; text-transform: none; letter-spacing: 0; }
-.futuras span { font-weight: 400; border: 0.4mm solid var(--tinta); color: var(--tinta); padding: 0.4mm 2.6mm; font-size: 16pt; }
+.futuras span { font-weight: 400; border: 0.4mm solid var(--tinta); color: var(--tinta); padding: 0.8mm 3mm; font-size: 18pt; }
 
-.biblio { display: grid; grid-template-columns: 52mm 1fr; gap: 4mm; align-items: center; border-top: 0.5mm solid var(--tinta); padding-top: 3mm; }
+.biblio { margin-top: auto; display: grid; grid-template-columns: 52mm 1fr; gap: 4mm; align-items: center; border-top: 0.5mm solid var(--tinta); padding-top: 3mm; }
 .refs .qr, .biblio .qr { border: 0.5mm solid var(--tinta); padding: 1.5mm; }
 .biblio .qr img { width: 100%; display: block; }
-.biblio .leer { font-size: 17pt; line-height: 1.26; }
+.biblio .leer { font-size: 18.5pt; line-height: 1.28; }
 .biblio .leer b { display: block; font-size: 20pt; color: var(--acento); letter-spacing: .08em; margin-bottom: 0.8mm; }
 .biblio .leer small { display: block; font-size: 12pt; color: var(--tenue); margin-top: 1.2mm; word-break: break-all; }
 .nav { position: absolute; left: 15.5mm; right: 15.5mm; bottom: 4mm; display: flex; justify-content: space-between; font-size: 13pt; color: var(--tenue); letter-spacing: .12em; }
@@ -247,7 +249,7 @@ def cartel_html():
     # 01 Resumen y pregunta
     resumen = (f"<p>{T_.RESUMEN}</p>"
                f'<div class="pregunta"><b class="et">Pregunta falsable</b>{T_.PREGUNTA_CAJA}</div>'
-               f'<ul class="lista">{"".join(f"<li>{x}</li>" for x in T_.CASO)}</ul>'
+               f"<p>{T_.CASO}</p>"
                f'<p class="noafirma">{T_.NO_SE_AFIRMA}</p>')
 
     # 02 Qué se sabe y qué no
@@ -262,21 +264,21 @@ def cartel_html():
         f'<div class="pilar" style="--c:{COL[c]}"><div class="ic">{icono(ic, COL[c])}</div><h3>{t}</h3><div>{d}</div></div>'
         for c, ic, t, d in T_.PILARES) + "</div>"
         + diagrama_bucle()
-        + '<p class="pie"><b>Figura 2.</b> El bucle en seis pasos. Retroalimentación como en DishBrain: estímulo '
-          'predecible si acierta, aleatorio si falla. La lectura no se reentrena. Las dos supervisiones humanas '
-          '(sección 06) actúan fuera del bucle y con reglas fijadas de antemano.</p>'
-        + '<div class="terminos">' + "".join(f"<div><b>{a}</b>{d}</div>" for a, d in T_.TERMINOS) + "</div>")
+        + '<p class="pie"><b>Figura 2.</b> El bucle en seis pasos: estímulo predecible si acierta, aleatorio si falla '
+          '(Kagan et al., 2022). La lectura no se reentrena; las supervisiones humanas actúan fuera del bucle.</p>')
 
     # 04 Diseño experimental
     diseno = ("<dl class='hipo'>" + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in T_.HIPOTESIS) + "</dl>"
               f'<p class="destacado">{T_.HIPOTESIS_NOTA}</p>'
-              f'<p class="noafirma">{T_.RECUPERACION}</p>'
               "<dl class='brazos'>" + "".join(
                   f'<dt class="{"clave-e" if k == "E" else ""}">{k}</dt><dd>{d}</dd>' for k, d in T_.BRAZOS) + "</dl>"
-              f'<p class="destacado">{T_.BRAZOS_NOTA}</p>'
-              "<dl class='espec'>" + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in T_.ANALISIS) + "</dl>")
+              f'<p class="noafirma">{T_.RECUPERACION}</p>'
+              "<dl class='espec'>" + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in T_.ANALISIS) + "</dl>"
+              f'<p class="alerta">{T_.POTENCIA}</p>'
+              '<div class="sup">' + "".join(f"<div><b>{a}</b>{d}</div>" for a, d in T_.SUPERVISION) + "</div>"
+              f'<p class="pie">{T_.SUPERVISION_NOTA}</p>')
 
-    # 05 Componentes: especificación y modelo
+    # 05 Componentes y modelo
     pest = "".join(f'<button data-modelo="{k}" class="{"activo" if k == "propuesta" else ""}">{v}</button>' for k, v in T_.MODELOS)
     comp = ("<dl class='espec'>" + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in T_.ESPEC) + "</dl>"
             f'<div class="pestanas">{pest}<label class="ctl">Explosión <input id="explosion" type="range" min="0" max="100" value="100"></label></div>'
@@ -287,33 +289,25 @@ def cartel_html():
             '<div class="leyenda">' + "".join(f'<span style="--c:{COL[c]}">{t}</span>' for c, t in T_.MODELO_CAPAS) + "</div>"
             f'<p class="pie">{T_.MODELO_PIE}</p>')
 
-    # 06 Control de sesgo y supervisión
-    control = ('<div class="sup">' + "".join(f"<div><b>{a}</b>{d}</div>" for a, d in T_.SUPERVISION) + "</div>"
-               '<table class="dec"><tbody>' + "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in T_.CRITERIOS)
-               + '</tbody></table>'
-               '<p class="pie">Los criterios se prerregistran y se aplican <b>antes</b> de conocer el desenlace; sin eso, '
-               'la supervisión humana sería una variable oculta con poder de decisión sobre el resultado.</p>'
-               )
-
-    # 07 Evidencia publicada vs. decisiones de diseño
+    # 06 Evidencia publicada vs. diseño
     cab = "".join(f'<th>{_mini(k, "Esquema 3D de " + n)}<span class="nom">{n}<small>{c}</small></span></th>' for k, n, c in T_.TABLA_COLS)
     filas = "".join(f"<tr><th>{a}</th><td>{marcas(b)}</td><td>{marcas(c)}</td><td class='prop'>{marcas(d)}</td></tr>"
                     for a, b, c, d in T_.TABLA)
-    tabla = ('<table class="cmp"><colgroup><col style="width:21%"><col style="width:26%"><col style="width:26%"><col style="width:27%"></colgroup>'
+    tabla = ('<table class="cmp"><colgroup><col style="width:19%"><col style="width:26%"><col style="width:26%"><col style="width:29%"></colgroup>'
              '<thead><tr class="banda"><th></th><th colspan="2">EVIDENCIA PUBLICADA</th><th class="hy">SIN DATOS: DISEÑO</th></tr>'
              f'<tr><th></th>{cab}</tr></thead><tbody>{filas}</tbody></table>'
              f'<p class="infra">{T_.INFRA}</p>'
              '<p class="pie"><b>Figura 4.</b> Las dos primeras columnas son trabajos publicados; la tercera son decisiones '
              'de este cartel, sin resultados. La comparación no implica paridad.</p>')
 
-    # 08 Límites y conclusión
+    # 07 Límites y conclusión
     cierre = (f'<ul class="limites">{"".join(f"<li>{x}</li>" for x in T_.LIMITES)}</ul>'
               f'<p class="final">{T_.CONCLUSION}</p>'
-              f'<p class="fracaso">{T_.FRACASO}</p>'
               '<div class="futuras">Siguiente paso, en este orden<div>' + "".join(f"<span>{x}</span>" for x in T_.LINEAS_FUTURAS) + "</div></div>"
-              '<div class="biblio"><div class="qr"><img src="assets/qr-referencias.svg" alt="Código QR a la bibliografía"></div>'
-              f'<div class="leer"><b>▸ BIBLIOGRAFÍA</b>{len(T_.REFERENCIAS)} fuentes en formato Harvard con DOI, créditos de '
-              f'figuras y modelos 3D.<small>{T_.URL_REFERENCIAS.replace("https://", "")}</small></div></div>')
+              '<div class="biblio"><div class="qr"><img src="assets/qr-referencias.svg" alt="Código QR al protocolo y la bibliografía"></div>'
+              f'<div class="leer"><b>▸ PROTOCOLO COMPLETO</b>Codificación, calibración, criterios ciegos, potencia y margen '
+              f'de no inferioridad, más {len(T_.REFERENCIAS)} referencias en formato Harvard con DOI.'
+              f'<small>{T_.URL_REFERENCIAS.replace("https://", "")}</small></div></div>')
 
     return f"""<!DOCTYPE html>
 <html lang="es">
@@ -326,7 +320,7 @@ def cartel_html():
 <body>
 <div class="barra">
   <button id="b-ajustar">Ajustar a pantalla</button><button id="b-ancho">Ajustar a lo ancho</button>
-  <button id="b-completa">Pantalla completa</button><a href="referencias.html">Referencias</a><a href="cartel-90x120.pdf">PDF</a>
+  <button id="b-completa">Pantalla completa</button><a href="referencias.html">Protocolo y referencias</a><a href="cartel-90x120.pdf">PDF</a>
 </div>
 <div id="escenario">
 <div class="cartel" id="cartel">
@@ -353,9 +347,8 @@ def cartel_html():
     {seccion(5, "Componentes y modelo", comp, "crece")}
   </div>
   <div class="col">
-    {seccion(6, "Control de sesgo y supervisión", control)}
-    {seccion(7, "Evidencia publicada vs. diseño", tabla, "crece")}
-    {seccion(8, "Límites y conclusión", cierre)}
+    {seccion(6, "Evidencia publicada vs. diseño", tabla, "crece")}
+    {seccion(7, "Límites y conclusión", cierre)}
   </div>
 </main>
 <div class="nav"><span>{T_.AUTORES.upper()} // MITI-UTM // 2026</span><span>{T_.URL_SITIO.replace("https://", "")}</span></div>
@@ -402,6 +395,9 @@ def referencias_html():
     def enlace(r):
         return f'https://doi.org/{r["doi"]}' if "doi" in r else r["url"]
     refs = "".join(f'<li>{r["texto"]} <a href="{enlace(r)}">ABRIR ↗</a></li>' for r in T_.REFERENCIAS)
+    proto = "".join('<h3>' + t + '</h3><dl class="proto">'
+                    + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in filas) + "</dl>"
+                    for t, filas in T_.PROTOCOLO)
     cred = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in T_.CREDITOS_FIGURAS)
     pest = "".join(f'<button data-modelo="{k}" class="{"activo" if k == "propuesta" else ""}">{v}</button>' for k, v in T_.MODELOS)
     return f"""<!DOCTYPE html>
@@ -422,6 +418,11 @@ section {{ border: 1px solid rgba(4,47,46,.3); background: #fff; padding: 16px 1
 h2 {{ margin: 0 0 10px; font-size: 1.05rem; color: #0f766e; letter-spacing: .12em; text-transform: uppercase; }}
 ol li {{ margin-bottom: 12px; }}
 a {{ color: #0f766e; font-weight: 700; }}
+h3 {{ margin: 18px 0 6px; font-size: .95rem; letter-spacing: .06em; text-transform: uppercase; border-bottom: 1px solid rgba(4,47,46,.25); padding-bottom: 4px; }}
+dl.proto {{ display: grid; grid-template-columns: 220px 1fr; gap: 0; font-size: .9rem; }}
+dl.proto dt {{ font-weight: 700; color: #0f766e; padding: 7px 10px 7px 0; border-top: 1px solid rgba(4,47,46,.14); }}
+dl.proto dd {{ margin: 0; padding: 7px 0; border-top: 1px solid rgba(4,47,46,.14); }}
+@media (max-width: 640px) {{ dl.proto {{ grid-template-columns: 1fr; }} dl.proto dd {{ border-top: 0; padding-top: 0; }} }}
 table {{ width: 100%; border-collapse: collapse; font-size: .88rem; }} td {{ border-top: 1px solid rgba(4,47,46,.2); padding: 6px 4px; vertical-align: top; }}
 .visor {{ position: relative; height: 70vh; max-height: 560px; border: 1px solid #042f2e; background: radial-gradient(circle at 50% 45%, #fff, #effcf9); }}
 .visor canvas {{ position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }}
@@ -432,7 +433,7 @@ table {{ width: 100%; border-collapse: collapse; font-size: .88rem; }} td {{ bor
 </style></head><body>
 <header><small>MITI // UTM MORELIA // BIBLIOGRAFÍA</small><h1>{T_.TITULO} {T_.SUBTITULO}</h1><p>{T_.AUTORES} · {T_.ADSCRIPCION}<br>{T_.MATERIA}</p></header>
 <main>
-<section><h2>▸ Referencias (Harvard)</h2><ol>{refs}</ol></section>
+<section><h2>▸ Protocolo completo</h2><p>Parámetros y criterios que el cartel resume. Todos son <b>decisiones de diseño</b>, no resultados; donde un parámetro proviene de un trabajo publicado, se cita ese trabajo.</p>{proto}</section><section><h2>▸ Referencias (Harvard)</h2><ol>{refs}</ol></section>
 <section><h2>▸ Modelos 3D interactivos</h2><p>Arrastra para girar, pellizca o usa la rueda para acercar; doble toque para restablecer.</p>
 <div class="pestanas">{pest}</div><div class="visor"><canvas id="lienzo"></canvas></div></section>
 <section><h2>▸ Créditos de las figuras</h2><table>{cred}</table></section>
