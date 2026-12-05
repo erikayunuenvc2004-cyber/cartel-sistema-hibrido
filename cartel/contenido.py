@@ -11,8 +11,10 @@ URL_REFERENCIAS = URL_SITIO + "referencias.html"
 
 TITULO = "Hacia un sistema híbrido biológico-electrónico:"
 SUBTITULO = "planteamiento de una solución para el procesamiento adaptativo de datos"
-AUTORES = "[Nombre completo]"
-ADSCRIPCION = "[Programa/Departamento], [Institución], Morelia, Michoacán, México · [Correo electrónico]"
+AUTORES = "Erika Yunuen Calderón Vázquez"
+ADSCRIPCION = ("Maestría en Innovación Tecnológica (Posgrados MITI), Universidad Tecnológica de Morelia, "
+               "Morelia, Michoacán, México")
+MATERIA = "Transformación digital · Docente: Dr. José Luis Cendejas Valdez"
 
 ABSTRACT = (
     "Silicon architectures separate memory and computation, and changing data streams often require "

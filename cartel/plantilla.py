@@ -36,9 +36,9 @@ header .patron { position: absolute; inset: 0; width: 100%; height: 100%; }
 header > h1, header > p, header > .dims { position: relative; }
 h1 { font-size: 96pt; line-height: 1.05; font-weight: 700; letter-spacing: -0.01em; }
 h1 .sub { display: block; font-size: 60pt; font-weight: 400; color: #dbe3ff; margin-top: 3mm; }
-.autores { margin-top: 9mm; font-size: 36pt; font-weight: 700; }
+.autores { margin-top: 7mm; font-size: 36pt; font-weight: 700; }
 .adscr { margin-top: 2mm; font-size: 24pt; color: #cfd8f5; }
-.dims { margin-top: 6mm; display: inline-flex; gap: 6mm; font-size: 20pt; color: #dbe3ff; }
+.dims { margin-top: 4mm; display: inline-flex; gap: 6mm; font-size: 20pt; color: #dbe3ff; }
 .dims span { border: 0.5mm solid rgba(255,255,255,.45); border-radius: 10mm; padding: 1.2mm 5mm; }
 .emblema { position: absolute; top: 24mm; width: 120mm; height: 120mm; }
 .emblema.izq { left: 6mm; } .emblema.der { right: 6mm; }
@@ -240,10 +240,10 @@ def cartel_html():
 <div class="cartel" id="cartel">
 <header>
   {patron_neuronal()}
-  <div class="logo izq">[Logo<br>institución]</div><div class="logo der">[Logo<br>programa]</div>
+  <div class="logo izq">[Logo<br>UTM]</div><div class="logo der">[Logo<br>Posgrados MITI]</div>
   <h1>{T_.TITULO}<span class="sub">{T_.SUBTITULO}</span></h1>
   <p class="autores">{T_.AUTORES}</p>
-  <p class="adscr">{T_.ADSCRIPCION}</p>
+  <p class="adscr">{T_.ADSCRIPCION}<br>{T_.MATERIA}</p>
   <div class="dims"><span>① Proceso</span><span>② Tecnología</span><span>③ Trabajador del conocimiento</span></div>
 </header>
 <main>
@@ -327,7 +327,7 @@ table {{ width: 100%; border-collapse: collapse; font-size: .92rem; }} td {{ bor
 .pestanas button.activo {{ background: #13224a; color: #fff; }}
 .boton {{ display: inline-block; background: #13224a; color: #fff; padding: 9px 14px; border-radius: 8px; text-decoration: none; margin: 4px 6px 0 0; }}
 </style></head><body>
-<header><h1>{T_.TITULO} {T_.SUBTITULO}</h1><p>{T_.AUTORES} · {T_.ADSCRIPCION}</p></header>
+<header><h1>{T_.TITULO} {T_.SUBTITULO}</h1><p>{T_.AUTORES} · {T_.ADSCRIPCION}<br>{T_.MATERIA}</p></header>
 <main>
 <section><h2>Referencias (estilo Harvard)</h2><ol>{refs}</ol></section>
 <section><h2>Modelos 3D interactivos</h2><p>Arrastra para girar, pellizca o usa la rueda para acercar; doble toque para restablecer.</p>
