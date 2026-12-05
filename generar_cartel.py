@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Genera el cartel científico «Hacia un sistema híbrido biológico-electrónico».
+
+Uso:
+    python generar_cartel.py          # HTML del cartel, página de referencias y QR
+    python generar_cartel.py --pdf    # además: imágenes de los modelos 3D y PDF de 90 × 120 cm
+
+Salidas (en esta carpeta, listas para GitHub Pages):
+    index.html            cartel interactivo para presentar (modelos 3D en movimiento)
+    referencias.html      página a la que lleva el QR
+    cartel-90x120.pdf     versión de impresión
+"""
+import argparse
+import pathlib
+
+from cartel import contenido, plantilla, qr
+
+RAIZ = pathlib.Path(__file__).resolve().parent
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--pdf", action="store_true", help="genera también las imágenes de los modelos y el PDF")
+    args = ap.parse_args()
+
+    qr.guardar_svg(contenido.URL_REFERENCIAS, RAIZ / "assets" / "qr-referencias.svg")
+    (RAIZ / "index.html").write_text(plantilla.cartel_html(), encoding="utf-8")
+    (RAIZ / "referencias.html").write_text(plantilla.referencias_html(), encoding="utf-8")
+    print("✔ index.html, referencias.html y QR →", contenido.URL_REFERENCIAS)
+
+    if args.pdf:
+        from cartel import render
+        render.imagenes_modelos(RAIZ, [k for k, _ in contenido.MODELOS])
+        render.pdf(RAIZ, RAIZ / "cartel-90x120.pdf")
+        print("✔ cartel-90x120.pdf")
+
+
+if __name__ == "__main__":
+    main()
