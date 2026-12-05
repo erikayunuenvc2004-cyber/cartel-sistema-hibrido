@@ -133,7 +133,13 @@
       v.innerHTML = `<div class="duo"></div><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${b.yt}/hqdefault.jpg" style="position:absolute;inset:0">` +
                     `<div class="hud"><span>▸ VIDEO // ${b.canal.toUpperCase()}</span><i>${b.dur}</i></div><div class="play" aria-hidden="true"></div>`;
       v.setAttribute("role", "button"); v.tabIndex = 0; v.setAttribute("aria-label", "Reproducir: " + b.titulo);
+      const enYT = "https://www.youtube.com/watch?v=" + b.yt;
+      // abierto como archivo (file://), YouTube rechaza el reproductor incrustado (error 153: sin página de origen);
+      // en ese caso el video se abre en YouTube
+      const local = location.protocol === "file:";
+      if (local) v.querySelector(".hud span").textContent = "▸ VIDEO // " + b.canal.toUpperCase() + " // SE ABRE EN YOUTUBE";
       const play = () => {
+        if (local) { window.open(enYT, "_blank", "noopener"); return; }
         if (v.classList.contains("activo")) return;
         v.classList.add("activo");
         v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${b.titulo.replace(/"/g, "&quot;")}" ` +
@@ -141,7 +147,7 @@
       };
       v.onclick = play; v.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); play(); } };
       e.appendChild(v);
-      e.appendChild(h("div", "exp-vpie", `<b>${b.titulo}</b><small>${b.canal} · ${b.dur} · YouTube${b.nota ? " · " + b.nota : ""}</small>` +
+      e.appendChild(h("div", "exp-vpie", `<b>${b.titulo}</b><small>${b.canal} · ${b.dur} · <a href="${enYT}" target="_blank" rel="noopener">Ver en YouTube ↗</a>${b.nota ? " · " + b.nota : ""}</small>` +
         (navigator.onLine === false ? '<br><span class="sin-red">Sin conexión: el video necesita internet.</span>' : "")));
     } else if (b.tipo === "anim") {
       et(b.titulo + (b.ilustracion ? '<span class="pill ilu">ILUSTRACIÓN</span>' : ""));
