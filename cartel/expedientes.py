@@ -104,6 +104,9 @@ EXPEDIENTES = [
          texto("Deriva", "Cambio en la distribución de los datos de entrada tras el entrenamiento; la exactitud de un "
                "clasificador fijo cae. La respuesta habitual es <b>reentrenar</b>. Aquí se evalúa si una red viva en "
                "circuito cerrado <b>se recupera con la lectura congelada</b>."),
+         texto("Motivación", "La inestabilidad de los registros crónicos: el tejido vivo cambia sus conexiones y su "
+               "respuesta de forma continua. No se plantea ventaja de rendimiento, eficiencia ni latencia frente al "
+               "silicio; ningún trabajo la ha reportado y este diseño no la mide."),
          anim("deriva", "Recuperación esperada por brazo", ""),
          ficha("Términos operativos", [
              ("Organoide", "tejido neuronal humano 3D derivado de hiPSC."),
@@ -123,14 +126,25 @@ EXPEDIENTES = [
      "bloques": [
          anim("raster", "Ráster de espigas", ""),
          ficha("Definiciones", [
-             ("Actividad", "disparos registrados; no implica procesamiento de información."),
-             ("Plasticidad", "cambio en conexiones o respuestas; pulso de prueba al inicio y al final."),
-             ("Adaptación", "mejora tras un cambio; variable evaluada."),
-             ("Aprendizaje", "mejora persistente sin retroalimentación; <b>no se evalúa</b>."),
+             ("Actividad", "espigas transitorias registradas; no implica procesamiento de información."),
+             ("Plasticidad", "cambio de pesos sinápticos o respuestas; pulso de prueba al inicio y al final."),
+             ("Adaptación", "reorganización sostenida tras un cambio; variable evaluada."),
+             ("Aprendizaje", "término conductual; <b>no se usa ni se evalúa</b>."),
          ]),
-         texto("Cadena causal", "<b>Plasticidad → cambio de dinámica → recuperación de la exactitud.</b> Solo el primer "
-               "eslabón tiene evidencia, indirecta: en Brainoware, bloquear la plasticidad frenó la mejora (Cai et al., "
-               "2023). Los eslabones 2 y 3 son el objeto del experimento."),
+         ficha("Cadena causal y nivel de evidencia", [
+             ("1 · Actividad", "evidencia sólida."),
+             ("2 · Plasticidad", "evidencia parcial: aumentó en DishBrain (Kagan et al., 2022); bloquearla frenó la "
+                                 "mejora en Brainoware (Cai et al., 2023)."),
+             ("3 · Adaptación", "sin evidencia a largo plazo; objeto del experimento."),
+         ]),
+         ficha("Antecedentes del circuito cerrado", [
+             ("2008", "Chao, Bakkum y Potter: redes corticales en circuito cerrado con una tarea dirigida."),
+             ("2018", "Buckley y Toyoizumi: la retroalimentación negativa del entorno estabiliza la actividad y suprime "
+                      "fluctuaciones intrínsecas."),
+             ("2022", "Kagan et al.: DishBrain, neuronas en un entorno simulado (Pong)."),
+             ("2023", "Cai et al.: Brainoware, reservorio con organoide; voz y mapa de Hénon."),
+             ("2024", "Jordan et al.: Neuroplatform, organoides operados hasta ≈ 100 días."),
+         ]),
          video("8B7Tl6mMeGQ", "Visualizing Neuronal Activity via Calcium Signaling", "LabXchange · Harvard", "4:23"),
      ]},
 
@@ -158,9 +172,12 @@ EXPEDIENTES = [
      "sub": "Tejido neuronal humano 3D · ≈ 0,5 mm",
      "bloques": [
          anim("organoide3d", "Modelo 3D", "", ilustracion=True),
-         texto("Definición", "Agregado de células derivadas de <b>hiPSC</b> que, en cultivo 3D, se autoorganiza en un tejido "
-               "semejante a una región del cerebro en desarrollo. Contiene neuronas y glía y presenta actividad eléctrica "
-               "espontánea. Sin vascularización, entradas sensoriales ni arquitectura de órgano."),
+         texto("Definición", "Agregado tridimensional <i>in vitro</i> derivado de <b>hiPSC</b>, de ≈ 300–500 µm, que se "
+               "autoorganiza en un tejido semejante a una región del cerebro en desarrollo. Contiene neuronas y glía, "
+               "presenta actividad eléctrica espontánea y puede alcanzar hasta ≈ 40 % de axones mielinizados (Smirnova et "
+               "al., 2023). Sin vascularización, entradas sensoriales ni arquitectura de órgano."),
+         aviso("<b>Límite físico:</b> sin vasos, la difusión de oxígeno mantiene sano solo unos cientos de micrómetros; "
+               "por encima, el núcleo se necrosa. Por eso el diseño se limita a organoides de ≈ 500 µm con perfusión."),
          fotos("Imágenes", [I_JORDAN_SEM, I_WM_DESARROLLO, I_WM_CORTE, I_WM_MATRAZ]),
          ficha("Obtención", [
              ("1 · Reprogramación", "células somáticas a hiPSC, con consentimiento documentado."),
@@ -220,7 +237,8 @@ EXPEDIENTES = [
      "bloques": [
          anim("mea", "Mapa de actividad", "", ilustracion=True),
          ficha("Especificaciones (tipo MaxOne)", [
-             ("Electrodos", "26 400 en ≈ 3,9 × 2,1 mm (MaxWell Biosystems)."),
+             ("Tecnología", "CMOS: electrónica integrada bajo los electrodos; resolución subcelular."),
+             ("Electrodos", "26 400 en ≈ 3,9 × 2,1 mm, paso de 17,5 µm (MaxWell Biosystems)."),
              ("Canales", "hasta 1 024 simultáneos, seleccionables."),
              ("Función", "estimulación y registro."),
              ("En este estudio", "8 electrodos de entrada y 8 de salida, fijados antes de la primera sesión."),
@@ -258,10 +276,17 @@ EXPEDIENTES = [
      "sub": "Tiempo hasta la recuperación · Kaplan–Meier",
      "bloques": [
          anim("kaplan", "Curvas de Kaplan–Meier", ""),
+         aviso("<b>Diseño sin resultados:</b> ningún organoide ha clasificado datos; las curvas son ilustrativas."),
          ficha("Hipótesis", [
              ("H1 · exploratoria", "A se recupera en menos ventanas que B."),
-             ("H2 · no inferioridad", "A no es peor que E por más de HR = 1,5."),
+             ("H2 · no inferioridad", "A no es peor que E por más de HR = 1,5; <b>E decide la relevancia práctica</b>."),
              ("H1 sí, H2 no", "adaptación sin relevancia práctica."),
+         ]),
+         ficha("Por qué Cox", [
+             ("Evento", "tiempo hasta la recuperación, en ventanas."),
+             ("Censura", "si un organoide muere o terminan las sesiones antes del evento, se sabe que no se recuperó hasta "
+                         "ese punto, pero no cuándo lo habría hecho; Cox usa esa información y un ANOVA no."),
+             ("Fragilidad", "efecto aleatorio por lote y organoide: absorbe la variabilidad biológica entre cultivos."),
          ]),
          aviso("<b>Potencia:</b> ≈ 16 eventos; efecto mínimo detectable HR ≈ 4. Un positivo exige réplica; un nulo no "
                "refuta."),
@@ -276,8 +301,10 @@ EXPEDIENTES = [
              ("B", "mismo estímulo, sin retroalimentación."),
              ("C", "sin estímulo: deriva del equipo o del cultivo."),
              ("D", "red artificial congelada: magnitud de la deriva."),
-             ("E", "red artificial reentrenada en línea: <b>comparador principal</b>."),
+             ("E", "red artificial reentrenada en línea: <b>comparador principal</b>; define si el resultado tiene "
+                   "relevancia práctica."),
          ]),
+         aviso("Asignación aleatoria de brazos dentro de cada lote; ningún brazo tiene resultados."),
      ]},
 
     {"id": "recuperacion", "codigo": "04 · RECUPERACIÓN", "titulo": "Criterio de recuperación",
@@ -418,6 +445,15 @@ EXPEDIENTES = [
              ("Potencia", "no confirmatoria; un positivo exige réplica."),
              ("Tarea", "sintética y binaria."),
              ("Mecanismo", "plasticidad medida de forma indirecta."),
+         ]),
+         ficha("Objeciones previsibles", [
+             ("Escalamiento", "sin vascularización, la difusión de oxígeno limita el tejido sano a unos cientos de µm; "
+                              "por eso el diseño usa organoides de ≈ 500 µm."),
+             ("Variabilidad entre organoides", "es posible obtener diversidad celular reproducible (Velasco et al., 2019), "
+                                               "pero el estrés celular del cultivo altera la especificación (Bhaduri et "
+                                               "al., 2020). Respuesta del diseño: aleatorización dentro del lote y "
+                                               "fragilidad por lote en el modelo de Cox."),
+             ("Arquitectura 3D", "su control preciso no está resuelto en la literatura actual."),
          ]),
          texto("Niveles de conclusión", "1) <b>Viabilidad</b> del protocolo y estabilidad de la lectura. 2) <b>Señal "
                "preliminar</b> direccional entre A y B. 3) <b>Confirmación</b>, con réplica. Este estudio aspira al "

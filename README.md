@@ -32,7 +32,7 @@ que Python incrusta en la página.
 ## Estructura
 01 Resumen · 02 Problema y pregunta · 03 Objetivo e hipótesis · 04 Trabajador del conocimiento ·
 05 Metodología · 06 Modelo 3D central · 07 Evidencia vs. propuesta · 08 Diseño experimental ·
-09 Conclusiones · Bibliografía (QR al cartel interactivo; 14 fuentes en formato Harvard).
+09 Conclusiones · Bibliografía (QR al cartel interactivo; 16 fuentes en formato Harvard).
 
 ## Estilo visual
 FUI/HUD (interfaz técnica de ciencia ficción) en versión clara: fondo blanco, una sola tipografía

@@ -48,8 +48,8 @@ CONCEPTOS = [
     ("Adaptación", "mejora tras un cambio"),
     ("Aprendizaje", "mejora que persiste sin retroalimentación"),
 ]
-CADENA = ("<b>Cadena causal supuesta:</b> plasticidad → cambio de la dinámica → recuperación de la exactitud. "
-          "Solo el primer eslabón tiene evidencia, y es indirecta. Los eslabones 2 y 3 son lo que se pone a prueba.")
+CADENA = ("<b>Cadena causal supuesta:</b> actividad → plasticidad → adaptación (recuperación de la exactitud). "
+          "La actividad tiene evidencia sólida; la plasticidad, parcial; la adaptación es lo que se pone a prueba.")
 
 FOTOS = [
     ("A", "assets/img/kagan2022_fig2G_sem_hud.png", "Neuronas sobre electrodos"),
@@ -213,6 +213,10 @@ TERMINOS = [
 
 # Bibliografía (Harvard, todos los autores). Solo artículos de la carpeta del proyecto, verificados.
 REFERENCIAS = [
+    {"texto": "Bhaduri, A., Andrews, M.G., Mancia Leon, W., Jung, D., Shin, D., Allen, D., Jung, D., Schmunk, G., "
+              "Haeussler, M., Salma, J., Pollen, A.A., Nowakowski, T.J. and Kriegstein, A.R. (2020) ‘Cell stress in cortical "
+              "organoids impairs molecular subtype specification’, <i>Nature</i>, 578(7793), pp. 142–148. "
+              "doi: 10.1038/s41586-020-1962-0.", "doi": "10.1038/s41586-020-1962-0"},
     {"texto": "Boyd, J.L., Jensen, E.A., Jensen, A.M. and Lipshitz, N. (2026) ‘Views on the distribution of consciousness "
               "influence ethical judgements toward brain organoids as biological computers: an exploratory study’, "
               "<i>Neuroscience of Consciousness</i>, 2026(1), niag023. doi: 10.1093/nc/niag023.", "doi": "10.1093/nc/niag023"},
@@ -257,6 +261,10 @@ REFERENCIAS = [
               "17, 056007. doi: 10.1088/1741-2552/abb860.", "doi": "10.1088/1741-2552/abb860"},
     {"texto": "Talavera, Y. and Ulmann, B. (2025) ‘Brain organoid computing – an overview’, <i>arXiv</i>, 2503.19770v2. "
               "Disponible en: https://arxiv.org/abs/2503.19770.", "url": "https://arxiv.org/abs/2503.19770"},
+    {"texto": "Velasco, S., Kedaigle, A.J., Simmons, S.K., Nash, A., Rocha, M., Quadrato, G., Paulsen, B., Nguyen, L., "
+              "Adiconis, X., Regev, A., Levin, J.Z. and Arlotta, P. (2019) ‘Individual brain organoids reproducibly form cell "
+              "diversity of the human cerebral cortex’, <i>Nature</i>, 570(7762), pp. 523–527. "
+              "doi: 10.1038/s41586-019-1289-x.", "doi": "10.1038/s41586-019-1289-x"},
 ]
 
 CREDITOS_FIGURAS = [
